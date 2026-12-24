@@ -1,6 +1,7 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 
 template <class T, class A> class BSTArray;
 
@@ -29,14 +30,6 @@ typedef std::_Bind<1, void, MyPmf,
 	std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> MyBind;
 
 typedef void FnType(BSPlatform::BNetResult, unsigned __int64, class BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator> const &);
-
-class MemoryManager
-{
-protected:
-	static void UpdateInitState(char*, unsigned int*);
-public:
-	void* Allocate(unsigned __int64, unsigned int, bool);
-};
 
 struct MMHelper : MemoryManager
 {

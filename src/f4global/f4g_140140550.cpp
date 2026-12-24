@@ -1,9 +1,6 @@
 #include <string.h>
+#include "MemoryManager.h"
 
-struct MemoryManager {
-  void *Allocate(unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
-  void Deallocate(void *apMem, bool abAlignmentRequired);
-};
 extern void FUN_141b0f450(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;

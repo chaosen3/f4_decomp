@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include <ctype.h>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <new>
 
 // @f4 0x140116020
@@ -64,10 +65,6 @@ public:
 struct FileInfo {
   FILETIME accessTime, writeTime, creationTime;
   unsigned __int64 size;
-};
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool) throw();
 };
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
@@ -214,7 +211,6 @@ void ResolveLoadedFileMasters(TESDataHandler* dataHandler)
 
 // @f4 0x140116710
 namespace f4m_140116710 {
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager *, unsigned *);

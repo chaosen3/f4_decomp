@@ -1,15 +1,12 @@
 // src/f4staging/f4blk_1428d0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
 
 // @f4 0x1428d3240
 namespace f4m_1428d3240 {
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
 void FUN_141b0f450(MemoryManager *, unsigned *);

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d10000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <string.h>
 #include <windows.h>
 
@@ -37,11 +38,6 @@ extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer
 
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* memory, bool aligned);
-};
 MemoryManager* FUN_1400048a0();
 
 struct RenderDevice {
@@ -312,11 +308,6 @@ extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer
 
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* memory, bool aligned);
-};
 MemoryManager* FUN_1400048a0();
 
 struct RenderDevice {
@@ -574,11 +565,6 @@ extern "C" __declspec(dllimport) int __stdcall ReadFile(void* file, void* buffer
 
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* memory, bool aligned);
-};
 MemoryManager* FUN_1400048a0();
 
 struct RenderDevice {

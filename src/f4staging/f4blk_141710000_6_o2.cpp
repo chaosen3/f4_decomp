@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
 
@@ -206,11 +207,6 @@ int FUN_141716ba0()
 
 // @f4 0x141716bb0
 namespace f4m_141716bb0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -284,11 +280,6 @@ void FUN_141716bb0(ScatterTable* table)
 
 // @f4 0x141716cc0
 namespace f4m_141716cc0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

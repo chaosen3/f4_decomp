@@ -8,6 +8,7 @@
 #include <wchar.h>
 #include <math.h>
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x141619030
 namespace f4m_141619030 {
@@ -460,11 +461,6 @@ bool ScatterTableContains_141619810(ScatterTable_141619810* table, const uint64_
 
 // @f4 0x141619a90
 namespace f4m_141619a90 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -538,11 +534,6 @@ void FUN_141619a90(ScatterTable* table)
 
 // @f4 0x141619ba0
 namespace f4m_141619ba0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -616,11 +607,6 @@ void FUN_141619ba0(ScatterTable* table)
 
 // @f4 0x141619cb0
 namespace f4m_141619cb0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -694,11 +680,6 @@ void FUN_141619cb0(ScatterTable* table)
 
 // @f4 0x141619dc0
 namespace f4m_141619dc0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -835,11 +816,6 @@ void Cls141619ed0::FUN_141619ed0()
 
 // @f4 0x141619fa0
 namespace f4m_141619fa0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

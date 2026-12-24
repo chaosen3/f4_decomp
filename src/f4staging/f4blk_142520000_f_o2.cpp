@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <new>
 
 // @f4 0x14252f020
@@ -123,7 +124,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentStaticAv
 // @f4 0x14252f160
 namespace f4m_14252f160 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -157,7 +157,6 @@ void* IBSTCreator<MovementAgent>::FUN_14252f160(unsigned int flags)
 // @f4 0x14252f1b0
 namespace f4m_14252f1b0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -225,7 +224,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentStaticAvoi
 // @f4 0x14252f250
 namespace f4m_14252f250 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -258,7 +256,6 @@ void* IMovementQueryStaticAvoider::FUN_14252f250(unsigned int flags)
 // @f4 0x14252f2b0
 namespace f4m_14252f2b0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -399,11 +396,6 @@ void SmallArray_14252f460::FUN_14252f460(bool a_freeMemory)
 
 // @f4 0x14252f4b0
 namespace f4m_14252f4b0 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton

@@ -12,10 +12,6 @@ namespace f4m_140267d70 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-class MemoryManager {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-};
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
 extern void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence);

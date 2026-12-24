@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 
@@ -390,10 +391,6 @@ namespace f4m_141bc46d0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
@@ -1043,7 +1040,6 @@ void FUN_141bc4e00(NiCullingProcess* cullingProcess, NiAVObject* object)
 
 // @f4 0x141bc4e60
 namespace f4m_141bc4e60 {
-struct MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;

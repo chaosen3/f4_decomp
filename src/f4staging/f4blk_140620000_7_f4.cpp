@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <string.h>
 #include <new>
 
@@ -22,18 +23,6 @@ struct Unknown1406273e0Functor {
 extern const char DAT_142c4bb83[];
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
-class MemoryManager {
-public:
-    // A block of scrap memory freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
-
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS members)
 class BSFixedStringCS {
 public:

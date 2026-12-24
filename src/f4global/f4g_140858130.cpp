@@ -1,15 +1,10 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 // src: RTTI (the vftable named in the listing)
 class CombatBehaviorChargePast;
 
 extern uint32_t DAT_1438cce00;   // MemoryManager::FlagsMemoryManager
-
-class MemoryManager
-{
-public:
-    void* Allocate(uint64_t size, uint32_t arg, bool zero);
-};
 
 extern MemoryManager DAT_1438cc980;
 

@@ -468,7 +468,6 @@ _14121d260_Ref* AttachNewChild_14121d260(_14121d260_Ptr* self) {
 
 // @f4 0x14121d320
 namespace f4m_14121d320 {
-struct MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
@@ -1922,11 +1921,6 @@ void* FUN_14121dac0(void) {
 
 // @f4 0x14121db20
 namespace f4m_14121db20 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -1970,11 +1964,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatC
 
 // @f4 0x14121db70
 namespace f4m_14121db70 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2018,11 +2007,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatC
 
 // @f4 0x14121dbc0
 namespace f4m_14121dbc0 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2062,11 +2046,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatC
 
 // @f4 0x14121dc10
 namespace f4m_14121dc10 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2106,11 +2085,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatC
 
 // @f4 0x14121dc60
 namespace f4m_14121dc60 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2231,11 +2205,6 @@ CombatObjectBase* BSTDerivedCreator<FlyingAttackPath_14121dcb0, CombatObjectBase
 
 // @f4 0x14121dd20
 namespace f4m_14121dd20 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2266,11 +2235,6 @@ char* FUN_14121dd20()
 
 // @f4 0x14121dd90
 namespace f4m_14121dd90 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2448,11 +2412,6 @@ uint64_t * FUN_14121de70(void)
 
 // @f4 0x14121df10
 namespace f4m_14121df10 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2492,11 +2451,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatC
 
 // @f4 0x14121df60
 namespace f4m_14121df60 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -2536,11 +2490,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatC
 
 // @f4 0x14121dfb0
 namespace f4m_14121dfb0 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton

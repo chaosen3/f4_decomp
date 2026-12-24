@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 #include <string.h>
 
 // @f4 0x142517080
@@ -224,7 +225,6 @@ uint32_t FUN_1425172f0(Array_1425172f0* self, const Elem_1425172f0& value, uint3
 
 // @f4 0x1425173a0
 namespace f4m_1425173a0 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -285,7 +285,6 @@ void FUN_1425174a0(BSTArrayOfKeywordPointers* self, bool freeMemory)
 
 // @f4 0x142517540
 namespace f4m_142517540 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -783,11 +782,6 @@ bool BSPathingStream::Trait<NavInfoMap>::Read(BSPathingStreamRead &arStream,
 
 // @f4 0x142517da0
 namespace f4m_142517da0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

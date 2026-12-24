@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 enum ChunkID
 {
@@ -18,13 +19,6 @@ public:
     uint16_t m_formVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
     uint32_t m_chunkSize;   // 2b8
-};
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
 };
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton

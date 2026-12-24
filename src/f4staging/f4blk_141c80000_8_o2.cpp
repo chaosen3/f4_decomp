@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <new>
 #include <string.h>
 
@@ -433,10 +434,6 @@ void FUN_141c89220(HandleArray* array, bool freeMemory) throw();
 void FUN_141b10fc0(ArrayBase* base) throw();
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();

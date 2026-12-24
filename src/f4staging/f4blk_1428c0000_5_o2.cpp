@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428c0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
 #include <math.h>
@@ -127,10 +128,6 @@ namespace f4m_1428c5110 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
@@ -700,10 +697,6 @@ namespace f4m_1428c5690 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();

@@ -4,15 +4,11 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 #include "NiPoint3.h"
 
 // @f4 0x14250c060
 namespace f4m_14250c060 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
@@ -255,11 +251,6 @@ void FUN_141b0f450(void* manager, unsigned* state) throw();
 void FUN_141b10fc0(void* base) throw();
 void FUN_141b11250(void* allocator) throw();
 void FUN_141b111f0(void* allocator) throw();
-
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned) throw();
-};
 
 struct Bucket : BSTArrayHeapAllocator, BSTArrayBase
 {

@@ -1,13 +1,8 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <functional>
 
 class ScrapHeap;
-
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap() throw();
-};
 
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;

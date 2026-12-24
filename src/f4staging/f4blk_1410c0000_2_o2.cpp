@@ -5,6 +5,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "MemoryManager.h"
 #include <stdint.h>
 
 // @f4 0x1410c2010
@@ -254,7 +255,6 @@ uint32_t CombatBehaviorThreadPtrArray::AddUninitialized()
 
 // @f4 0x1410c2450
 namespace f4m_1410c2450 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -348,7 +348,6 @@ extern "C" void FUN_1410c2590(Target_14060ee40* self, uint64_t a2, const void* a
 
 // @f4 0x1410c25e0
 namespace f4m_1410c25e0 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -1119,11 +1118,6 @@ void ScatterTable_1410c2d50::Rehash()
 
 // @f4 0x1410c2e20
 namespace f4m_1410c2e20 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

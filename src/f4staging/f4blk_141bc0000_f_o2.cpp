@@ -267,7 +267,6 @@ void FUN_141bcf460(void)
 
 // @f4 0x141bcf470
 namespace f4m_141bcf470 {
-struct MemoryManager;
 
 struct ShadeProperty
 {
@@ -642,7 +641,6 @@ bool FUN_141bcf8e0()
 
 // @f4 0x141bcf900
 namespace f4m_141bcf900 {
-struct MemoryManager;
 struct AlphaAccumulatorDispatch;
 
 struct NiAlphaAccumulator {
@@ -778,7 +776,6 @@ void FUN_141bcfa40(void)
 // @f4 0x141bcfa50
 namespace f4m_141bcfa50 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -849,10 +846,6 @@ namespace f4m_141bcfae0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
@@ -963,10 +956,6 @@ namespace f4m_141bcfc10 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();

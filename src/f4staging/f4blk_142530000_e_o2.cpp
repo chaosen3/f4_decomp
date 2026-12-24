@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "MemoryManager.h"
 #include "NiPoint3.h"
 
 // @f4 0x14253e08c
@@ -64,7 +65,6 @@ template void InstantiateVtable_14253e098<MovementPlannerArbiter>();
 // @f4 0x14253e0b0
 namespace f4m_14253e0b0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -98,7 +98,6 @@ void* IBSTCreator<MovementArbiter>::FUN_14253e0b0(unsigned int flags)
 // @f4 0x14253e100
 namespace f4m_14253e100 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -132,7 +131,6 @@ void* IBSTCreator<MovementArbiter>::FUN_14253e100(unsigned int flags)
 // @f4 0x14253e150
 namespace f4m_14253e150 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -282,7 +280,6 @@ void* FUN_14253e290(void** self, uint32_t flags) {
 // @f4 0x14253e2e0
 namespace f4m_14253e2e0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -316,7 +313,6 @@ void* WeightedModifierVisitor<MovementVector>::FUN_14253e2e0(unsigned int flags)
 // @f4 0x14253e330
 namespace f4m_14253e330 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -386,7 +382,6 @@ EventSink14253e380* EventSink14253e380::FUN_14253e380(uint32_t flags)
 // @f4 0x14253e3d0
 namespace f4m_14253e3d0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -420,7 +415,6 @@ void* WeightedModifierVisitor<MovementVector>::FUN_14253e3d0(unsigned int flags)
 // @f4 0x14253e420
 namespace f4m_14253e420 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -454,7 +448,6 @@ void* WeightedModifierVisitor<NiPoint3>::FUN_14253e420(unsigned int flags)
 // @f4 0x14253e470
 namespace f4m_14253e470 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -878,11 +871,6 @@ void Container::Clear(bool abFreeMemory)
 
 // @f4 0x14253e940
 namespace f4m_14253e940 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton

@@ -2,13 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <stdint.h>
 #include <new>
 
 // @f4 0x14089a310
 namespace f4m_14089a310 {
 struct BehaviorTree;
-struct MemoryManager;
 struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
@@ -648,10 +648,6 @@ Cursor* FUN_14089ad40(Buffer* buffer, Cursor* out)
 // @f4 0x14089ad90
 namespace f4m_14089ad90 {
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state);
@@ -700,7 +696,6 @@ ConditionalNode* FUN_14089ad90(const NodeExpression* condition, bool negated)
 
 // @f4 0x14089ae30
 namespace f4m_14089ae30 {
-struct MemoryManager;
 struct BehaviorNode
 {
     const void* dispatchTable;
