@@ -1,6 +1,7 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 // src: PC_PDB_2019 bsmain/bspointerhandle.h: the handle constructors and the handle smart pointer.
@@ -225,7 +226,6 @@ void FUN_140d720c0(Obj, float);  // SetHeading@Actor
 void FUN_140d77fd0(Obj);  // ForceUpdateCCPitchAndRollUsingNavmesh@Actor
 void FUN_140da8ba0(Obj, const NiPoint3&);  // SetRotation@Actor
 // src: PC_PDB_2019 0x141d8ce70, 0x141d810a0 and 0x141d70e90.
-class NiAVObject;
 class bhkNPCollisionObject {
 public:
 	bool HasInstance() const;
@@ -361,7 +361,6 @@ Obj FUN_140d64fa0(Obj, Obj);  // 4?$NiPointer@VBSTextureSet
 void FUN_1427cd200(Obj, U32);  // LoadTextureSet@BSLightingShaderProperty
 void FUN_1427ccb70(Obj, Obj);  // MakeValidForRendering@BSLightingShaderProperty
 // Only the primary reference-counting base is used here.
-class NiAVObject : public NiRefObject {};
 // src: PC_PDB_2019 VatsEffectControl members, destructor at 0x1401ec4d0.
 // Only the target owner, not the target, is one pointer.
 class VatsEffectTarget;

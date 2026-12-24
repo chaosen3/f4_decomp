@@ -9,6 +9,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "Actor.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
 
@@ -22,19 +23,6 @@ namespace f4m_140fe4ed0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-struct NiAVObject
-{
-    unsigned char objectState[0x30];
-    NiTransform m_kLocal, m_kWorld;
-    NiBound m_kWorldBound;
-};
 
 struct ReferenceDispatch
 {

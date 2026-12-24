@@ -3,6 +3,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "SCRIPT_PARAMETER.h"
@@ -89,14 +90,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 // Only the pointer-sized controller handle is needed before the local transform.
-class NiAVObject : public NiRefObject {
-public:
-  BSFixedString m_kName;
-  NiTimeController *m_spControllers;
-  NiExtraDataContainer *pExtra;
-  NiNode *m_pkParent;
-  NiTransform m_kLocal;
-};
 // These four calls share the primary reference vtable. The point getters return
 // their results in caller storage, and the scene getter returns a pointer.
 class ReferenceScene {

@@ -1,6 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "NiPoint2.h"
 #include "MemoryManager.h"
@@ -67,12 +68,6 @@ static inline unsigned vertexStream(VertexDesc desc, VertexDesc mask) {
 }
 
 // src: PC_PDB_2019. Stand-ins through the last member needed.
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<class NiTimeController> m_spControllers;
-    class NiExtraDataContainer *pExtra;
-};
 class NiProperty : public NiObjectNET {};
 class BSShaderProperty : public NiProperty {
 public:
@@ -82,23 +77,7 @@ public:
     // Q14: Test the masked flags with an unsigned greater-than comparison.
     bool doubleSided() const { return (ulFlags & 0x1000000000ULL) > 0; }
 };
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class NiNode;
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode *m_pkParent;
-    NiTransform m_kLocal, m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<class NiCollisionObject> m_spCollisionObject;
-    unsigned __int64 m_uFlags, uiUserData;
-    float fFadeAmount;
-    Byte eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 namespace BSSkin { class Instance; }
 class BSGeometry : public NiAVObject {
 public:

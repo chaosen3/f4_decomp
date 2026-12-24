@@ -100083,7 +100083,7 @@
 }
 ],
 "symbols":{
-"?FUN_140e78520@f4m_140d89730@@YAPEAVNiAVObject@1@PEAVAIProcess@@@Z":"0x140e78520",
+"?FUN_140e78520@f4m_140d89730@@YAPEAVNiAVObject@@PEAVAIProcess@@@Z":"0x140e78520",
 "?GetAimHeading@Actor@f4m_140d89730@@QEBAMXZ":"0x140db6ec0",
 "?GetZAngleFromVector@NiPoint3@@QEBAMXZ":"0x141b8f780",
 "?ZERO@NiPoint3@@2V1@B":"0x145c08da0"
@@ -100291,7 +100291,7 @@
 }
 ],
 "symbols":{
-"?FUN_140e78520@f4m_140d898a0@@YAPEAVNiAVObject@1@PEAVAIProcess@1@@Z":"0x140e78520",
+"?FUN_140e78520@f4m_140d898a0@@YAPEAVNiAVObject@@PEAVAIProcess@1@@Z":"0x140e78520",
 "?GetAimAnglesFromVector@CombatUtilities@f4m_140d898a0@@SAXAEBVNiPoint3@@AEAM1@Z":"0x1410b8990",
 "?GetAimHeading@Actor@f4m_140d898a0@@QEBAMXZ":"0x140db6ec0",
 "?GetAimLooking@Actor@f4m_140d898a0@@QEBAMXZ":"0x140db7010",
@@ -106778,13 +106778,13 @@
 "symbols":{
 "?ClearFaceAnimationData@AIProcess@f4m_140db49c0@@QEAAXXZ":"0x140e6fb60",
 "?ClearNodes@AIProcess@f4m_140db49c0@@QEAAXXZ":"0x140e79ed0",
-"?DetachCollisionObjects@bhkUtilFunctions@f4m_140db49c0@@YAXPEAVNiAVObject@2@W4Enum@DetachCollisionObjectsMassMode@12@@Z":"0x141d8e160",
+"?DetachCollisionObjects@bhkUtilFunctions@f4m_140db49c0@@YAXPEAVNiAVObject@@W4Enum@DetachCollisionObjectsMassMode@12@@Z":"0x141d8e160",
 "?DoDeathStuff@Actor@f4m_140db49c0@@QEAAXXZ":"0x140da8870",
 "?FinishDying@AIProcess@f4m_140db49c0@@QEAAXPEAVActor@2@@Z":"0x140e3c000",
 "?GetDamageNode@AIProcess@f4m_140db49c0@@QEBAPEAVNiNode@2@W4LIMB_ENUM@BGSBodyPartDefs@2@@Z":"0x140e78500",
 "?GetDismemberedLimbsExtraData@f4m_140db49c0@@YAPEAVBSExtraData@1@PEBVExtraDataList@1@@Z":"0x1400971c0",
 "?GetHavokWorld@TESObjectCELL@f4m_140db49c0@@QEAAPEAVbhkWorld@2@XZ":"0x1403b49a0",
-"?GetRoot3D@Actor@f4m_140db49c0@@QEBAPEAVNiAVObject@2@XZ":"0x140d6fd00",
+"?GetRoot3D@Actor@f4m_140db49c0@@QEBAPEAVNiAVObject@@XZ":"0x140d6fd00",
 "?QInstance@?$BSTSingletonImplicit@VActorValue@f4m_140db49c0@@@f4m_140db49c0@@SAAEAVActorValue@2@XZ":"0x14006b1f0",
 "?QueueActorKnockParalyze@TaskQueueInterface@f4m_140db49c0@@QEAAXPEIAVActor@2@_N@Z":"0x140d597d0",
 "?SetFaceSkinnedNode@AIProcess@f4m_140db49c0@@QEAAXPEAVBSFaceGenNiNode@2@@Z":"0x140e78a30",
@@ -133902,10 +133902,10 @@
 "?FUN_141ac8150@f4m_140e3cb60@@YAEPEAX@Z":"0x141ac8150",
 "?FUN_141ac81f0@f4m_140e3cb60@@YAEPEAXH@Z":"0x141ac81f0",
 "?FUN_141ac88c0@f4m_140e3cb60@@YAXPEAXE@Z":"0x141ac88c0",
-"?Get3D@TESObjectREFR@f4m_140e3c000@@UEBAPEAVNiAVObject@2@XZ":"0x140405e50",
+"?Get3D@TESObjectREFR@f4m_140e3c000@@UEBAPEAVNiAVObject@@XZ":"0x140405e50",
 "?GetFaceAnimationData@AIProcess@f4m_140e3c2b0@@QEAAPEAVBSFaceGenAnimationData@2@AEAVActor@2@@Z":"0x140e703c0",
 "?GetTimeScale@Calendar@f4m_140e3c000@@QEBAMXZ":"0x140d1dc90",
-"?IsActive@bhkWorld@f4m_140e3c000@@SA_NPEAVNiAVObject@2@_N1@Z":"0x141d71190",
+"?IsActive@bhkWorld@f4m_140e3c000@@SA_NPEAVNiAVObject@@_N1@Z":"0x141d71190",
 "?Push@?$EntryQueue@V?$Entry@PEAVLipSynchAnim@f4m_140e3c2b0@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_140e3c2b0@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_140e3c2b0@@@BSResource@3@@BSResource@2@@BSResource@f4m_140e3c2b0@@@BSResource@f4m_140e3c2b0@@QEAAXPEAV?$Entry@PEAVLipSynchAnim@f4m_140e3c2b0@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@f4m_140e3c2b0@@V?$EntryDB@UDBTraits@LipSynchAnimDB@f4m_140e3c2b0@@@BSResource@3@@BSResource@2@@23@@Z":"0x140011ed0",
 "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@f4m_140e3c2b0@@SA_NPEAUEntryBase@23@@Z":"0x141b6e100",
 "?SetHavokDeath@TESForm@f4m_140e3c000@@QEAAX_N@Z":"0x140153b50",
@@ -143458,8 +143458,8 @@
 "?DAT_1437950ac@f4m_140e86810@@3MB":"0x1437950ac",
 "?DAT_1458d5248@f4m_140e86810@@3VBSFixedString@@A":"0x1458d5248",
 "?DAT_145ac7990@f4m_140e86810@@3MB":"0x145ac7990",
-"?DetachCollisionObjects@bhkUtilFunctions@f4m_140e86810@@YAXPEAVNiAVObject@2@W4Enum@DetachCollisionObjectsMassMode@12@@Z":"0x141d8e160",
-"?FUN_140405e50@f4m_140e86810@@YAPEAVNiAVObject@1@PEAVTESObjectREFRX@1@@Z":"0x140405e50",
+"?DetachCollisionObjects@bhkUtilFunctions@f4m_140e86810@@YAXPEAVNiAVObject@@W4Enum@DetachCollisionObjectsMassMode@12@@Z":"0x141d8e160",
+"?FUN_140405e50@f4m_140e86810@@YAPEAVNiAVObject@@PEAVTESObjectREFRX@1@@Z":"0x140405e50",
 "?FUN_14081d3f0@IAnimationGraphManagerHolderX@f4m_140e86810@@QEAA_NAEBVBSFixedString@@H@Z":"0x14081d3f0",
 "?FUN_140d703b0@f4m_140e86810@@YAXPEBVActorX@1@PEAVNiPoint3A@@@Z":"0x140d703b0",
 "?FUN_140d73a00@f4m_140e86810@@YAPEAVbhkCharacterController@1@PEBVActorX@1@@Z":"0x140d73a00",

@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include <DirectXMath.h>
 
@@ -13,13 +14,6 @@ namespace f4m_141c778a0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 using namespace DirectX;
-
-class NiAVObject {
-public:
-    char unknown00[0x30];
-    NiTransform m_kLocal;   // 0x30
-    NiTransform m_kWorld;   // 0x70
-};
 
 class NiParticleInfo {
 public:

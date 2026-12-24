@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140370000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
@@ -12,10 +13,6 @@ namespace f4m_140372380 {
 // void BGSCombinedCellGeometryDB::Unpacker::Update(unsigned int aTimeoutMS)
 
 // A scenegraph object with the Gamebryo reference count (NiRefObject).
-class NiAVObject : public NiRefObject
-{
-};
-
 // Gamebryo's reference-counted pointer (NiPointer<T>): null by default, releases its object on destruction.
 template <class T>
 class NiRefPtr

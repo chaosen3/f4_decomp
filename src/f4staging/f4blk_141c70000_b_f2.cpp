@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c70000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <math.h>
@@ -8,15 +9,6 @@
 // @f4 0x141c7b120
 namespace f4m_141c7b120 {
 using namespace DirectX;
-
-class NiAVObject {
-public:
-    const NiTransform& GetWorldTransform() const { return m_kWorld; }
-
-    char unknown00[0x30];
-    NiTransform m_kLocal;   // 0x30
-    NiTransform m_kWorld;   // 0x70
-};
 
 class NiParticleInfo {
 public:

@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -52,32 +53,9 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 // src: CommonLibF4 NiObject family; PC OBB and sphere tables independently place GetPointWithin at slot 0x2F.
 struct NiRTTI; struct NiCloningProcess;
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_pkControllers;
-    NiExtraDataContainer* m_pkExtraData;
-};
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 template<class T, class Owner> class NiTFlags { public: T m_uFlags; };
 template<class T> class NiRect { public: T m_left,m_right,m_top,m_bottom; };
 // src: NiAVObject, PC PDB; fields after m_kWorld also determine the camera-frustum offset.
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal, m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64,NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 static_assert(sizeof(NiBound)==0x10 && sizeof(NiAVObject)==0x120,"PC base scene layout");
 class NiFrustum {
 public:

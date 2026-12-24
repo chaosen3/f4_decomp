@@ -1,3 +1,4 @@
+#include "NiAVObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
@@ -28,15 +29,6 @@ public:
     const CreatureSounds* GetEffectiveCreatureSounds() const;
 };
 class Actor : public TESObjectREFR {};
-class NiAVObject {
-public:
-    char localAndParent[112];
-    struct WorldTransform {
-        float m_Rotate[3][4];
-        NiPoint3 m_Translate;
-        float m_fScale;
-    } m_kWorld;
-};
 class BSISoundDescriptor {
 public:
     virtual ~BSISoundDescriptor();
