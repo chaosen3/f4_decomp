@@ -476,13 +476,13 @@ struct ContainerStorage {
     void* limit;
     size_t count;
     unsigned char local[0x488 - 32];
-    ContainerStorage() : first(nullptr), last(nullptr), limit(nullptr), count(0) {}
+    ContainerStorage() : first(nullptr), last(nullptr), limit(nullptr) {}
     void FUN_142622560();
     ~ContainerStorage() { FUN_142622560(); }
 };
 struct ElementContainer : ContainerStorage {
     void FUN_1426aae80(ElementContainer& source);
-    ElementContainer(ElementContainer&& source) { FUN_1426aae80(source); }
+    ElementContainer(ElementContainer&& source) { count = 0; FUN_1426aae80(source); }
 };
 struct Record {
     FixedString_1426a9130 name;
