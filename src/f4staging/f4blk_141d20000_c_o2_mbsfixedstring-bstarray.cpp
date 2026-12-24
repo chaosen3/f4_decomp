@@ -230,6 +230,21 @@ template <class T> class NiPointer {
             m_pObject->DecRefCount();
     }
 };
+template <>
+class BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator,
+                                                               public BSTArrayBase {
+  public:
+    ~BSTArray() {
+        NiPointer<BSTriShape> *objects = static_cast<NiPointer<BSTriShape> *>(data);
+        if (objects) {
+            const unsigned count = size;
+            for (unsigned i = 0; i < count; ++i)
+                objects[i].~NiPointer<BSTriShape>();
+            Deallocate();
+            size = 0;
+        }
+    }
+};
 class BSMeshCombiner {
   public:
     struct ShapeEntry;
@@ -241,18 +256,7 @@ class BSMeshCombiner {
         float fExtraLeafAnimData[2];
         bool bHasExtraLeafAnimData;
     };
-    struct Markers : BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator> {
-        ~Markers() {
-            NiPointer<BSTriShape> *objects = static_cast<NiPointer<BSTriShape> *>(data);
-            if (objects) {
-                const unsigned count = size;
-                for (unsigned i = 0; i < count; ++i)
-                    objects[i].~NiPointer<BSTriShape>();
-                Deallocate();
-                size = 0;
-            }
-        }
-    };
+    struct Markers : BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator> {};
     BSTArray<DescEntry, BSTArrayHeapAllocator> entries;
     Markers markers;
     bool bGenerateExtra;
@@ -273,6 +277,7 @@ template <class C, int N, class Policy> class BSStringT {
     ~BSStringT() { pString = 0; }
     BSStringT &operator+=(const C *);
 };
+template <> inline BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT() {}
 extern const float DAT_142c48d60;
 extern const char DAT_142c4bb83[];
 extern const char DAT_142e36d08[];

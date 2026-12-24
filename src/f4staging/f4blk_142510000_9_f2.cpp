@@ -30,35 +30,36 @@ bool FUN_142519010(void* self, WeightedModifierVisitor& arVisitor, float& arRetV
     if (arVisitor.vftable->GetFirst(&arVisitor, modifier))
     {
         float fWeight = modifier.fWeight;
-        if (fWeight == 0.0f)
+        bool hasNext = true;
+        while (fWeight == 0.0f)
         {
-            do
-            {
-                if (!arVisitor.vftable->GetNext(&arVisitor, modifier))
-                    goto done;
-                fWeight = modifier.fWeight;
-            } while (fWeight == 0.0f);
+            hasNext = arVisitor.vftable->GetNext(&arVisitor, modifier);
+            if (!hasNext)
+                break;
+            fWeight = modifier.fWeight;
         }
-
-        arRetValue = modifier.Value;
-        if (arVisitor.vftable->GetNext(&arVisitor, modifier))
+        if (hasNext)
         {
-            do
+            arRetValue = modifier.Value;
+            if (arVisitor.vftable->GetNext(&arVisitor, modifier))
             {
-                float weight = modifier.fWeight;
-                if (weight != 0.0f)
+                do
                 {
-                    arRetValue = modifier.Value + arRetValue;
-                    fWeight = fWeight + weight;
-                }
-            } while (arVisitor.vftable->GetNext(&arVisitor, modifier));
+                    float weight = modifier.fWeight;
+                    if (weight != 0.0f)
+                    {
+                        arRetValue = modifier.Value + arRetValue;
+                        fWeight = fWeight + weight;
+                    }
+                } while (arVisitor.vftable->GetNext(&arVisitor, modifier));
+            }
+            if (fWeight != 0.0f)
+            {
+                arRetValue = arRetValue / fWeight;
+                result = true;
+            }
         }
-        if (fWeight == 0.0f)
-            goto done;
-        arRetValue = arRetValue / fWeight;
-        result = true;
     }
-done:
     return result;
 }
 }   // namespace f4m_142519010

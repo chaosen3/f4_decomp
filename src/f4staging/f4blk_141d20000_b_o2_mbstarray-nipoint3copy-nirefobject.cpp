@@ -72,8 +72,11 @@ struct BoundTransform {
   NiTransform &GetTransform() { return Transform; }
 };
 
-struct BoundArray : BSTArray<BoundTransform, BoneAllocator> {
-  ~BoundArray() {
+template <>
+class BSTArray<BoundTransform, BoneAllocator> : public BoneAllocator, public BSTArrayBase {
+public:
+  BSTArray(unsigned count) { FUN_141bb4ff0(this, count, count); }
+  ~BSTArray() {
     if (pBuffer) {
       FUN_141b11720(this);
       size = 0;
@@ -84,6 +87,9 @@ struct BoundArray : BSTArray<BoundTransform, BoneAllocator> {
   }
   BoundTransform *begin() const { return GetData(); }
   BoundTransform &operator[](size_t i) const { return begin()[i]; }
+};
+struct BoundArray : BSTArray<BoundTransform, BoneAllocator> {
+  BoundArray(unsigned count) : BSTArray<BoundTransform, BoneAllocator>(count) {}
 };
 
 static inline void SetComponent(NiPoint4 &row, unsigned index, float value) {
@@ -122,12 +128,14 @@ public:
     to.m_Translate = Transform.m_Translate;
     to.m_fScale = Transform.m_fScale;
   }
-  BoneData(unsigned count) { FUN_141bb4ff0(&DataA, count, count); }
+  BoneData(unsigned count) : DataA(count) {}
 };
 } // namespace BSSkin
 
-struct NewBones : BSTArray<const NiAVObject *, BSTArrayHeapAllocator> {
-  ~NewBones() {
+template <>
+class BSTArray<const NiAVObject *, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+  ~BSTArray() {
     if (data) {
       Deallocate();
       size = 0;
@@ -146,6 +154,7 @@ struct NewBones : BSTArray<const NiAVObject *, BSTArrayHeapAllocator> {
       new (&items()[idx]) const NiAVObject *(bone);
   }
 };
+struct NewBones : BSTArray<const NiAVObject *, BSTArrayHeapAllocator> {};
 
 template <> class NiPointer<BSSkin::BoneData> {
 public:

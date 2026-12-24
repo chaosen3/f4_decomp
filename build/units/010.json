@@ -19945,7 +19945,8 @@
 "__real@41efffffffe00000":"0x142d20df0",
 "__real@c1e0000000000000":"0x142db9708",
 "__security_check_cookie":"0x1429377c0",
-"__security_cookie":"0x1438cc190"
+"__security_cookie":"0x1438cc190",
+"?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z":"0x1402627d0"
 }
 },
 {
