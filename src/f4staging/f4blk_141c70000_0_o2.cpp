@@ -261,24 +261,25 @@ void FUN_141c70380(void)
 // @f4 0x141c70390
 namespace f4m_141c70390 {
 // src: PC_PDB_2019 0x141c70390
-class NiObject;
+class NiStream;
 
+// src: PC_PDB_2019 0x141c7ffc0
 class NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool FUN_141c7ffc0(NiObject* pkObject);
+    virtual bool RegisterStreamables(NiStream& kStream);
 };
 
 class NiPSysEmitterDeclinationCtlr : public NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool IsEqual(NiObject* pkObject);
+    virtual bool RegisterStreamables(NiStream& kStream) override;
 };
 
 // src: PC_PDB_2019 0x141c70390
-bool NiPSysEmitterDeclinationCtlr::IsEqual(NiObject* pkObject)
+bool NiPSysEmitterDeclinationCtlr::RegisterStreamables(NiStream& kStream)
 {
-    return NiPSysModifierFloatCtlr::FUN_141c7ffc0(pkObject);
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c70390
 

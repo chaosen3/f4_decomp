@@ -660,24 +660,23 @@ namespace f4m_141c4a800 {
 // src: PC_PDB_2019 0x141c4a800
 class NiStream;
 
+// src: PC_PDB_2019 0x141c56420
 class NiFloatInterpController
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LoadBinary(NiStream& kStream);
 };
 
 class BSFrustumFOVController : public NiFloatInterpController
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LoadBinary(NiStream& kStream) override;
 };
 
-extern "C" bool FUN_141c56420(NiFloatInterpController* controller, NiStream& kStream);
-
 // src: PC_PDB_2019 0x141c4a800
-bool BSFrustumFOVController::RegisterStreamables(NiStream& kStream)
+void BSFrustumFOVController::LoadBinary(NiStream& kStream)
 {
-    return FUN_141c56420(this, kStream);
+    NiFloatInterpController::LoadBinary(kStream);
 }
 }   // namespace f4m_141c4a800
 

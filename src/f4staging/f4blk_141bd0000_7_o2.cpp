@@ -424,18 +424,23 @@ namespace f4m_141bd7500 {
 // src: PC_PDB_2019 0x141bd7500
 class NiStream;
 
-class NiTriStrips
+// src: PC_PDB_2019 0x141bc9b00
+class NiTriBasedGeom
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LoadBinary(NiStream& kStream);
 };
 
-extern bool FUN_141bc9b00(NiTriStrips* geometry, NiStream& kStream);
+class NiTriStrips : public NiTriBasedGeom
+{
+public:
+    virtual void LoadBinary(NiStream& kStream) override;
+};
 
 // src: PC_PDB_2019 0x141bd7500
-bool NiTriStrips::RegisterStreamables(NiStream& kStream)
+void NiTriStrips::LoadBinary(NiStream& kStream)
 {
-    return FUN_141bc9b00(this, kStream);
+    NiTriBasedGeom::LoadBinary(kStream);
 }
 }   // namespace f4m_141bd7500
 
