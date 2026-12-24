@@ -693,16 +693,18 @@ InlineStringValue1000::InlineStringValue1000(const InlineStringValue1000& other)
 // @f4 0x14268e810
 namespace f4m_14268e810 {
 // src: PC_PDB_2019 0x14268e810
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e810 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e810 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e810(void* apFirst, void* apLast);
@@ -712,9 +714,6 @@ void FUN_14268fb70(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e810::FixedVectorImpl_14268e810(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fb70(this, apFirst, apLast);
 }
@@ -723,16 +722,18 @@ FixedVectorImpl_14268e810::FixedVectorImpl_14268e810(void* apFirst, void* apLast
 // @f4 0x14268e850
 namespace f4m_14268e850 {
 // src: PC_PDB_2019 0x14268e850
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e850 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e850 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e850(void* apFirst, void* apLast);
@@ -742,9 +743,6 @@ void FUN_14268fc30(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e850::FixedVectorImpl_14268e850(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fc30(this, apFirst, apLast);
 }
@@ -753,16 +751,18 @@ FixedVectorImpl_14268e850::FixedVectorImpl_14268e850(void* apFirst, void* apLast
 // @f4 0x14268e890
 namespace f4m_14268e890 {
 // src: PC_PDB_2019 0x14268e890
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e890 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e890 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e890(void* apFirst, void* apLast);
@@ -772,9 +772,6 @@ void FUN_14268fcf0(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e890::FixedVectorImpl_14268e890(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fcf0(this, apFirst, apLast);
 }
@@ -783,16 +780,18 @@ FixedVectorImpl_14268e890::FixedVectorImpl_14268e890(void* apFirst, void* apLast
 // @f4 0x14268e8d0
 namespace f4m_14268e8d0 {
 // src: PC_PDB_2019 0x14268e8d0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e8d0 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e8d0 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e8d0(void* apFirst, void* apLast);
@@ -802,9 +801,6 @@ void FUN_14268fdb0(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e8d0::FixedVectorImpl_14268e8d0(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fdb0(this, apFirst, apLast);
 }
@@ -976,18 +972,22 @@ struct FixedStringBuffer
 };
 
 // src: reasoned name for the common inline and heap storage.
-template <size_t Capacity>
-struct FixedStringStorage
+struct DynFixedString_1426715f0;
+void FUN_1426715f0(DynFixedString_1426715f0* string, const char* text, size_t length);
+
+struct DynFixedString_1426715f0
 {
     FixedStringBuffer dynamicBuffer;
     size_t length;
-    char buffer[Capacity];
+    char buffer[200];
 
-    FixedStringStorage() : length(0)
+    DynFixedString_1426715f0(const DynFixedString_1426715f0& other) : length(0)
     {
         buffer[0] = '\0';
         dynamicBuffer.Clear();
+        FUN_1426715f0(this, other.Data(), other.length);
     }
+    ~DynFixedString_1426715f0();
 
     const char* Data() const
     {
@@ -998,23 +998,16 @@ struct FixedStringStorage
     }
 };
 
-struct DynFixedString_1426715f0;
-void FUN_1426715f0(DynFixedString_1426715f0* string, const char* text, size_t length);
-
-// src: reasoned name for the tag string.
-struct DynFixedString_1426715f0 : FixedStringStorage<200>
+struct DynFixedString_142691140
 {
-    DynFixedString_1426715f0(const DynFixedString_1426715f0& other)
-    {
-        FUN_1426715f0(this, other.Data(), other.length);
-    }
-};
+    FixedStringBuffer dynamicBuffer;
+    size_t length;
+    char buffer[1000];
 
-// src: reasoned name for the URL string.
-struct DynFixedString_142691140 : FixedStringStorage<1000>
-{
-    DynFixedString_142691140(const DynFixedString_142691140& other)
+    DynFixedString_142691140(const DynFixedString_142691140& other) : length(0)
     {
+        buffer[0] = '\0';
+        dynamicBuffer.Clear();
         const size_t count = other.length;
         const char* text = other.dynamicBuffer.begin;
         if (other.dynamicBuffer.capacityEnd != text)
@@ -1022,7 +1015,7 @@ struct DynFixedString_142691140 : FixedStringStorage<1000>
         else
             Append(other.buffer, count);
     }
-
+    ~DynFixedString_142691140();
     // src: reasoned name for appending a range of characters.
     void Append(const char* text, size_t count);
 };
@@ -1137,58 +1130,59 @@ namespace bnet
     template <> __forceinline void AppendT<0x28>(FixedStringT<0x28>* p, const char* s, uint64_t n) { FUN_1425ab850(p, s, n); }
     template <> __forceinline void AppendT<0xc8>(FixedStringT<0xc8>* p, const char* s, uint64_t n) { FUN_1426715f0(p, s, n); }
 
-    struct FixedStringFields
+    // The heap block of a string, freed when copying the text fails.
+    struct FixedStringBlock
     {
-        char* pBegin;        // 00
-        char* pEnd;          // 08
-        char* pCapacity;     // 10
-        uint64_t uiLength;   // 18
-    };
+        FixedStringBlock() : pBegin(0), pEnd(0), pCapacity(0) {}
+        ~FixedStringBlock();
 
-    struct FixedStringBase : public FixedStringFields
-    {
-        FixedStringBase() { FixedStringFields kZero = { 0, 0, 0, 0 }; *static_cast<FixedStringFields*>(this) = kZero; }
-        ~FixedStringBase();
+        char* pBegin;
+        char* pEnd;
+        char* pCapacity;
     };
 
     template <int N>
-    struct FixedStringT : public FixedStringBase
+    struct FixedStringT
     {
-        FixedStringT(const FixedStringT& arOther)
+        FixedStringT(const FixedStringT& arOther) : uiLength(0)
         {
             cBuffer[0] = 0;
-            pEnd = pBegin;
-            const char* pData = arOther.pBegin;
-            if (arOther.pCapacity == pData)
+            kBlock.pEnd = kBlock.pBegin;
+            const char* pData = arOther.kBlock.pBegin;
+            if (arOther.kBlock.pCapacity == pData)
                 pData = arOther.cBuffer;
             AppendT<N>(this, pData, arOther.uiLength);
         }
         ~FixedStringT();
 
-        char cBuffer[N];     // 20
+        FixedStringBlock kBlock;
+        uint64_t uiLength;
+        char cBuffer[N];
     };
 
-    struct FixedVecBase
+    template <class T>
+    struct FixedVecBlock
     {
-        FixedVecBase() : pBegin(0), pEnd(0), pCapacity(0), pAlloc(0) {}
-        ~FixedVecBase();
+        FixedVecBlock() : pBegin(0), pEnd(0), pCapacity(0) {}
+        ~FixedVecBlock();
 
-        void* pBegin;      // 00
-        void* pEnd;        // 08
-        void* pCapacity;   // 10
-        void* pAlloc;      // 18
+        void* pBegin;
+        void* pEnd;
+        void* pCapacity;
     };
 
     template <class T, int STORAGE>
-    struct FixedVecT : public FixedVecBase
+    struct FixedVecT
     {
-        FixedVecT(const FixedVecT& arOther)
+        FixedVecT(const FixedVecT& arOther) : uiLength(0)
         {
             T::Assign(this, arOther);
         }
         ~FixedVecT();
 
-        uint8_t aInlineStorage[STORAGE];   // 20: the fixed element storage
+        FixedVecBlock<T> kBlock;
+        uint64_t uiLength;
+        uint8_t aInlineStorage[STORAGE];
     };
 }
 

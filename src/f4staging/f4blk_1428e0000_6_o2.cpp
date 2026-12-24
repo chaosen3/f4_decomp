@@ -500,7 +500,7 @@ namespace Umbra
 
 // @f4 0x1428e6380
 namespace f4m_1428e6380 {
-// Stand-in for the custom allocator/deleter held by the owning object.
+
 struct Alloc_1428e6380
 {
     virtual ~Alloc_1428e6380();
@@ -508,40 +508,40 @@ struct Alloc_1428e6380
     virtual void deallocate(void* apBlock) = 0;
 };
 
-// The owning object at 0x1428e6380: allocator at +0x90, block at +0x98,
-// block end at +0xa0. catchFlag exists only for the rethrow handler's read.
-struct Owner_1428e6380
+struct Block
 {
-    unsigned char pad[0x90];
-    void* allocator;
-    void* block;
-    void* blockEnd;
-    volatile unsigned char catchFlag;
+    // the block starts one header before the data
+    static void Free(Alloc_1428e6380* allocator, char* data) { allocator->deallocate(data ? data - 0x10 : data); }
+
+    ~Block()
+    {
+        if (data != nullptr)
+            Free(allocator, data);
+        data = end = nullptr;
+    }
+
+    Alloc_1428e6380* allocator;
+    char* data;
+    char* end;
 };
 
+struct Owner_1428e6380;
 void FUN_1428e7440(Owner_1428e6380* object);
+
+struct Owner_1428e6380
+{
+    __forceinline ~Owner_1428e6380() { FUN_1428e7440(this); }
+
+    unsigned char pad[0x90];
+    Block block;
+};
 
 // src: PC_PDB_2019 0x1428e6380
 void FUN_1428e6380(Owner_1428e6380* object)
 {
-    try
-    {
-        FUN_1428e7440(object);
-    }
-    catch (...)
-    {
-        (void)object->catchFlag;
-        throw;
-    }
-    if (object->block != nullptr)
-    {
-        Alloc_1428e6380* allocator = (Alloc_1428e6380*)object->allocator;
-        char* block = (char*)object->block;
-        allocator->deallocate(block ? block - 0x10 : block);
-    }
-    object->block = nullptr;
-    object->blockEnd = nullptr;
+    object->~Owner_1428e6380();
 }
+
 }   // namespace f4m_1428e6380
 
 // @f4 0x1428e63d0
@@ -554,7 +554,7 @@ public:
   virtual void deallocate(void *) = 0;
 };
 
-template <class T> class Array {
+template <class T, int kPart> class Array {
 public:
   Allocator *m_allocator;
   T *m_data;
@@ -585,7 +585,7 @@ void FUN_1428e7440(void *self);
 class GeneratorStorage {
 public:
   char pad00[0x90];
-  Array<int> a90;
+  Array<int, 0> a90;
 
   ~GeneratorStorage() { FUN_1428e7440(this); }
 };
@@ -594,18 +594,18 @@ namespace Umbra {
 class RuntimeTomeGenerator {
 public:
   char pad00[0x68];
-  Array<int> generatorTiles;
+  Array<int, 1> generatorTiles;
   char pad80[0x30];
-  Array<int> firstIndices;
-  Array<int> scratch;
-  Array<int> emptyTiles;
-  Array<int> af8;
+  Array<int, 2> firstIndices;
+  Array<int, 3> scratch;
+  Array<int, 4> emptyTiles;
+  Array<int, 5> af8;
   char pad110[0x38];
-  Array<int> a148;
-  Array<int> a160;
+  Array<int, 6> a148;
+  Array<int, 7> a160;
   char pad178[8];
-  Array<int> a180;
-  Array<int> a198;
+  Array<int, 8> a180;
+  Array<int, 9> a198;
   GeneratorStorage storage;
 
   ~RuntimeTomeGenerator();

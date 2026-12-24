@@ -154,29 +154,20 @@ _142657170_CallbackWrapper::_142657170_CallbackWrapper(const _142657170_Callback
 
 // @f4 0x142657610
 namespace f4m_142657610 {
-extern "C" {
-    extern void* DAT_14305b578;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_142657610 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_142657610() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_142657610() {}
 };
 
 struct Callback_142657610 : public CallbackBase_142657610 {
-    ~Callback_142657610();
+    virtual ~Callback_142657610();
 };
 
 // src: PDB 1.10.155
 Callback_142657610::~Callback_142657610() {
-    vftable = &DAT_14305b578;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -186,29 +177,20 @@ Callback_142657610::~Callback_142657610() {
 
 // @f4 0x142657660
 namespace f4m_142657660 {
-extern "C" {
-    extern void* DAT_14305b578;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_142657660 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_142657660() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_142657660() {}
 };
 
 struct Callback_142657660 : public CallbackBase_142657660 {
-    ~Callback_142657660();
+    virtual ~Callback_142657660();
 };
 
 // src: PDB 1.10.155
 Callback_142657660::~Callback_142657660() {
-    vftable = &DAT_14305b578;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -218,32 +200,10 @@ Callback_142657660::~Callback_142657660() {
 
 // @f4 0x1426576b0
 namespace f4m_1426576b0 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
-
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f00;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_f18;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
-    unsigned __int64 m_f38;
-};
-
-// src: PC_PDB_2019 0x1426576b0
-void FUN_1426576b0(Obj* self)
-{
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 24);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { self->m_vtable = &DAT_143038348; }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
-}
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void FUN_1426576b0(Obj* self) { self->Obj::~Obj(); }
 }   // namespace f4m_1426576b0
 
 // @f4 0x1426576f0
@@ -523,13 +483,15 @@ namespace f4m_142657a10 {
 struct UniquePtr_142657a10 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_142657a10(UniquePtr_142657a10& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_142657a10() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_142657a10& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -569,7 +531,8 @@ void CallbackBind_142657a10::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_142657a10 tmp(up);
+        UniquePtr_142657a10 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);

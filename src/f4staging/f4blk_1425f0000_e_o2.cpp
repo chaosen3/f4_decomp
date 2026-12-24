@@ -672,6 +672,7 @@ struct OptionalAccountValue
         if (other.present)
             value = other.value;
     }
+    ~OptionalAccountValue();
 };
 
 class SessionAuthResult
@@ -835,7 +836,6 @@ namespace f4m_1425febf0 {
 void FUN_142594c00(void* self, const char* data, unsigned __int64 length);
 void FUN_1425bf7b0(void* self, const char* data, unsigned __int64 length);
 void FUN_1425ab850(void* self, const char* data, unsigned __int64 length);
-void FUN_cleanup(void* self);
 
 template <int K>
 struct Callee;
@@ -858,48 +858,40 @@ struct Callee<2>
 	static void call(void* self, const char* data, unsigned __int64 length) { FUN_1425ab850(self, data, length); }
 };
 
-template <int N>
-struct Buf
+// The heap block of a string, freed when copying the text fails.
+struct HeapBlock
 {
-	char bytes[N];
-	~Buf() { FUN_cleanup(this); }
+	char* volatile data;
+	char* volatile end;
+	char* cap;
+
+	HeapBlock() { data = 0; end = 0; cap = 0; }
+	~HeapBlock();
 };
 
 template <int N, int K>
 struct FS
 {
-	char* volatile data;
-	char* volatile end;
-	char* cap;
+	HeapBlock heap;
 	unsigned __int64 len;
-	Buf<N> buf;
+	char bytes[N];
 
-	~FS() { FUN_cleanup(this); }
-
-	FS(const FS& other)
+	~FS();
+	FS(const FS& other) : len(0)
 	{
-		data = 0;
-		end = 0;
-		cap = 0;
-		len = 0;
-		buf.bytes[0] = 0;
-		end = data;
-		char* source = other.data;
-		const char* p = (other.cap == source) ? other.buf.bytes : source;
+		bytes[0] = 0;
+		heap.end = heap.data;
+		char* source = other.heap.data;
+		const char* p = (other.heap.cap == source) ? other.bytes : source;
 		Callee<K>::call(this, p, other.len);
 	}
-
-	FS(const FS& other, bool)
+	FS(const FS& other, bool) : len(0)
 	{
-		data = 0;
-		end = 0;
-		cap = 0;
-		len = 0;
-		buf.bytes[0] = 0;
-		end = data;
+		bytes[0] = 0;
+		heap.end = heap.data;
 		unsigned __int64 n = other.len;
-		char* source = other.data;
-		const char* p = (other.cap == source) ? other.buf.bytes : source;
+		char* source = other.heap.data;
+		const char* p = (other.heap.cap == source) ? other.bytes : source;
 		Callee<K>::call(this, p, n);
 	}
 };
@@ -1198,20 +1190,25 @@ void FUN_1425fef30(OwnerSlot58A* self)
 
 // @f4 0x1425fef70
 namespace f4m_1425fef70 {
-extern char DAT_14304e258[],DAT_14304e2a8[],DAT_14304e2b8[],DAT_14304dc58[],DAT_14304dad0[];
-extern void FUN_1425ec3a0(void*);
 extern void FUN_1425fc630(void*);
 extern void FUN_1425fc150(void*);
 extern void FUN_1429372a8(void*,unsigned __int64,int,void(*)(void*));
 namespace bnet { class Job; template<class T> class UniquePtr; template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; }; }
-struct CompositeStorage { void* jobVtable; unsigned __int64 field08,field10; void* collectionVtable;  unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; ~CompositeStorage(){FUN_1425ec3a0(this);} };
+struct JobStorage { virtual ~JobStorage(); unsigned __int64 field08,field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; };
+struct JobBase_FUN_1425ec3a0 : JobStorage, JobCollectionStorage { virtual ~JobBase_FUN_1425ec3a0(); };
 struct QueueEntry { unsigned __int64 field00,field08,field10; };
 struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){FUN_1429372a8(entries,sizeof(QueueEntry),2,FUN_1425fc150);} };
-struct ImplStorage { CompositeStorage base; Queue queue; };
-struct AsyncOperationStorage { void* vtable; ~AsyncOperationStorage(){vtable=DAT_14304dad0;} };
-struct ObservableStorage:public AsyncOperationStorage { unsigned __int64 field08,field10,field18,field20; ~ObservableStorage(){vtable=DAT_14304dc58;FUN_1425fc630(this);} };
+// Never final classes, so they have no tables of their own.
+struct __declspec(novtable) FlowStorage : JobBase_FUN_1425ec3a0 { virtual ~FlowStorage() {} };
+struct __declspec(novtable) ImplStorage : FlowStorage { Queue queue; virtual ~ImplStorage() {} };
+struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
+struct ObservableStorage : public AsyncOperationStorage {
+    unsigned __int64 field08, field10, field18, field20;
+    virtual ~ObservableStorage() { FUN_1425fc630(this); }
+};
 struct CallbackHandle { void* pointer; void(*destroy)(void*); ~CallbackHandle(){if(destroy)destroy(pointer);pointer=0;} };
-class FUN_1425fef70:public ImplStorage { public: ObservableStorage operation; CallbackHandle callback; ~FUN_1425fef70(); };
+class FUN_1425fef70 : public ImplStorage, public ObservableStorage { public: CallbackHandle callback; virtual ~FUN_1425fef70(); };
 // src: RTTI ResumeFlow destructor and its Job, IJobCollection and operation vtables, 0x1425fef70
-FUN_1425fef70::~FUN_1425fef70(){base.jobVtable=DAT_14304e258;base.collectionVtable=DAT_14304e2a8;operation.vtable=DAT_14304e2b8;FUN_1425fc630(&operation);}
+FUN_1425fef70::~FUN_1425fef70(){FUN_1425fc630(static_cast<ObservableStorage*>(this));}
 }   // namespace f4m_1425fef70

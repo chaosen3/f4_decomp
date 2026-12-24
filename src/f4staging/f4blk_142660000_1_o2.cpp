@@ -710,25 +710,10 @@ void** FUN_142661930(void** apThis)
 
 // @f4 0x142661be0
 namespace f4m_142661be0 {
-// src: RTTI 0x142661be0 (vtables in the code)
-// The destructor of bnet::BaseCallbackJob<bnet::Sequence<bnet::ta::ThreadSafe, bnet::ta::ErrorPropagation>,
-// bnet::Callback<bnet::UniquePtr<bnet::ExternalAccountInfo>, bnet::HttpResponseInfo>, bnet::ta::ThreadSafe>:
-// releases the callback, destroys the job queue, then runs the base destructor.
-
-// bnet::BaseCallbackJob<...> vftables (for its Job and IJobCollection bases)
-extern const void* const DAT_14305d708[];
-extern const void* const DAT_14305d760[];
-// bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> vftable
-extern const void* const DAT_143043068[];
-
-// `eh vector destructor iterator'
 void FUN_1429372a8(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDtor)(void*));
-// the destructor of one queue slot
 void FUN_1425afd50(void* apSlot);
 
 namespace bnet {
-
-// src: RTTI (bnet::UniquePtr<T>)
 template <class T>
 class UniquePtr {
 public:
@@ -739,97 +724,65 @@ public:
         pObject = 0;
     }
 
-    T* pObject;               // 00
-    void (*pDeleter)(T*);     // 08
+    T* pObject;
+    void (*pDeleter)(T*);
 };
 
 class ExternalAccountInfo;
+class Job;
+struct JobStorage { virtual ~JobStorage(); unsigned __int64 field08, field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20[25]; };
+struct JobBase_FUN_1425ec3a0 : JobStorage, JobCollectionStorage { virtual ~JobBase_FUN_1425ec3a0(); };
+template <class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue() {} unsigned __int64 head; };
+struct JobQueueSlot { char Storage[0x40]; };
+struct JobQueue {
+    IProducerConsumerQueue<Job> Interface;
+    JobQueueSlot Slots[2];
 
-// src: RTTI (bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>, vftable only)
-struct IProducerConsumerQueueJob {
-    ~IProducerConsumerQueueJob() { pVftable = DAT_143043068; }
-
-    const void* const* pVftable;   // 00
-};
-
-// One slot of the queue (0x40 bytes).
-struct JobQueueSlot {
-    char Storage[0x40];
-};
-
-// src: RTTI (the fixed two-slot producer/consumer job queue)
-struct JobQueue : public IProducerConsumerQueueJob {
     ~JobQueue() { FUN_1429372a8(Slots, sizeof(JobQueueSlot), 2, FUN_1425afd50); }
+};
+// Never the final class, so it has no tables of its own.
+struct __declspec(novtable) JobHolder : JobBase_FUN_1425ec3a0 { virtual ~JobHolder() {} };
+struct __declspec(novtable) QueueJobBase : JobHolder {
+    JobQueue Jobs;
 
-    void* pHead;              // 08
-    JobQueueSlot Slots[2];    // 10
+    virtual ~QueueJobBase() {}
 };
 
-class ExternalAccountInfoCallbackJob;
-
-// the base destructor
-void FUN_1425ec3a0(void* apThis);
-
-// src: RTTI (bnet::BaseCallbackJob's base part, destroyed out of line)
-struct CallbackJobBase {
-    ~CallbackJobBase() { FUN_1425ec3a0(this); }
-
-    const void* const* pJobVftable;             // 000
-    char unk008[0x18 - 0x08];
-    const void* const* pJobCollectionVftable;   // 018
-    char unk020[0xe8 - 0x20];
-};
-
-// src: RTTI (bnet::BaseCallbackJob<..., Callback<UniquePtr<ExternalAccountInfo>, HttpResponseInfo>, ...>)
-class ExternalAccountInfoCallbackJob : public CallbackJobBase {
+class ExternalAccountInfoCallbackJob_FUN_142661be0 : public QueueJobBase {
 public:
-    __forceinline ~ExternalAccountInfoCallbackJob()
-    {
-        pJobVftable = DAT_14305d708;
-        pJobCollectionVftable = DAT_14305d760;
-    }
+    virtual ~ExternalAccountInfoCallbackJob_FUN_142661be0();
 
-    void FUN_142661be0();
-
-    JobQueue Jobs;                              // 0e8
     char unk178[0x188 - 0x178];
-    UniquePtr<ExternalAccountInfo> Result;      // 188
+    UniquePtr<ExternalAccountInfo> Result;
 };
 
-// The destructor body (the target has no symbol of its own).
-void ExternalAccountInfoCallbackJob::FUN_142661be0()
-{
-    this->ExternalAccountInfoCallbackJob::~ExternalAccountInfoCallbackJob();
-}
-
+// src: RTTI 0x142661be0 (vtables in the code)
+// src: RTTI (bnet::UniquePtr<T>)
+// src: RTTI (bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>, vftable only)
+// src: RTTI (the fixed two-slot producer/consumer job queue)
+// src: RTTI (bnet::BaseCallbackJob's base part, destroyed out of line)
+// src: RTTI (bnet::BaseCallbackJob<..., Callback<UniquePtr<ExternalAccountInfo>, HttpResponseInfo>, ...>)
+ExternalAccountInfoCallbackJob_FUN_142661be0::~ExternalAccountInfoCallbackJob_FUN_142661be0() {}
 }
 }   // namespace f4m_142661be0
 
 // @f4 0x142661c80
 namespace f4m_142661c80 {
-extern "C" {
-    extern void* DAT_14305d6c8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_142661c80 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_142661c80() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_142661c80() {}
 };
 
 struct Callback_142661c80 : public CallbackBase_142661c80 {
-    ~Callback_142661c80();
+    virtual ~Callback_142661c80();
 };
 
 // src: PDB 1.10.155
 Callback_142661c80::~Callback_142661c80() {
-    vftable = &DAT_14305d6c8;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -839,29 +792,20 @@ Callback_142661c80::~Callback_142661c80() {
 
 // @f4 0x142661cd0
 namespace f4m_142661cd0 {
-extern "C" {
-    extern void* DAT_14305d6c8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_142661cd0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_142661cd0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_142661cd0() {}
 };
 
 struct Callback_142661cd0 : public CallbackBase_142661cd0 {
-    ~Callback_142661cd0();
+    virtual ~Callback_142661cd0();
 };
 
 // src: PDB 1.10.155
 Callback_142661cd0::~Callback_142661cd0() {
-    vftable = &DAT_14305d6c8;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -966,12 +910,14 @@ void FUN_142661df0(OwnerSlot58A* self)
 
 // @f4 0x142661e30
 namespace f4m_142661e30 {
-extern char DAT_14304dc58[],DAT_14304dad0[];
 extern void FUN_1425fc630(void*);
 extern void FUN_142661be0(void*);
 struct RootStorage {  unsigned __int64 field000; unsigned __int64 field008; unsigned __int64 field010; unsigned __int64 field018; unsigned __int64 field020; unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; unsigned __int64 field120; unsigned __int64 field128; unsigned __int64 field130; unsigned __int64 field138; unsigned __int64 field140; unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; ~RootStorage(){FUN_142661be0(this);} };
-struct AsyncOperationStorage { void* vtable; ~AsyncOperationStorage(){vtable=DAT_14304dad0;} };
-struct ObservableStorage:public AsyncOperationStorage { unsigned __int64 field08,field10,field18,field20; ~ObservableStorage(){vtable=DAT_14304dc58;FUN_1425fc630(this);} };
+struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
+struct ObservableStorage : public AsyncOperationStorage {
+    unsigned __int64 field08, field10, field18, field20;
+    virtual ~ObservableStorage() { FUN_1425fc630(this); }
+};
 class FUN_142661e30:public RootStorage { public: ObservableStorage operation; ~FUN_142661e30(); };
 // src: RTTI Observable<AsyncOperation,BNetError> base cleanup at +0x198, 0x142661e30
 FUN_142661e30::~FUN_142661e30(){}

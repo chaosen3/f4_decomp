@@ -603,12 +603,10 @@ bnet::ConfigurationEntryPool<bnet::ConfigurationEntryString, const char*>::Confi
 
 // @f4 0x1425e8c30
 namespace f4m_1425e8c30 {
-extern "C" {
-extern const unsigned char DAT_14304b938[];
-void FUN_1425a7e40(void* allocator, void* source);
-}
 
 struct PoolAllocator {
+    PoolAllocator(PoolAllocator& source);
+
     unsigned char storage[0x10];
 };
 
@@ -616,51 +614,51 @@ struct PoolEntry {
     unsigned char storage[0x98];
 };
 
-struct FixedPool {
-    const void* vftable;
+struct PoolBase {
+    PoolBase() {}
+    virtual ~PoolBase();
+};
+
+struct FixedPool : PoolBase {
     PoolAllocator allocator;
     PoolEntry entries[50];
     PoolEntry* freeList[50];
     PoolEntry* firstFree;
 
     FixedPool(PoolAllocator& source);
+    virtual ~FixedPool();
 };
 
-// bnet::_impl::FixedPool<152,50>::FixedPool<152,50>  // src: PDB 1.10.155
-FixedPool::FixedPool(PoolAllocator& source)
+FixedPool::FixedPool(PoolAllocator& source) : allocator(source)
 {
-    try {
-        vftable = DAT_14304b938;
-        FUN_1425a7e40(&allocator, &source);
-        std::memset(&firstFree, 0, sizeof(firstFree));
-        PoolEntry** link = freeList;
-        PoolEntry* entry = entries;
-        __int64 count = 50;
-        do {
-            *link = entry;
-            ++entry;
-            ++link;
-        } while (--count != 0);
-    } catch (...) {
-        firstFree = nullptr;
-        throw;
-    }
+    memset(&firstFree, 0, sizeof(firstFree));
+    PoolEntry** link = freeList;
+    PoolEntry* entry = entries;
+    __int64 count = 50;
+    do {
+        *link = entry;
+        ++entry;
+        ++link;
+    } while (--count != 0);
 }
+
 }   // namespace f4m_1425e8c30
 
 // @f4 0x1425e8ca0
 namespace f4m_1425e8ca0 {
 // src: PC_PDB_2019 0x1425e8ca0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425e8ca0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425e8ca0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -671,9 +669,6 @@ void FUN_1425e9d50(void* apThis);
 
 FixedVectorImpl2_1425e8ca0::FixedVectorImpl2_1425e8ca0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -684,16 +679,18 @@ FixedVectorImpl2_1425e8ca0::FixedVectorImpl2_1425e8ca0()
 // @f4 0x1425e8ce0
 namespace f4m_1425e8ce0 {
 // src: PC_PDB_2019 0x1425e8ce0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425e8ce0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425e8ce0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -704,9 +701,6 @@ void FUN_1425e9d50(void* apThis);
 
 FixedVectorImpl2_1425e8ce0::FixedVectorImpl2_1425e8ce0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -814,10 +808,17 @@ public:
     char data[0x1f68];
 };
 }
-struct Configuration_1425e8f00 {
-    bool loaded;
+struct ConfigurationHead {
     __int64 a, b, c, d;
     char unset[0x140];
+
+    ConfigurationHead() : a(0), b(0), c(0), d(0) {}
+    ~ConfigurationHead();
+};
+
+struct Configuration_1425e8f00 {
+    bool loaded;
+    ConfigurationHead head;
     bnet::ConfigurationEntryPool<bnet::ConfigurationEntryInteger, int> ints;
     bnet::ConfigurationEntryPool<bnet::ConfigurationEntryLong, __int64> longs;
     bnet::ConfigurationEntryPool<bnet::ConfigurationEntryFloat, float> floats;
@@ -826,7 +827,7 @@ struct Configuration_1425e8f00 {
     Configuration_1425e8f00();
 };
 
-Configuration_1425e8f00::Configuration_1425e8f00() : loaded(false), a(0), b(0), c(0), d(0)
+Configuration_1425e8f00::Configuration_1425e8f00() : loaded(false)
 {
 }
 }   // namespace f4m_1425e8f00

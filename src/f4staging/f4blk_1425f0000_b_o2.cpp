@@ -539,10 +539,7 @@ bnet::UniquePtr<bnet::BaseCallback> FUN_1425fbb70(
     bnet::UniquePtr<bnet::BaseCallback>&& ptr,
     void (*newDeleter)(bnet::BaseCallback*))
 {
-    bnet::UniquePtr<bnet::BaseCallback> tmp(ptr.Release(), newDeleter);
-    bnet::UniquePtr<bnet::BaseCallback> result;
-    result.Swap(tmp);
-    return result;
+    return bnet::UniquePtr<bnet::BaseCallback>(bnet::UniquePtr<bnet::BaseCallback>(ptr.Release(), newDeleter));
 }
 }   // namespace f4m_1425fbb70
 
@@ -560,64 +557,60 @@ void* FUN_1425fbba0(void* self, void* input, const void*, uintptr_t key)
 
 // @f4 0x1425fbc10
 namespace f4m_1425fbc10 {
-// FUN_1425fbc10: constructor of the non-thread-safe bnet job composite (src: RTTI vftables).
-extern "C" {
-void FUN_1425ec320(void* self);                 // base constructor
-void FUN_1425ec3a0(void* self);                 // base destructor
-void FUN_142937244(void* first, unsigned int itemSize, int count,
-                   void (*ctor)(void*), void (*dtor)(void*));  // `eh vector constructor iterator'
-void FUN_1429372a8(void* first, unsigned int itemSize, unsigned int count,
-                   void (*dtor)(void*));        // `eh vector destructor iterator'
-void DAT_1425fbec0(void*);                      // element constructor
-void DAT_1425fc150(void*);                      // element destructor
-char DAT_14304db98[];                           // bnet::Job vftable
-char DAT_14304dbe8[];                           // bnet::IJobCollection vftable
-char DAT_14304db58[];                           // bnet::ProducerConsumerQueue vftable
-}
 
 struct Element {
+    Element();
+    ~Element();
+
     void* a;
     void* b;
     void* c;
 };
 
-struct Queue {
-    void* vtbl;      // +0
-    int state;       // +8
-    Element elems[2]; // +0x10
+struct QueueInterface {
+    QueueInterface() {}
+    virtual ~QueueInterface();
 };
 
-struct Composite {
-    void* jobVtbl;     // +0x00
-    char pad08[0x10];  // +0x08
-    void* collVtbl;    // +0x18
-    char pad20[0xc0];  // +0x20
-    Queue queue;       // +0xe0
+struct Queue : QueueInterface {
+    __forceinline Queue() : state(0) {}
+    virtual ~Queue();
+
+    int state;           // +0x8
+    Element elems[2];    // +0x10
 };
 
+struct Job {
+    virtual ~Job();
+
+    char pad08[0x10];
+};
+
+struct Collector {
+    virtual ~Collector();
+
+    char pad20[0xc0];
+};
+
+struct Worker : Job, Collector {
+    Worker();
+    virtual ~Worker();
+};
+
+struct Composite : Worker {
+    __forceinline Composite() {}
+    virtual ~Composite();
+
+    Queue queue;         // +0xe0
+};
+
+// FUN_1425fbc10: constructor of the non-thread-safe bnet job composite (src: RTTI vftables).
 void* FUN_1425fbc10(Composite* self)
 {
-    Queue* q;
-    try {
-        try {
-            FUN_1425ec320(self);
-        } catch (...) {
-            throw;
-        }
-        self->jobVtbl = DAT_14304db98;
-        self->collVtbl = DAT_14304dbe8;
-        q = &self->queue;
-        q->vtbl = DAT_14304db58;
-        q->state = 0;
-        FUN_142937244(q->elems, 0x18, 2, DAT_1425fbec0, DAT_1425fc150);
-    } catch (...) {
-        q->vtbl = DAT_14304dbe8;
-        FUN_1429372a8(q->elems, 0x18, 2, DAT_1425fc150);
-        FUN_1425ec3a0(self);
-        throw;
-    }
+    self->Composite::Composite();
     return self;
 }
+
 }   // namespace f4m_1425fbc10
 
 // @f4 0x1425fbc90
@@ -677,13 +670,12 @@ template<> Observable<AsyncOperation, BNetError>::Observable()
 
 // @f4 0x1425fbd20
 namespace f4m_1425fbd20 {
-extern uint8_t DAT_14304db58;
 extern uint8_t DAT_1425fc150;
 extern uint8_t DAT_1425fbec0;
 
 void FUN_142937244(void* lanes, uint64_t itemSize, int count, const void* ctor, const void* dtor);
 
-// One queue lane.
+
 struct Lane_1425fbd20
 {
     void* m0;
@@ -691,30 +683,30 @@ struct Lane_1425fbd20
     void* m10;
 };
 
-// Base holding the vtable; destroyed out of line.
+
 struct QueueBase_1425fbd20
 {
-    QueueBase_1425fbd20(void* vtbl) : vtable(vtbl) {}
-    ~QueueBase_1425fbd20();
-    void* vtable;
+    QueueBase_1425fbd20() {}
+    virtual ~QueueBase_1425fbd20();
 };
+
 
 // src: RTTI (bnet::ProducerConsumerQueue<UniquePtr<Job>, NonThreadSafe>)
 struct Queue_1425fbd20 :QueueBase_1425fbd20
 {
     Queue_1425fbd20();
+    virtual ~Queue_1425fbd20();
 
     int m_count;
     Lane_1425fbd20 m_lanes[2];
 };
 
 Queue_1425fbd20::Queue_1425fbd20()
-    : QueueBase_1425fbd20(&DAT_14304db58)
-    , m_count(0)
+    : m_count(0)
 {
     FUN_142937244(m_lanes, sizeof(Lane_1425fbd20), 2, &DAT_1425fbec0, &DAT_1425fc150);
 }
-}   // namespace f4m_1425fbd20
+}
 
 // @f4 0x1425fbd80
 namespace f4m_1425fbd80 {
