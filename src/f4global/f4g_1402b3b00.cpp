@@ -1,5 +1,6 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -52,7 +53,6 @@ namespace BSGraphics
 class BSGeometrySegmentSharedData;
 template <class T> class NiPointer;
 template <class T> class BSTSmartPointerIntrusiveRefCount;
-class NiExtraData;
 class NiExtraDataContainer;
 class NiProperty;
 class NiTimeController;
@@ -297,23 +297,6 @@ namespace BGSBodyPartDefs
 }
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, virtual slots 40 to 43 (overload groups in descending slot order), static members, the size, 0x18, gaps named by their offset)
-class NiExtraData : public NiObject
-{
-public:
-    NiExtraData(const BSFixedString& kName);
-    NiExtraData();
-
-    virtual ~NiExtraData();
-    virtual bool KeepForExport() const;
-    virtual bool KeepForExporterOnly() const;
-    virtual bool IsStreamable() const;
-    virtual bool IsCloneable() const;
-
-    static const NiRTTI ms_RTTI;
-
-    BSFixedString m_kName;
-};
-
 // src: PDB 1.10.155 (class, bases, the member template, 0x18; template parameter names are ours)
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
