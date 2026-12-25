@@ -66,10 +66,7 @@ namespace f4m_1401d7370 {
 // src: PC_PDB_2019 0x1401d7370
 // Shared/Misc/LipSynchAnim.cpp
 
-// src: the 1.10.155 PDB and include/SEX.h. This copy had the two the wrong way round (SEX_FEMALE = 0, SEX_MALE = 1),
-// against the shared header, against the PDB and against f4m_1401d74d0's copy below, which has them right. Reported by
-// RedWatchWanderer on #6. Only the index ever reaches the bytes, never the enumerator, so nothing was mis-assembled;
-// what it did was tell a reader that row 0 of DAT_1458d5640 is the female one.
+// src: the 1.10.155 PDB and include/SEX.h.
 // It stays a private copy rather than including SEX.h: the enum is part of the parameter's decorated name
 // (W4SEX@2@, a back-reference to this namespace), so moving it to file scope would rename the function.
 enum SEX {

@@ -31,9 +31,7 @@ typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, BSResource::Ent
 class BSFaceGenAnimationData
 {
 public:
-    // src: the 1.10.155 PDB, which carries these four enumerators (reported by RedWatchWanderer on #6). The LS_* names
-    // this replaces were invented in #4 and described the states wrongly: LS_START is the playing state, LS_FADE the
-    // ending one and LS_DONE "no lip". f4blk_140830000_c_f5.cpp had LIP_SYNC_PLAYING of its own before #4 took it.
+    // src: the 1.10.155 PDB, which carries these four enumerators with exactly these names and values.
     enum LIP_SYNC_STATE {
         LIP_SYNC_STATE_NONE = 0,
         LIP_SYNC_STATE_PLAYING = 1,
