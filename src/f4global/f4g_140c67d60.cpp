@@ -8,6 +8,7 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
@@ -42,7 +43,6 @@ inline void operator delete(void* apPtr)
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class MagicTarget;
-class NiAVObject;
 class NiNode;
 class TBO_InstanceData : public BSIntrusiveRefCounted
 {
@@ -152,15 +152,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class NiAVObject: the parent and the world transform at their offsets, the size, 0x120)
-class NiAVObject
-{
-public:
-    uint64_t unk000, unk008, unk010, unk018, unk020;
-    NiNode* m_pkParent;  // 28
-    NiTransform m_kLocal;  // 30
-    NiTransform m_kWorld;  // 70
-
-};
 class NiNode : public NiAVObject
 {
 public:

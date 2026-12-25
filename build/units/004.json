@@ -38989,8 +38989,8 @@
 "?FUN_14040f290@f4m_14033fce0@@YAPEAVTESWorldSpace@1@PEBVTESObjectREFR@@@Z":"0x14040f290",
 "?FUN_140d8a160@f4m_14033fce0@@YA_NPEBVActor@@@Z":"0x140d8a160",
 "?FUN_140da8ba0@f4m_14033fce0@@YAXPEAVActor@@AEBVNiPoint3@@@Z":"0x140da8ba0",
-"?FUN_141ba3be0@f4m_14033fce0@@YAXPEAVNiAVObject@1@AEAVNiUpdateData@1@@Z":"0x141ba3be0",
-"?FUN_141d81150@f4m_14033fce0@@YAXPEAVNiAVObject@1@_N@Z":"0x141d81150",
+"?FUN_141ba3be0@f4m_14033fce0@@YAXPEAVNiAVObject@@AEAVNiUpdateData@1@@Z":"0x141ba3be0",
+"?FUN_141d81150@f4m_14033fce0@@YAXPEAVNiAVObject@@_N@Z":"0x141d81150",
 "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z":"0x141b906a0"
 }
 },
@@ -49643,7 +49643,7 @@
 }
 ],
 "symbols":{
-"??$TraverseScenegraphGeometries@ULambda_140361ff0@f4m_140372380@@@BSVisit@f4m_140372380@@YA?AW4BSVisitControl@01@PEAVNiAVObject@1@AEAULambda_140361ff0@1@@Z":"0x140361ff0",
+"??$TraverseScenegraphGeometries@ULambda_140361ff0@f4m_140372380@@@BSVisit@f4m_140372380@@YA?AW4BSVisitControl@01@PEAVNiAVObject@@AEAULambda_140361ff0@1@@Z":"0x140361ff0",
 "__imp_GetTickCount64":"0x142c17510",
 "__imp_ReleaseSemaphore":"0x142c17400",
 "__imp_WaitForSingleObject":"0x142c172a8"
@@ -133757,7 +133757,7 @@
 "?HasHit@bhkPickData@f4m_1405123e0@@QEBA_NXZ":"0x141d72fd0",
 "?InitialReserve@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@II@Z":"0x141b10d50",
 "?IsCoordInLoadedArea@TES@f4m_1405123e0@@QEAA_NAEBVNiPoint3@@@Z":"0x1400f7200",
-"?Pick@TES@f4m_1405123e0@@QEAAPEAVNiAVObject@2@AEAVbhkPickData@2@@Z":"0x1400fbe70",
+"?Pick@TES@f4m_1405123e0@@QEAAPEAVNiAVObject@@AEAVbhkPickData@2@@Z":"0x1400fbe70",
 "?SetCount@ExtraDataList@f4m_1405123e0@@QEAAXF@Z":"0x140086fb0",
 "?SetHealth@TESObjectREFR@f4m_1405123e0@@QEAAXM@Z":"0x14047e5d0",
 "?SetOverrideName@ExtraDataList@f4m_1405123e0@@QEAAXPEBD@Z":"0x140089440",

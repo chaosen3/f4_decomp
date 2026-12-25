@@ -7,6 +7,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
@@ -33,7 +34,6 @@ class CombatController;
 class CombatInventory;
 class CombatPath;
 class HandleManager;
-class NiAVObject;
 class TESAmmo;
 class TESBoundObject;
 class TESObjectWEAP;
@@ -478,12 +478,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base, the destructor)
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual ~NiAVObject();
-};
-
 // src: PDB 1.10.155 (class, members at their offsets, the size, 0x60, the nested ObjectData and SearchData; the ObjectArray member is at the start)
 class CombatRange
 {

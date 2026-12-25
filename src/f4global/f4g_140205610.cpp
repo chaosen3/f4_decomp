@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 
 #include "havok_base.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 
@@ -162,12 +163,6 @@ class bhkWorldReadGuard {
                 FUN_141d6d8b0(world);
         }
     }
-};
-
-class NiAVObject {
-  public:
-    char sceneState[0x70];
-    NiTransform m_kWorld;
 };
 
 struct ReferenceMethods {

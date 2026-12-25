@@ -1,6 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "f4_common.h"
 #include <xmmintrin.h>
@@ -8,11 +9,6 @@
 #include "Actor.h"
 #include "NiTransform.h"
 
-class NiAVObject {
-public:
-  char sceneObject[0x70];
-  NiTransform m_kWorld;
-};
 // The primary table calls Get3D at slot 140, beyond the declared form virtuals.
 struct ReferenceDispatch {
   void *beforeGet3D[140];

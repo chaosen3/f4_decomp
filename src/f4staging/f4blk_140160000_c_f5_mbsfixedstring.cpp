@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <intrin.h>
@@ -18,7 +19,6 @@ namespace f4m_14016cc90 {
 class TESObjectREFR;
 class BGSSoundDescriptorForm;
 class BSAudioManager;
-class NiAVObject;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& ruiHash, unsigned int uiKey, unsigned int uiSeed);
@@ -65,14 +65,6 @@ class BSAudioManager
 public:
     float GetListenerDistanceSq(const NiPoint3& rPoint) const;
     bool GetSoundHandle(BSSoundHandle& rSoundHandle, const BSISoundDescriptor& rDescriptor, float fDistance, unsigned int uiFlags, BSISoundDescriptor::ExtraResolutionData* pExtraResolutionData);
-};
-
-class NiAVObject
-{
-public:
-    unsigned char unknown000[0x70];
-    NiTransform m_kWorld;
-    unsigned char unknown0b0[0x70];
 };
 
 class TESObjectREFR

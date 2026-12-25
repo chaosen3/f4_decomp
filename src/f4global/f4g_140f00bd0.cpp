@@ -30,6 +30,7 @@ public:
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
@@ -311,7 +312,6 @@ class MovementControllerNPC;
 class MovementMessageActorCollision;
 class MovementMessageNewPath;
 class MovementMessageUpdateRequestImmediate;
-class NiAVObject;
 class NiNode;
 class NiPoint3;
 class NiPoint3A;
@@ -910,17 +910,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class NiAVObject: the transforms at their offsets)
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    NiNode* m_pkParent;      // 28
-    NiTransform m_kLocal;    // 30
-    NiTransform m_kWorld;    // 70
-};
-
 // the detection data an actor's knowledge points to (members as far as this function reads them)
 struct ActorKnowledgeData
 {

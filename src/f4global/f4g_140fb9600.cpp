@@ -1,6 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
@@ -40,16 +41,6 @@ struct WorldLock {
     }
 };
 
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-class NiAVObject {
-  public:
-    char base[0x30];
-    NiTransform m_kLocal, m_kWorld;
-    NiBound m_kWorldBound;
-};
 class BGSProjectile {
   public:
     char formState[192];

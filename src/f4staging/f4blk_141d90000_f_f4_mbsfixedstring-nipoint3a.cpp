@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 #include "NiPoint3A.h"
 #include "NiTransform.h"
 
@@ -16,11 +17,6 @@ namespace f4m_141d9faf0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class NiAVObject {
-public:
-    unsigned char objectState[0x30];
-    NiTransform m_kLocal;
-};
 class bhkNPCollisionObject {
 public:
     unsigned char collisionState[0x10];

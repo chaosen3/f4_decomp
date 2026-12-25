@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "hkcdRay.h"
 #include "Actor.h"
+#include "NiAVObject.h"
 
 static __forceinline void setDirection(const hkVector4f &direction, const hkSimdFloat32 &fraction,
                                        hkcdRay *ray) {
@@ -220,7 +221,6 @@ class bhkWorldReadGuard {
     }
 };
 
-class NiAVObject {};
 class NiNode : public NiAVObject {};
 class bhkPickData {
   public:

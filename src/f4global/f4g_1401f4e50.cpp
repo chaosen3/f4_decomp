@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
@@ -34,34 +35,6 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 // src: PC_PDB_2019 layouts (NiObjectNET, NiAVObject, NiBound); only the members up to the world bound
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x0
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };                    // 0xc
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;                        // 0x10
-    NiPointer<NiTimeController> m_spControllers;  // 0x18
-    NiExtraDataContainer* pExtra;                 // 0x20
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;       // 0x28
-    NiTransform m_kLocal;     // 0x30
-    NiTransform m_kWorld;     // 0x70
-    NiBound m_kWorldBound;    // 0xb0
-};
-
 // TESObjectREFR.h does not model the virtual table: the bases as in that header, the slots after TESForm's up to Get3D
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {

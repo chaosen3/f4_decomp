@@ -9,6 +9,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
@@ -48,7 +49,6 @@ class AIProcessX;
 class TESObjectREFRX;
 class TESRace;
 class TESObjectCELL;
-class NiAVObject;
 class NiCamera;
 class BShkbAnimationGraph;
 class BSAnimationGraphManager;
@@ -274,12 +274,6 @@ public:
 };
 
 // src: PDB 1.10.155 (Update and its parameter)
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& arData);
-};
-
 // src: PDB 1.10.155 (the virtual destructor, member cFormType; the size, 0x20); its other slots by their offset
 class TESFormX
 {

@@ -12,6 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
@@ -34,22 +35,6 @@ class bhkCharacterController;
 class hknpBSWorld;
 
 // stand-in for the scene graph object: the world transform at its offset
-class NiObjectNET : public NiRefObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
-
 class NiNode : public NiAVObject
 {
 };

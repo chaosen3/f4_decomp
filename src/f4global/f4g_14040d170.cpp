@@ -1,11 +1,11 @@
 #include "Actor.h"
 #include "AIProcess.h"
+#include "NiAVObject.h"
 #include "NiPointer.h"
 
 class BGSLocation;
 class BGSSaveLoadGame;
 class ExtraDataList;
-class NiAVObject;
 class ProcessLists;
 class TES;
 class TESWorldSpace;
@@ -14,13 +14,6 @@ class bhkCharacterController;
 
 class NiNode;
 class NiRTTI;
-class NiAVObject : public NiRefObject {
-  public:
-    virtual const NiRTTI *GetRTTI() const;
-    virtual const NiNode *IsNodeConst() const;
-    virtual NiNode *IsNode();
-};
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 extern ObjectRefHandle DAT_1438cce04;
 // CreateHandle fills the result address supplied before the reference argument.

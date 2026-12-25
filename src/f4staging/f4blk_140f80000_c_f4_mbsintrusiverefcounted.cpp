@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "NiAVObject.h"
 #include "NiPointer.h"
 #include "TESObjectREFR.h"
 #include "Setting.h"
@@ -51,56 +52,6 @@ private:
 };
 
 // src: PDB 1.10.155, SetAppCulled and its virtual slot
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual void unknownVirtual010();
-    virtual void unknownVirtual018();
-    virtual void unknownVirtual020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknownVirtual038();
-    virtual void unknownVirtual040();
-    virtual void unknownVirtual048();
-    virtual void unknownVirtual050();
-    virtual void unknownVirtual058();
-    virtual void unknownVirtual060();
-    virtual void unknownVirtual068();
-    virtual void unknownVirtual070();
-    virtual void unknownVirtual078();
-    virtual void unknownVirtual080();
-    virtual void unknownVirtual088();
-    virtual void unknownVirtual090();
-    virtual void unknownVirtual098();
-    virtual void unknownVirtual0a0();
-    virtual void unknownVirtual0a8();
-    virtual void unknownVirtual0b0();
-    virtual void unknownVirtual0b8();
-    virtual void unknownVirtual0c0();
-    virtual void unknownVirtual0c8();
-    virtual void unknownVirtual0d0();
-    virtual void unknownVirtual0d8();
-    virtual void unknownVirtual0e0();
-    virtual void unknownVirtual0e8();
-    virtual void unknownVirtual0f0();
-    virtual void unknownVirtual0f8();
-    virtual void unknownVirtual100();
-    virtual void unknownVirtual108();
-    virtual void unknownVirtual110();
-    virtual void unknownVirtual118();
-    virtual void unknownVirtual120();
-    virtual void unknownVirtual128();
-    virtual void unknownVirtual130();
-    virtual void unknownVirtual138();
-    virtual void unknownVirtual140();
-    virtual void unknownVirtual148();
-    virtual void unknownVirtual150();
-    virtual void unknownVirtual158();
-    virtual void unknownVirtual160();
-    virtual void SetAppCulled(bool abAppCulled);
-};
-
-
 // src: PDB 1.10.155, reference count and deletion contract
 class IOTask
 {
