@@ -340,7 +340,7 @@ public:
     virtual NiLight* IsLight();
     virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
     virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
     virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
     virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& cloneData);
@@ -352,7 +352,7 @@ public:
     virtual void ProcessClone(NiCloningProcess& cloning);
     virtual void PostLinkObject(NiStream& stream);
     virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI();
+    virtual const NiRTTI* GetStreamableRTTI() const;
     virtual uint32_t GetBlockAllocationSize() const;
     virtual NiObjectGroup* GetGroup() const;
     virtual void SetGroup(NiObjectGroup* group);
@@ -525,7 +525,7 @@ public:
     virtual NiLight* IsLight();
     virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
     virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
     virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
     virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& cloneData);
@@ -643,7 +643,7 @@ public:
     virtual NiLight* IsLight();
     virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
     virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
     virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
     virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& cloneData);
