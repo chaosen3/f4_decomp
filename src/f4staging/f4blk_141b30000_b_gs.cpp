@@ -124,12 +124,7 @@ typedef std::basic_string<wchar_t, std::char_traits<wchar_t>, myallocator<wchar_
 
 struct WString : public WStringBase
 {
-    WString(const wchar_t* text)
-    {
-        assign(text, traits_type::length(text));
-    }
-
-    WString& assign(const wchar_t* text, size_t count);
+    WString(const wchar_t* text) : WStringBase(text) {}
 };
 
 class WStringSet

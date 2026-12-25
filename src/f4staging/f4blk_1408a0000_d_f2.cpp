@@ -214,9 +214,7 @@ struct U_lframe_1408ad160 { __int64 q[6]; U_lframe_1408ad160() {} }; __int64 FUN
             FUN_14249e9d0((__int64)(v1093), (float)(v1100), (float)(v1104), (__int64)(v1095), (__int64)(v1009));
         }
 
-        goto Lret;
     }
-    Lret:;
     return v1009;
 }
 }   // namespace f4m_1408ad160

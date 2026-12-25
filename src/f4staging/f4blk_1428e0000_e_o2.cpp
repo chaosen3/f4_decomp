@@ -5,6 +5,8 @@
 #include <math.h>
 #include <stddef.h>
 
+namespace Umbra { class OutOfMemoryException {}; }
+
 // @f4 0x1428ee000
 namespace f4m_1428ee000 {
 namespace Umbra
@@ -333,7 +335,7 @@ void ShapeTreeBuilder::FUN_1428ee1a0(NodeSource* source, SplitTree* tree, int32_
 // @f4 0x1428ee5e0
 namespace f4m_1428ee5e0 {
 namespace Umbra {
-class OutOfMemoryException {};
+using ::Umbra::OutOfMemoryException;
 class Allocator {
 public:
     virtual ~Allocator();

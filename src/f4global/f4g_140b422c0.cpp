@@ -1,5 +1,6 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "TESForm.h"
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
@@ -141,7 +142,6 @@ namespace DirectX
 // the two the game calls (123 and the 139/140 pair, in reverse declaration order) at their PDB offsets, the rest
 // by offset. Its secondary bases are inside the gap at 0x20.
 
-class NiAVObject;
 
 // src: PDB 1.10.155 (members, the converting constructor and the dereference)
 // src: PDB 1.10.155 (class, primary virtual slots 74-140, the size 0x110; gaps named by their vtable offset)
@@ -230,15 +230,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class, members; the size 0x120)
-class NiAVObject
-{
-public:
-    unsigned char unknown000[0x30];
-    NiTransform m_kLocal;   // 0x30
-    NiTransform m_kWorld;   // 0x70
-    unsigned char unknown0b0[0x70];
-};
-
 // src: PDB 1.10.155 (class, bases, members; the size 0x218)
 class LooksMenu
 {

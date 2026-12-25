@@ -8,6 +8,7 @@
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include <xmmintrin.h>
@@ -95,10 +96,6 @@ public:
 };
 
 // src: PC_PDB_2019 (NiAVObject: the reference count only)
-class NiAVObject : public NiRefObject
-{
-};
-
 // The handle manager, as the game's handle look-ups use it.
 class HandleManager
 {

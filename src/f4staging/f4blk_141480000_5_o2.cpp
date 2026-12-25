@@ -177,8 +177,8 @@ struct StructuredError {
     unsigned __int64 b;
     std::string s;
     StructuredError() {}
-    StructuredError(const StructuredError& o) : a(o.a), b(o.b) { s.assign(o.s, 0, (unsigned __int64)-1); }
-    StructuredError(StructuredError&& o) : a(o.a), b(o.b) { s.assign(o.s, 0, (unsigned __int64)-1); }
+    StructuredError(const StructuredError& o) : a(o.a), b(o.b), s(o.s) {}
+    StructuredError(StructuredError&& o) : a(o.a), b(o.b), s(o.s) {}
 };
 }}
 // src: PC_PDB_2019 0x1414853d0
@@ -193,8 +193,8 @@ struct StructuredError {
     unsigned __int64 b;
     std::string s;
     StructuredError() {}
-    StructuredError(const StructuredError& o) : a(o.a), b(o.b) { s.assign(o.s, 0, (unsigned __int64)-1); }
-    StructuredError(StructuredError&& o) : a(o.a), b(o.b) { s.assign(o.s, 0, (unsigned __int64)-1); }
+    StructuredError(const StructuredError& o) : a(o.a), b(o.b), s(o.s) {}
+    StructuredError(StructuredError&& o) : a(o.a), b(o.b), s(o.s) {}
 };
 }}
 // src: PC_PDB_2019 0x141485460

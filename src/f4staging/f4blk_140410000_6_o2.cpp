@@ -436,13 +436,7 @@ extern "C" int FUN_140416590(Callback* self, bhkNPCollisionObject* apColObj)
     bhkWorld* world = self->worldHolder->world;
     bhkUtilFunctions::SyncInstanceTo3d(*apColObj->m_instance, world);
 
-    if (apColObj == self->first->m_item)
-        goto out;
-    if (HasWantedEntry(apColObj))
-        goto out;
-    if (apColObj->IsCompoundBody())
-        goto out;
-
+    if (apColObj != self->first->m_item && !HasWantedEntry(apColObj) && !apColObj->IsCompoundBody()) {
     void* result = 0;
     NiAVObject* current = apColObj->m_instance->m_next;
     while (current) {
@@ -471,7 +465,7 @@ extern "C" int FUN_140416590(Callback* self, bhkNPCollisionObject* apColObj)
             item->object = apColObj;
         }
     }
-out:
+    }
     return false;
 }
 }   // namespace f4m_140416590
@@ -652,18 +646,13 @@ extern "C" void FUN_14280f280(void* manager, Part* part, bool flag);
 // Resets the owner's part and reports it to the manager.  src: reasoned name
 int ResetPart(Owner* owner)
 {
-    if (owner == NULL)
-        goto done;
-
-    {
+    if (owner != NULL) {
         Part* part = owner->vtable->getPart(owner);
         if (part != NULL) {
             part->vtable->configure(part, 0);
             FUN_14280f280(DAT_146721b70, part, true);
         }
     }
-
-done:
     return 0;
 }
 }   // namespace f4m_140416810

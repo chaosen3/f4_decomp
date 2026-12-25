@@ -106,31 +106,23 @@ void FUN_141497590(std::set<std::string>* valid_keys)
     *(uint64_t*)((uint8_t*)valid_keys + 8) = 0;
 
     {
-        std::string key;
+        std::string key("indentation");
         uint64_t result[2];
-        FUN_1402627d0(&key, "indentation", 0xb);
-        __nop();
         FUN_141484250(valid_keys, result, 0, &key, DAT_145adfa8e);
     }
     {
-        std::string key;
+        std::string key("commentStyle");
         uint64_t result[2];
-        FUN_1402627d0(&key, "commentStyle", 0xc);
-        __nop();
         FUN_141484250(valid_keys, result, 0, &key, DAT_145adfa8e);
     }
     {
-        std::string key;
+        std::string key("enableYAMLCompatibility");
         uint64_t result[2];
-        FUN_1402627d0(&key, "enableYAMLCompatibility", 0x17);
-        __nop();
         FUN_141484250(valid_keys, result, 0, &key, DAT_145adfa8e);
     }
     {
-        std::string key;
+        std::string key("dropNullPlaceholders");
         uint64_t result[2];
-        FUN_1402627d0(&key, "dropNullPlaceholders", 0x14);
-        __nop();
         FUN_141484250(valid_keys, result, 0, &key, DAT_145adfa8e);
     }
 }

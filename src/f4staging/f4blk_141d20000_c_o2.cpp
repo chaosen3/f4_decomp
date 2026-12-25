@@ -111,13 +111,15 @@ struct StaticString10 {
     char* pString;
     unsigned short sLen;
     unsigned short sMaxLen;
-    ~StaticString10() { sLen = 0; }
 };
+struct StaticString128;
+bool FUN_140c9ea80(StaticString128* str, const char* source, size_t count);
 struct StaticString128 {
     char buffer[128];
     char* pString;
     unsigned short sLen;
     unsigned short sMaxLen;
+    StaticString128(const char* text) : pString(0), sLen(0), sMaxLen(0) { FUN_140c9ea80(this, text, 0); }
     ~StaticString128() { sLen = 0; }
 };
 struct UncullFunctor {};
@@ -125,7 +127,6 @@ struct UncullFunctor {};
 extern const char DAT_142c4bb83[];
 extern const char DAT_142e36d08[];
 extern const unsigned char DAT_142e36d10[];
-bool FUN_140c9ea80(StaticString128* str, const char* source, size_t count);
 StaticString128* FUN_141d2f580(StaticString128* str, const char* suffix);
 unsigned int FUN_141d2ec40(NiAVObject* node, UncullFunctor* visitor);
 
@@ -138,13 +139,7 @@ void BSGraphics::Utility::UndoCombinations(NiNode* apNode)
 {
     UncullFunctor funcUncullTriShapes;
     {
-        StaticString128 scombinedName;
-
-        const char* nodeName = apNode->m_kName.QString();
-        scombinedName.pString = 0;
-        scombinedName.sLen = 0;
-        scombinedName.sMaxLen = 0;
-        FUN_140c9ea80(&scombinedName, nodeName, 0);
+        StaticString128 scombinedName(apNode->m_kName.QString());
 
         StaticString10 combined;
         combined.sLen = 0;

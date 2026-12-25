@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
 
@@ -21,12 +22,6 @@ float Float0To1();
 float Float(float aMin, float aMax);
 } // namespace BSRandom
 
-class NiAVObject {
-  public:
-    char objectState[0x30];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 class NiParticleSystem : public NiAVObject {};
 
 class NiPSysEmitter {

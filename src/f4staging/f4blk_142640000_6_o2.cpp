@@ -344,6 +344,7 @@ class IHttpConnectionProvider
 {
 public:
     virtual void* GetConnection() = 0;
+    ~IHttpConnectionProvider();
 };
 
 class ConnectionSettings;
@@ -383,13 +384,26 @@ private:
     void* context;
     void* onConnect;
     void* onDisconnect;
-    long pending;
-    void* activeConnection;
-    unsigned char connectionState[8];
-    void* waitingConnection;
-    bool stopping;
-    unsigned char networkState[0x103];
-    bool stopped;
+    struct LoopState {
+        long pending;
+        void* activeConnection;
+        unsigned char connectionState[8];
+        void* waitingConnection;
+        bool stopping;
+        LoopState() {
+            _InterlockedExchange(&pending, 0);
+            activeConnection = 0;
+            waitingConnection = 0;
+            stopping = false;
+        }
+    } loopState;
+    unsigned char networkState[0xf8];
+    struct StopFlag {
+        unsigned char pad[4];
+        bool stopped;
+        StopFlag() : stopped(false) {}
+        ~StopFlag();
+    } stopFlag;
 };
 
 NetworkLoop::NetworkLoop(const ConnectionSettingsTable& settings, uint32_t workerCount,
@@ -398,12 +412,7 @@ NetworkLoop::NetworkLoop(const ConnectionSettingsTable& settings, uint32_t worke
     : enabledConnections(enabled), workerCount(workerCount), context(context),
       onConnect(onConnect), onDisconnect(onDisconnect)
 {
-    _InterlockedExchange(&pending, 0);
-    activeConnection = 0;
-    waitingConnection = 0;
-    stopping = false;
-    stopped = false;
-    _InterlockedExchange(&pending, 0);
+    _InterlockedExchange(&loopState.pending, 0);
 
     size_t* connection = connectionIndices;
     size_t index = 0;
@@ -546,6 +555,9 @@ struct JobQueue : public IProducerConsumerQueueJob {
     JobQueueSlot Slots[2];    // 10
 };
 
+struct CompositeJobBase : public HttpJobBase, public JobQueue {
+};
+
 // src: RTTI (bnet::IHttpConnectionProvider, vftable only)
 struct IHttpConnectionProvider {
     ~IHttpConnectionProvider() { pVftable = DAT_14304cb18; }
@@ -582,7 +594,7 @@ struct ConnectionList : public ConnectionListBase {
 };
 
 // src: RTTI (the job that provides HTTP connections)
-class HttpConnectionJob : public HttpJobBase, public JobQueue, public IHttpConnectionProvider {
+class HttpConnectionJob : public CompositeJobBase, public IHttpConnectionProvider {
 public:
     __forceinline ~HttpConnectionJob()
     {

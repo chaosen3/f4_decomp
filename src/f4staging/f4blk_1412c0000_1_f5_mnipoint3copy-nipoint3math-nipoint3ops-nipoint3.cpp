@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint4.h"
 #include "Actor.h"
 #include "NiPoint2.h"
@@ -29,9 +30,6 @@ static inline void Store(NiPoint3 &out, __m128 v) {
   _mm_store_ss(&out.y, _mm_shuffle_ps(v, v, 0x55));
   _mm_store_ss(&out.z, _mm_shuffle_ps(v, v, 0xaa));
 }
-class NiAVObject : public NiRefObject {
-public:
-};
 class NiPick {
 public:
   struct Record {

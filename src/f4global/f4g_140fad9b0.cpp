@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "BSFixedString.h"
@@ -18,7 +19,6 @@ class TESObjectREFR;
 class Actor;
 class Explosion;
 class TESForm;
-class NiAVObject;
 class TESImageSpaceModifier;
 class ActorCause;
 class MagicCaster;
@@ -130,10 +130,6 @@ public:
     unsigned char unknown138[4];
     bool IsSkipLOS() const { return (uiDataFlags >> 4) & 1; }
     unsigned int GetPushType() const { return (uiDataFlags >> 2) & 3; }
-};
-
-class NiAVObject
-{
 };
 
 class TESImageSpaceModifier

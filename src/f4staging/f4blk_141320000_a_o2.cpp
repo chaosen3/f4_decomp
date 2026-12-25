@@ -316,17 +316,9 @@ void FUN_14132c060(void* target, Slots_14132a3d0** indirect);
 
 int FUN_14132a3d0(Context_14132a3d0* context, Message_14132a3d0* message, Output_14132a3d0* output)
 {
-    int result = 1;
-    if (message->function == 0)
-        goto done;
-    if (FUN_1426ec110(message->function) != context->unk00)
-        goto done;
-
-    if (FUN_141b42170(&context->unk08))
+    if (message->function != 0 && FUN_1426ec110(message->function) == context->unk00 &&
+        (!FUN_141b42170(&context->unk08) || FUN_142710cc0(&context->unk08, message->function)))
     {
-        if (!FUN_142710cc0(&context->unk08, message->function))
-            goto done;
-    }
 
     Slots_14132a3d0 slots;
     slots.first = context->unk18;
@@ -363,8 +355,8 @@ int FUN_14132a3d0(Context_14132a3d0* context, Message_14132a3d0* message, Output
     Slots_14132a3d0* indirect = &slots;
     FUN_14132c060(&output->target->unk10, &indirect);
 
-done:
-    return result;
+    }
+    return 1;
 }
 }   // namespace f4m_14132a3d0
 

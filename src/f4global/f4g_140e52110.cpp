@@ -18,6 +18,7 @@
 #include "BSExtraData.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
@@ -102,7 +103,6 @@ public:
 class Actor;
 class ExtraDataList;
 class HandleManager;
-class NiAVObject;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -625,29 +625,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the scene graph object: world transform and flags)
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    NiNode* pParent;
-    NiTransform local;
-    NiTransform world;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t uiFlags;
-};
-
 class NiNode : public NiAVObject
 {
 };
