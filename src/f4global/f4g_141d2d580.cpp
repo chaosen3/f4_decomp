@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -29,7 +30,6 @@ class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
 class NiCollisionObject;
-class NiExtraData;
 class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
@@ -77,12 +77,6 @@ private:
 };
 
 // src: PDB 1.10.155 (the class, its members, GetSize and GetAt with their parameters; the size, 0x20)
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;
-};
-
 class NiExtraDataContainer
 {
 public:
