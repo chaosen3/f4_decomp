@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include <string.h>
 
+namespace Umbra { class OutOfMemoryException {}; }
+
 // @f4 0x1428f2000
 namespace f4m_1428f2000 {
 namespace Umbra
@@ -691,7 +693,7 @@ public:
   virtual void deallocate(void *) = 0;
 };
 namespace Umbra {
-class OutOfMemoryException {};
+using ::Umbra::OutOfMemoryException;
 template <class T> static T *allocateArray(Allocator *allocator, size_t count) {
   char *storage =
       static_cast<char *>(allocator->allocate(sizeof(T) * count + 16, 0));

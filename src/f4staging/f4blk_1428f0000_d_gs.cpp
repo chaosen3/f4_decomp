@@ -71,8 +71,9 @@ struct DepthBufferAccess {
     if (false)
       FUN_142937244(entries, sizeof(SavedIndex), 2, FUN_1428fe4b0,
                     FUN_1428fea10);
+    entries[0].buffer = 0;
   }
-  void reset() { entries[0].buffer = 0; }
+  void reset() {}
   void bind(const __m128 *data) {
     buffer = data;
     writable = false;

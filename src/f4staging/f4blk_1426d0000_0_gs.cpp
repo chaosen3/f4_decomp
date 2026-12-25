@@ -26,6 +26,7 @@ template <class T, int N, int GROW, class A>
 class FixedVector
 {
 public:
+    FixedVector() : m_pBegin(0), m_pEnd(0), m_pCapacityEnd(0), m_uiCount(0) {}
     ~FixedVector()
     {
         if (m_pBegin)
@@ -91,10 +92,6 @@ typedef void (*ElementReader_1426d0740)(const bnet::ElementNode* apNode, Element
 bool FUN_1426d0740(JsonContext_1426d0740* apContext, const char* apName, ElementReader_1426d0740 apReader, ElementArray_1426d0740* apOut, bool abOptional)
 {
     NodeArray_1426d0740 nodes;
-    nodes.m_pBegin = 0;
-    nodes.m_pEnd = 0;
-    nodes.m_pCapacityEnd = 0;
-    nodes.m_uiCount = 0;
     if (apContext->pNode->GetElementNodeArray(apName, nodes) == bnet::ElementNode::kErrorNone)
     {
         size_t uiCount = nodes.size();

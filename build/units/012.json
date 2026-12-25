@@ -7089,7 +7089,8 @@
 "__imp_malloc":"0x142c17b00",
 "__security_check_cookie":"0x1429377c0",
 "__security_cookie":"0x1438cc190",
-"memset":"0x142936d38"
+"memset":"0x142936d38",
+"?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$myallocator@_W@f4m_141b3b100@@@std@@QEAAAEAV12@PEB_W_K@Z":"0x141b38a20"
 }
 },
 {
@@ -107634,7 +107635,10 @@
 "__real@bf800000":"0x142c4b1f0",
 "__xmm@0000000000000000000000003f800000":"0x142c68f30",
 "__xmm@0000000000000000bf80000000000000":"0x142dbf980",
-"_tls_index":"0x1467347b4"
+"_tls_index":"0x1467347b4",
+"?FUN_141b10d00@f4m_141d21220@@YAXPEAUBSTArrayBase_141d21220@1@@Z":"0x141b10d00",
+"??_7?$BSTArrayAllocatorFunctor_141d21220@VBSTArrayHeapAllocator@@@f4m_141d21220@@6B@":"0x142c4a948",
+"?FUN_141b10f40@f4m_141d21220@@YA_NPEAUBSTArrayBase_141d21220@1@AEBUIAllocatorFunctor@21@III@Z":"0x141b10f40"
 }
 },
 {

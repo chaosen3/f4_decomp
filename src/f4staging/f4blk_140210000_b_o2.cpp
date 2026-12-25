@@ -406,14 +406,9 @@ int FUN_14021b6a0(__int64 a0, __int64 a1)
             v1037 = (__int64)(v1005);
             FUN_141b0f2e0((__int64)(v1035), (__int64)(v1037), (int)((int)(v1036)));
         }
-        v1051 = (unsigned int)((int)1);
-        { ret_p2 = (int)((int)(v1051)); goto exit_p2; }
     }
-    v1053 = (unsigned int)((int)1);
-    ret_p2 = (int)((unsigned int)(v1053));
+    return 1;
     }
-    exit_p2:
-    return ret_p2;
 }
 }   // namespace f4m_14021b6a0
 
