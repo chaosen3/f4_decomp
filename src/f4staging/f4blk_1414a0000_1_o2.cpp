@@ -75,7 +75,24 @@ public:
   typedef std::vector<std::string> Members;
 
 
-  Value() { initBasic(nullValue); }
+  class ObjectValues {
+  public:
+    ObjectValues();
+    ~ObjectValues();
+  };
+  Value(ValueType type = nullValue) {
+    initBasic(type);
+    switch (type) {
+    case nullValue:
+      break;
+    case arrayValue:
+    case objectValue:
+      value_.map_ = new ObjectValues();
+      break;
+    default:
+      break;
+    }
+  }
   Value(const Value& other);
   ~Value();
   Value& operator=(Value other);
@@ -167,7 +184,24 @@ public:
   typedef std::vector<std::string> Members;
 
 
-  Value() { initBasic(nullValue); }
+  class ObjectValues {
+  public:
+    ObjectValues();
+    ~ObjectValues();
+  };
+  Value(ValueType type = nullValue) {
+    initBasic(type);
+    switch (type) {
+    case nullValue:
+      break;
+    case arrayValue:
+    case objectValue:
+      value_.map_ = new ObjectValues();
+      break;
+    default:
+      break;
+    }
+  }
   Value(const Value& other);
   ~Value();
   Value& operator=(Value other);

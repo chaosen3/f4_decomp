@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include <math.h>
@@ -58,11 +59,6 @@ public:
   void *pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
   NiUpdateData() : fTime(0.f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
-class NiAVObject {
-public:
-  char objectState[0x30];
-  NiTransform m_kLocal;
 };
 extern void FUN_141ba3be0(NiAVObject *self, NiUpdateData &arData);
 class NiNode : public NiAVObject {};

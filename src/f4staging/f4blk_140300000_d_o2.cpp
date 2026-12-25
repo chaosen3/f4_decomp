@@ -1202,9 +1202,9 @@ int FUN_14030d870(__int64 a0, __int64 a1)
                             v1050 = (__int64)((__int64)&lframe);
                             v1056 = (int)FUN_14030da10((__int64)(v1050), (__int64)(v1051));
                             v1032 = (unsigned int)(v1056);
-                            if (v1056 == (unsigned int)2) goto L14030d989;
                         }
                     }
+                    if (v1032 != (unsigned int)2) {
                     v1065 = (__int64)(*(__int64*)((char*)(v1030)));
                     v1066 = (__int64)(v1030);
                     v1071 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1065) + 32)))((__int64)(v1066));
@@ -1229,20 +1229,13 @@ int FUN_14030d870(__int64 a0, __int64 a1)
                             }
                         }
                     }
+                    }
                 }
-                L14030d989:;
                 v1028 = (__int64)(v1028 + (__int64)8);
             } while (v1028 != v1029);
-            v1106 = (unsigned int)((int)1);
-            { ret_p2 = (int)((int)(v1106)); goto exit_p2; }
         }
-        v1109 = (unsigned int)((int)1);
-        ret_p2 = (int)((int)(v1109)); goto exit_p2;
     }
-    v1113 = (int)((int)1);
-    ret_p2 = (int)((int)(v1113));
-    exit_p2:
-    return ret_p2;
+    return 1;
 }
 }   // namespace f4m_14030d870
 

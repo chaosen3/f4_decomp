@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include <cstdint>
@@ -9,7 +10,6 @@
 
 // @f4 0x1400590e0
 namespace f4m_1400590e0 {
-class NiAVObject : public NiRefObject {};
 class hknpLinearSurfaceVelocity : public hkReferencedObject {};
 
 class TESObjectREFR;

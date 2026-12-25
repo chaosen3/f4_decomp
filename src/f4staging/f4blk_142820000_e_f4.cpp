@@ -74,12 +74,12 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
     if (v3 == (uint8_t *)0x0) {
         v3 = ((uint8_t *)(((BSGraphics::Renderer *)((uint8_t *)&DAT_1461e0900))->CreateOcclusionQuery()));
         *(uint8_t **)(self + v4 * 0x18 + 0x68) = v3;
-        if (v3 == (uint8_t *)0x0) {
-            *(bool *)(self + v4 * 0x18 + 0x7c) = false;
-            *(uint32_t *)(self + v4 * 0x18 + 0x78) = 0;
-            *(uint32_t *)(self + v4 * 0x18 + 0x70) = 0;
-            goto LAB_14282ec57;
-        }
+    }
+    if (v3 == (uint8_t *)0x0) {
+        *(bool *)(self + v4 * 0x18 + 0x7c) = false;
+        *(uint32_t *)(self + v4 * 0x18 + 0x78) = 0;
+        *(uint32_t *)(self + v4 * 0x18 + 0x70) = 0;
+        return;
     }
     FUN_141d11c70(&DAT_1461e0900,v3);
     ((BSGraphics::State *)((uint8_t *)&DAT_146541ef0))->SetCameraData((NiCamera const *)(a3), false, 0.0f, 1.0f);
@@ -90,8 +90,5 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
     *(uint32_t *)(self + v4 * 0x18 + 0x78) = 0;
     self[v4 * 0x18 + 0x7c] = (uint8_t)0x1;
     FUN_14287d350(s88);
-LAB_14282ec57:
-    ;
-    return;
 }
 }   // namespace f4m_14282ebb0

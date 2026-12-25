@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
@@ -13,13 +14,6 @@ namespace f4m_140d89730 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (NiAVObject: only the world transform this function reads is known)
-class NiAVObject
-{
-public:
-    unsigned char unk00[0x70];
-    NiTransform m_kWorld;   // 0x70
-};
-
 // src: PC_PDB_2019 (TESRace: only the head-forward axis word this function reads is known)
 class TESRace
 {

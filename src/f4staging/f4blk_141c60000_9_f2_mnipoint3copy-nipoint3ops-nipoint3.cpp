@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 #include "NiTransform.h"
 
 // @f4 0x141c691b0
@@ -187,13 +188,6 @@ struct FieldTransform {
         result.store(load() * rhs.load());
         return result;
     }
-};
-
-class NiAVObject {
-public:
-    unsigned char objectState[0x30];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
 };
 
 class NiPSysModifier {
@@ -427,13 +421,6 @@ struct PackedTransform {
         result.store(compose(rhs));
         return result;
     }
-};
-
-class NiAVObject {
-  public:
-    unsigned char objectState[0x30];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
 };
 
 class NiParticleSystem : public NiAVObject {};

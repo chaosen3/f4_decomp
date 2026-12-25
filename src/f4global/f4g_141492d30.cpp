@@ -40,12 +40,37 @@ namespace Json
         class ObjectValues
         {
         public:
+            ObjectValues();
             ~ObjectValues();
         };
 
         Value(ValueType type = nullValue)
         {
             initBasic(type);
+            switch (type)
+            {
+            case nullValue:
+                break;
+            case intValue:
+            case uintValue:
+                value_.int_ = 0;
+                break;
+            case realValue:
+                value_.real_ = 0.0;
+                break;
+            case stringValue:
+                value_.string_ = 0;
+                break;
+            case arrayValue:
+            case objectValue:
+                value_.map_ = new ObjectValues();
+                break;
+            case booleanValue:
+                value_.bool_ = false;
+                break;
+            default:
+                assert(false);
+            }
         }
 
         typedef unsigned int UInt;

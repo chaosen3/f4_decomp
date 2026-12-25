@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT2_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint2.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
@@ -13,20 +14,7 @@
 namespace f4m_141298ed0 {
 #define NIPOINT2_SPECIAL_MEMBERS
 
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
-
 class NiNode;
-class NiAVObject : public NiRefObject {
-public:
-  char objectData[0x18];
-  NiNode *m_pkParent;
-  NiTransform m_kLocal, m_kWorld;
-  NiBound m_kWorldBound;
-};
 class NiNode : public NiAVObject {};
 
 struct LoadingModelEntry {

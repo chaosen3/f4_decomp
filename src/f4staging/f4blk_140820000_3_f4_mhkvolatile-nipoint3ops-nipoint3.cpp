@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "Actor.h"
@@ -824,16 +825,6 @@ public:
     hkUint32 uiFlagsLow : 11;   // 0x300
     hkUint32 bNoCollision : 1;
     hkUint32 uiFlagsHigh : 20;
-};
-
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-
-    hkUint64 unk08; hkUint64 unk10; hkUint64 unk18; hkUint64 unk20; hkUint64 unk28;
-    NiTransform m_kLocal;   // 0x30
-    NiTransform m_kWorld;   // 0x70
 };
 
 // Q14: the reference's virtual interface up to its 3D accessor (slot 0x458)

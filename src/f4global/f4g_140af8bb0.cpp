@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "OBJ_REFR.h"
@@ -362,17 +363,6 @@ public:
     void AdjustMapMarkerCoord(NiPoint3& kCoord, bool bAdjust);
     WORLD_MAP_DATA* GetWorldMapData();
     bool GetMaxHeightAtPoint(const NiPoint3& kPoint, float& fHeight) const;
-};
-
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
 };
 
 class HandleManager

@@ -3,6 +3,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "Actor.h"
 
@@ -44,13 +45,6 @@ class NiUpdateData
     void* pCamera;
     unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
-
-class NiAVObject
-{
-  public:
-    unsigned char objectState[0x30];
-    NiTransform m_kLocal; // 0x30
 };
 
 // TESObjectREFR and Actor virtual slots used here; the shared headers omit the virtual table past TESForm.

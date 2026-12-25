@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -43,19 +44,7 @@ namespace BGSInventoryListEvent { struct Event; }
 template <class T> class BSScrapArray;
 
 // src: PDB 1.10.155 (base class of NiAVObject; the size, 0x120)
-class NiObjectNET : public NiRefObject
-{
-public:
-	unsigned char unknown010[0x8];
-};
-
 // src: PDB 1.10.155 (class NiAVObject: the base and the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-	unsigned char unknown018[0x108];
-};
-
 // src: PDB 1.10.155 (class BSIntrusiveRefCounted: the count member, IncRef and DecRef with their bodies)
 struct BSIntrusiveRefCounted
 {

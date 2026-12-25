@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142860000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiObject.h"
 #include "NiPointer_NiTexture.h"
 #include "BSFixedString.h"
@@ -13,32 +14,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 class NiCollisionObject;
-class NiObjectNET : public NiObject {
-public:
-  BSFixedString m_kName;
-  NiTimeController *m_spControllers;
-  NiExtraDataContainer *pExtra;
-};
-
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
-
-class NiAVObject : public NiObjectNET {
-public:
-  NiNode *m_pkParent;
-  NiTransform m_kLocal, m_kWorld;
-  NiBound m_kWorldBound;
-  NiTransform m_kPreviousWorld;
-  NiCollisionObject *m_spCollisionObject;
-  unsigned __int64 m_uFlags, uiUserData;
-  float fFadeAmount;
-  unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel,
-      ucPreviousMeshLODLevel;
-};
-
 class NiFrustum {
 public:
   float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;

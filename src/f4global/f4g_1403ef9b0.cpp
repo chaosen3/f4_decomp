@@ -1,5 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 #include "TESObjectREFR.h"
 #include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
@@ -46,12 +47,6 @@ class NiUpdateData
         : fTime(0), pCamera(0), uiFlags(flags), uiRenderObjects(0), uiFadeNodeDepth(0)
     {
     }
-};
-class NiObjectNET
-{
-};
-class NiAVObject : public NiObjectNET
-{
 };
 class NiControllerManager
 {

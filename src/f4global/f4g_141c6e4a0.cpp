@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
@@ -15,22 +16,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiQuaternion;
 class NiColorA;
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
-
 class BSGeometry : public NiAVObject {};
 class NiParticles : public BSGeometry {};
 class NiParticleSystem : public NiParticles {};
@@ -66,13 +51,6 @@ public:
     unsigned short m_usCode;
     short sSubTexFrame;
     unsigned short sSubTexFrameCount;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiParticlesData : public NiObject

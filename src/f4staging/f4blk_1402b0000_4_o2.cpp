@@ -234,20 +234,15 @@ int FUN_1402b4a20(uint64_t* __restrict a1, intptr_t a2)
     n = FUN_141b9d810(geom, *(uint32_t*)(t1 + 0x94));
     if (n != 0) {
         uint32_t i = 0;
-        uint32_t mask = i + 1;
-        for (; i < n; ) {
+        uint32_t mask = 1;
+        for (; i < n; ++i) {
             if (*(uint32_t*)(a2 + 0x98) & mask)
                 FUN_141b9d510(geom, *(uint32_t*)(*(a1 + 1u) + 0x94), i, false);
             mask = (mask << 1) | (mask >> 31);
-            i++;
-            if (i >= n) break;
         }
-        { ret_p2 = 1; goto exit_p2; }
+    } else if (*(uint32_t*)(a2 + 0x98) > 0) {
+        FUN_141b9d510(geom, *(uint32_t*)(*(1 + a1) + 0x94), 0xff, false);
     }
-    if (*(uint32_t*)(a2 + 0x98) > 0)
-          FUN_141b9d510(geom, *(uint32_t*)(*(1 + a1) + 0x94), 0xff, false);
-      ret_p2 = 1;
-    exit_p2:
-    return ret_p2;
+    return 1;
 }
 }   // namespace f4m_1402b4a20

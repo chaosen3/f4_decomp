@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
 #include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiPoint3A.h"
@@ -62,39 +63,6 @@ class NiTimeController;
 class bhkNPCollisionObject;
 class bhkWorld;
 struct bhkIAddToWorld;
-
-class NiObjectNET : public NiObject // src: PC_PDB_2019 NiAVObject base
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
-
-class NiBound // src: PC_PDB_2019 NiAVObject::m_kWorldBound type
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class NiAVObject : public NiObjectNET // src: PC_PDB_2019 0x141d70a50
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 class NiIntegerExtraData : public NiExtraData // src: reasoned from BSXFlags base
 {
@@ -257,8 +225,6 @@ bool bhkWorld::AddObjects(NiAVObject* apObject, bool abRecurse, bool abNotify, u
 
 // @f4 0x141d70d60
 namespace f4m_141d70d60 {
-class NiObjectNET;
-class NiAVObject;
 class bhkNPCollisionObject;
 
 class BSXFlags
@@ -379,9 +345,6 @@ bool FUN_141d70e90(Object* object,int value,bool recurse,bool force,bool option)
 // @f4 0x141d70f30
 namespace f4m_141d70f30 {
 struct NiRTTI;
-class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
-
 class NiIntegerExtraData : public NiExtraData {
 public:
     int value;
@@ -442,12 +405,6 @@ bool bhkWorld::UpdatePosition(NiAVObject* object, bool recurse, bool skipFlagsCh
 
 // @f4 0x141d70fb0
 namespace f4m_141d70fb0 {
-class NiObjectNET {
-};
-
-class NiAVObject : public NiObjectNET {
-};
-
 class BSXFlags {
 public:
     uint8_t pad0[0x18];

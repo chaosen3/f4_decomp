@@ -1016,21 +1016,19 @@ BSVisitControl TraverseScenegraphNPCollision(
         NiCollisionObject* collision = apAVObject->m_spCollisionObject;
         if (collision && collision->IsNPCollisionObject()) {
             result = visitor(static_cast<bhkNPCollisionObject*>(collision));
-            if (result == kSkipChildren) {
-                result = continueTraversal;
-                goto traversalComplete;
-            }
         }
-
-        NiNode* node = apAVObject->IsNiNode();
-        if (node) {
-            unsigned int childCount = node->m_kChildren.GetSize();
-            for (unsigned int childIndex = 0; childIndex < childCount && result != kStop; ++childIndex) {
-                result = TraverseScenegraphNPCollision(node->m_kChildren.GetAt(childIndex), visitor);
+        if (result == kSkipChildren) {
+            result = continueTraversal;
+        } else {
+            NiNode* node = apAVObject->IsNiNode();
+            if (node) {
+                unsigned int childCount = node->m_kChildren.GetSize();
+                for (unsigned int childIndex = 0; childIndex < childCount && result != kStop; ++childIndex) {
+                    result = TraverseScenegraphNPCollision(node->m_kChildren.GetAt(childIndex), visitor);
+                }
             }
         }
     }
-traversalComplete:
     return result;
 }
 }

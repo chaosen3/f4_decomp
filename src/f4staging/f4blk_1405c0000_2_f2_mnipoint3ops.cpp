@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -11,7 +12,6 @@
 namespace f4m_1405c2740 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-struct NiAVObject : NiRefObject { BSFixedString m_kName; };
 extern const char DAT_142cbb024[];
 struct VertexBlend;
 struct NoOpPreviousValueFunctor {};
