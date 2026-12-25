@@ -530,22 +530,30 @@ void FUN_1426477e0(void* unused, Object_1426477e0* dest, const Object_1426477e0&
 
 // @f4 0x142647870
 namespace f4m_142647870 {
-void FUN_14267d1d0(void* arg);
-void FUN_1425f24f0(void* arg);
 
-void FUN_142647870(void* arg1, void* arg2)
+struct RequestBase
 {
-	if (arg2) {
-		try {
-			FUN_14267d1d0((char*)arg2 + 0xa68);
-		}
-		catch (...) {
-			FUN_1425f24f0(arg2);
-			throw;
-		}
-		FUN_1425f24f0(arg2);
-	}
+	~RequestBase();
+
+	char data[0xa68];
+};
+
+struct RequestOptions
+{
+	~RequestOptions();
+};
+
+struct Request : RequestBase
+{
+	RequestOptions options; // +0xa68
+};
+
+void FUN_142647870(void* arg1, Request* arg2)
+{
+	if (arg2)
+		arg2->~Request();
 }
+
 }   // namespace f4m_142647870
 
 // @f4 0x142647920
@@ -943,16 +951,18 @@ void FUN_142647f10(OwnerSlot58A* self)
 // @f4 0x142647f50
 namespace f4m_142647f50 {
 // src: PC_PDB_2019 0x142647f50
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142647f50 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142647f50 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -963,9 +973,6 @@ void FUN_1426485c0(void* apThis);
 
 FixedVectorImpl2_142647f50::FixedVectorImpl2_142647f50()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -976,16 +983,18 @@ FixedVectorImpl2_142647f50::FixedVectorImpl2_142647f50()
 // @f4 0x142647f90
 namespace f4m_142647f90 {
 // src: PC_PDB_2019 0x142647f90
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142647f90 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142647f90 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -996,9 +1005,6 @@ void FUN_1426485c0(void* apThis);
 
 FixedVectorImpl2_142647f90::FixedVectorImpl2_142647f90()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -1008,39 +1014,39 @@ FixedVectorImpl2_142647f90::FixedVectorImpl2_142647f90()
 
 // @f4 0x142647fd0
 namespace f4m_142647fd0 {
-// src: PDB 1.10.155 0x1426480b0
-// Constructor: zero the fixed header, point the write cursor at the start,
-// then append the initial text.
 
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
 
-extern void FUN_1426487b0(void* self, const wchar_t* text);
+    void Clear() { last = first; }
 
-template <typename T>
-class StdAllocator {
-public:
-    ~StdAllocator() { m_empty = 0; }
-
-private:
-    int m_empty;
+    wchar_t* first;
+    wchar_t* last;
+    wchar_t* end;
 };
 
-class FUN_142647fd0 {
+class FUN_142647fd0;
+void FUN_1426487b0(FUN_142647fd0* self, const wchar_t* text);
+
+class FUN_142647fd0
+{
 public:
     FUN_142647fd0(const wchar_t* text);
 
-private:
-    wchar_t* m_data;                   // 0x00
-    wchar_t* m_end;                    // 0x08
-    wchar_t* m_limit;                  // 0x10
-    wchar_t* m_capacity;               // 0x18
-    unsigned short m_length;           // 0x20
-    StdAllocator<wchar_t> m_allocator; // 0x22
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    wchar_t m_buffer[1];    // +0x20
 };
 
-FUN_142647fd0::FUN_142647fd0(const wchar_t* text)
+FUN_142647fd0::FUN_142647fd0(const wchar_t* text) : m_length(0)
 {
-    memset(this, 0, 0x22);
-    m_end = m_data;
+    m_buffer[0] = 0;
+    m_data.Clear();
     FUN_1426487b0(this, text);
 }
+
 }   // namespace f4m_142647fd0

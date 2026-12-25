@@ -9,11 +9,9 @@ namespace f4m_142685350 {
 extern "C" {
     extern const wchar_t DAT_143050698[];
     extern void (*DAT_1465a34c0)(void*);
-    void* FUN_1426088d0(void* out, const void* globalInfo);
     unsigned long long FUN_14259b760(const wchar_t* s);
 }
 void FUN_14260cfb0(void* fixedStr, const wchar_t* s, unsigned long long len);
-void FUN_142607f90(void* req, void* name, void* val);
 
 struct NetString2000_142685350 {
     void* ptr;
@@ -25,28 +23,34 @@ struct NetString2000_142685350 {
     }
 };
 
-struct NetString48_142685350 {
+struct NetStringBase_142685350 {
     void* ptr;
     unsigned long long unk08;
     unsigned long long len;
     unsigned long long cap;
+    NetStringBase_142685350() : ptr(0), len(0) {}
+    ~NetStringBase_142685350() {
+        if (ptr) {
+            DAT_1465a34c0(ptr);
+        }
+    }
+};
+
+struct NetString48_142685350 : NetStringBase_142685350 {
     wchar_t buf[48];
 
     NetString48_142685350(const wchar_t* s) {
-        ptr = 0;
-        len = 0;
         cap = 0;
         buf[0] = 0;
         unk08 = 0;
         unsigned long long l = FUN_14259b760(s);
         FUN_14260cfb0(this, s, l);
     }
-    ~NetString48_142685350() {
-        if (ptr) {
-            DAT_1465a34c0(ptr);
-        }
-    }
+    ~NetString48_142685350() {}
 };
+
+NetString2000_142685350 FUN_1426088d0(const void* globalInfo);
+void FUN_142607f90(void* req, const NetString48_142685350& name, const NetString2000_142685350& val);
 
 struct HttpRequest_142685350 {
     void AddUserAgentHeader(const void* globalInfo);
@@ -54,10 +58,7 @@ struct HttpRequest_142685350 {
 
 // src: PDB 1.10.155
 void HttpRequest_142685350::AddUserAgentHeader(const void* globalInfo) {
-    NetString2000_142685350 ua;
-    void* ua_ptr = FUN_1426088d0(&ua, globalInfo);
-    NetString48_142685350 hdr(DAT_143050698);
-    FUN_142607f90(this, &hdr, ua_ptr);
+    FUN_142607f90(this, NetString48_142685350(DAT_143050698), FUN_1426088d0(globalInfo));
 }
 }   // namespace f4m_142685350
 
@@ -428,7 +429,17 @@ struct Obj_142674d90
     char inlineBuffer[0x710];
 };
 
-class DynamicTextBuffer_142685a00
+// The growing half of the text, emptied as it is made.
+struct TextBytes
+{
+    TextBytes() : length(0), failed(false) { bytes.clear(); }
+
+    std::vector<char> bytes;
+    size_t length;
+    bool failed;
+};
+
+class DynamicTextBuffer_142685a00 : private TextBytes
 {
 public:
     DynamicTextBuffer_142685a00(int value);
@@ -449,16 +460,11 @@ private:
         const char* contents = text.GetText();
         FUN_1426074b0(contents, textLength);
     }
-
-    std::vector<char> bytes;
-    size_t length;
-    bool failed;
 };
 
 // src: reasoned from the formatted-number buffer twin at 0x1426068e0
-DynamicTextBuffer_142685a00::DynamicTextBuffer_142685a00(int value) : length(0), failed(false)
+DynamicTextBuffer_142685a00::DynamicTextBuffer_142685a00(int value)
 {
-    bytes.clear();
     Assign(Obj_142674d90(value));
 }
 }   // namespace f4m_142685a00

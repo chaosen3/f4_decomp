@@ -571,6 +571,9 @@ struct DynFixedString_142665bb0 : Storage_142664da0
 
 DynFixedString_142665bb0::DynFixedString_142665bb0(const DynFixedString_142665bb0& other)
 {
+    length = 0;
+    local[0] = 0;
+    current = begin;
     Append(other.c_str(), other.size());
 }
 }   // namespace f4m_142664da0
@@ -599,16 +602,18 @@ extern "C" TargetStruct* FUN_142664e20(TargetStruct* self)
 // @f4 0x142664e40
 namespace f4m_142664e40 {
 // src: PC_PDB_2019 0x142664e40
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_142664e40 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_142664e40 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_142664e40(void* apFirst, void* apLast);
@@ -618,9 +623,6 @@ void FUN_142667220(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_142664e40::FixedVectorImpl_142664e40(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_142667220(this, apFirst, apLast);
 }

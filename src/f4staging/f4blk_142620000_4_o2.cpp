@@ -827,23 +827,12 @@ C_1426249a0::C_1426249a0(__int64 value, __int64 arg2, __int64 value2, __int64 ar
 
 // @f4 0x142624a70
 namespace f4m_142624a70 {
-extern "C" {
-    extern void* DAT_143050228;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142624a70 {
-    ~Member_142624a70() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142624a70();   // 0x14260c2a0
 };
 
 struct Base_142624a70 {
-    void* vftable;
-    ~Base_142624a70() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142624a70();   // 0x14260c030
 };
 
 struct HttpRequest_142624a70 : public Base_142624a70 {
@@ -853,12 +842,11 @@ struct HttpRequest_142624a70 : public Base_142624a70 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142624a70();
+    virtual ~HttpRequest_142624a70();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142624a70::~HttpRequest_142624a70() {
-    vftable = &DAT_143050228;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -869,23 +857,15 @@ HttpRequest_142624a70::~HttpRequest_142624a70() {
 // @f4 0x142624ad0
 namespace f4m_142624ad0 {
 extern "C" {
-    extern void* DAT_143050228;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_142624ad0 {
-    ~Member_142624ad0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142624ad0();   // 0x14260c2a0
 };
 
 struct Base_142624ad0 {
-    void* vftable;
-    ~Base_142624ad0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142624ad0();   // 0x14260c030
 };
 
 struct HttpRequest_142624ad0 : public Base_142624ad0 {
@@ -895,8 +875,7 @@ struct HttpRequest_142624ad0 : public Base_142624ad0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142624ad0() {
-        vftable = &DAT_143050228;
+    virtual ~HttpRequest_142624ad0() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -906,7 +885,7 @@ struct HttpRequest_142624ad0 : public Base_142624ad0 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_142624ad0(HttpRequest_142624ad0* p, unsigned int flags) {
-    p->~HttpRequest_142624ad0();
+    p->HttpRequest_142624ad0::~HttpRequest_142624ad0();
     if (flags & 1) {
         FUN_140003110(p);
     }
@@ -1036,45 +1015,47 @@ std::unique_ptr<Object, void (*)(Object*)> FUN_142624cb0(Object* object)
 
 // @f4 0x142624cf0
 namespace f4m_142624cf0 {
-// bnet fixed-vector cleanup list node.
-struct CleanupNode
+
+extern void (*DAT_1465a34c0)(void*);
+
+// The elements: the storage part has its own cleanup, which also runs when clearing them fails.
+struct ElementStorage;
+void FUN_142626420(ElementStorage* range);
+void FUN_142627130(ElementStorage* range);
+void FUN_142626e50(ElementStorage* range);
+
+struct ElementStorage
 {
-    void*    first;   // +0x00
-    void*    last;    // +0x08
-    uint64_t unk10;   // +0x10
-    void*    cleanup; // +0x18
+    ~ElementStorage() { FUN_142626e50(this); }
+
+    void* first;
+    void* last;
+    void* limit;
 };
 
-// The heap release routine reached through this global slot.
-extern unsigned __int64 DAT_1465a34c0;
+struct CleanupNode
+{
+    __forceinline ~CleanupNode()
+    {
+        if (storage.first == storage.last)
+            FUN_142626420(&storage);
+        else
+            FUN_142627130(&storage);
+        size = 0;
+    }
 
-extern "C" void FUN_142626420(CleanupNode* node);
-extern "C" void FUN_142627130(CleanupNode* node);
-extern "C" void FUN_142626e50(CleanupNode* node);
+    ElementStorage storage;
+    uint64_t size;
+};
 
 void FUN_142624cf0(CleanupNode* node)
 {
     if (!node)
         return;
-
-    try
-    {
-        if (node->first == node->last)
-            FUN_142626420(node);
-        else
-            FUN_142627130(node);
-
-        node->cleanup = 0;
-    }
-    catch (...)
-    {
-        FUN_142626e50(node);
-        throw;
-    }
-
-    FUN_142626e50(node);
-    ((void (*)(CleanupNode*))DAT_1465a34c0)(node);
+    node->~CleanupNode();
+    DAT_1465a34c0(node);
 }
+
 }   // namespace f4m_142624cf0
 
 // @f4 0x142624d40

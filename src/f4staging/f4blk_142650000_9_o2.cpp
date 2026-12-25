@@ -19,29 +19,20 @@ void FUN_142659720(void* self)
 
 // @f4 0x142659730
 namespace f4m_142659730 {
-extern "C" {
-    extern void* DAT_14305b578;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_142659730 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_142659730() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_142659730() {}
 };
 
 struct Callback_142659730 : public CallbackBase_142659730 {
-    ~Callback_142659730();
+    virtual ~Callback_142659730();
 };
 
 // src: PDB 1.10.155
 Callback_142659730::~Callback_142659730() {
-    vftable = &DAT_14305b578;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -51,32 +42,10 @@ Callback_142659730::~Callback_142659730() {
 
 // @f4 0x142659780
 namespace f4m_142659780 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
-
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f00;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_f18;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
-    unsigned __int64 m_f38;
-};
-
-// src: PC_PDB_2019 0x142659780
-void FUN_142659780(Obj* self)
-{
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 24);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { self->m_vtable = &DAT_143038348; }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
-}
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void FUN_142659780(Obj* self) { self->Obj::~Obj(); }
 }   // namespace f4m_142659780
 
 // @f4 0x1426597c0
@@ -372,13 +341,15 @@ namespace f4m_142659ad0 {
 struct UniquePtr_142659ad0 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_142659ad0(UniquePtr_142659ad0& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_142659ad0() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_142659ad0& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -418,7 +389,8 @@ void CallbackBind_142659ad0::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_142659ad0 tmp(up);
+        UniquePtr_142659ad0 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);

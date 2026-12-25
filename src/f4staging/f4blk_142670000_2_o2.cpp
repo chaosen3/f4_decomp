@@ -631,23 +631,12 @@ void FUN_142672ca0(Object* apArg1)
 
 // @f4 0x142672cd0
 namespace f4m_142672cd0 {
-extern "C" {
-    extern void* DAT_14305ffd8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142672cd0 {
-    ~Member_142672cd0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142672cd0();   // 0x14260c2a0
 };
 
 struct Base_142672cd0 {
-    void* vftable;
-    ~Base_142672cd0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142672cd0();   // 0x14260c030
 };
 
 struct HttpRequest_142672cd0 : public Base_142672cd0 {
@@ -657,12 +646,11 @@ struct HttpRequest_142672cd0 : public Base_142672cd0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142672cd0();
+    virtual ~HttpRequest_142672cd0();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142672cd0::~HttpRequest_142672cd0() {
-    vftable = &DAT_14305ffd8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -768,23 +756,12 @@ void FUN_142672e40(Object* apArg1)
 
 // @f4 0x142672e70
 namespace f4m_142672e70 {
-extern "C" {
-    extern void* DAT_14305ffd8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142672e70 {
-    ~Member_142672e70() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142672e70();   // 0x14260c2a0
 };
 
 struct Base_142672e70 {
-    void* vftable;
-    ~Base_142672e70() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142672e70();   // 0x14260c030
 };
 
 struct HttpRequest_142672e70 : public Base_142672e70 {
@@ -794,12 +771,11 @@ struct HttpRequest_142672e70 : public Base_142672e70 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142672e70();
+    virtual ~HttpRequest_142672e70();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142672e70::~HttpRequest_142672e70() {
-    vftable = &DAT_14305ffd8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -921,24 +897,34 @@ struct ClearedString
 };
 
 // Reasoned: a Bethesda.net record of fixed-capacity strings; only the heap parts matter to its destructor.
+// A string of one of the capacities.
+template <int kPart>
+struct HeapText
+{
+    HeapChars m_heap;
+};
+
+// A number and the name that goes with it.
+template <int kPart>
+struct Identifier
+{
+    uint64_t m_id;
+    HeapChars m_name;
+    char pad020[0x40];
+};
+
 struct Record_142672f70
 {
     __forceinline ~Record_142672f70() {}
 
-    uint64_t m_id;              // 000
-    HeapChars m_s008;           // 008
-    char pad020[0x60 - 0x20];
-    HeapChars m_s060;           // 060
-    char pad078[0x150 - 0x78];
-    HeapChars m_s150;           // 150
-    char pad168[0x1b0 - 0x168];
-    HeapChars m_s1b0;           // 1b0
-    char pad1c8[0x210 - 0x1c8];
-    HeapChars m_s210;           // 210
-    char pad228[0x270 - 0x228];
-    HeapChars m_s270;           // 270
-    char pad288[0x2c8 - 0x288];
-    HeapChars m_s2c8;           // 2c8
+    Identifier<0> m_s000;       // 000
+    HeapText<0> m_s060;         // 060
+    char pad078[0x148 - 0x78];
+    Identifier<1> m_s148;       // 148
+    Identifier<2> m_s1a8;       // 1a8
+    Identifier<3> m_s208;       // 208
+    Identifier<4> m_s268;       // 268
+    HeapText<1> m_s2c8;         // 2c8
     char pad2e0[0x450 - 0x2e0];
     ClearedString m_s450;       // 450
     char pad470[0x490 - 0x470];
