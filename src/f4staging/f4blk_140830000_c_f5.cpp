@@ -243,7 +243,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
         if (pactor && pactor->pCurrentProcess) {
             BSFaceGenAnimationData *pfaceData = FUN_140e703c0(pactor->pCurrentProcess, *pactor);
             if (pfaceData) {
-                if (pfaceData->ucLipSynchState != BSFaceGenAnimationData::LS_START)
+                if (pfaceData->ucLipSynchState != BSFaceGenAnimationData::LIP_SYNC_STATE_PLAYING)
                     bwait = true;
             } else if (pactor->fVoiceTimer == -1.0f) {
                 bwait = true;

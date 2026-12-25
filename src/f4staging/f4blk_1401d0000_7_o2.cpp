@@ -67,9 +67,12 @@ namespace f4m_1401d7370 {
 // src: PC_PDB_2019 0x1401d7370
 // Shared/Misc/LipSynchAnim.cpp
 
+// src: the 1.10.155 PDB and include/SEX.h.
+// It stays a private copy rather than including SEX.h: the enum is part of the parameter's decorated name
+// (W4SEX@2@, a back-reference to this namespace), so moving it to file scope would rename the function.
 enum SEX {
-    SEX_FEMALE = 0,
-    SEX_MALE = 1
+    SEX_MALE = 0,
+    SEX_FEMALE = 1
 };
 
 extern float DAT_1458d5640[2][43][54];
