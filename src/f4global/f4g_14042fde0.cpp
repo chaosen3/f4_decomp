@@ -1,5 +1,6 @@
 #include "MemoryManager.h"
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#include "NiAVObject.h"
 #include "TESObjectREFR.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
@@ -52,8 +53,6 @@ struct GraphHolderMethods {
   bool (*GetAnimationGraphManager)(IAnimationGraphManagerHolder *, GraphPointer<BSAnimationGraphManager> &);
 };
 
-class NiObjectNET {};
-class NiAVObject : public NiObjectNET {};
 class NiControllerManager;
 class NiNode;
 class ExtraDataList;

@@ -1093,6 +1093,8 @@ namespace {
 struct StoreBlockAlloc {
     typedef void* (*DeletingDestructor)(StoreBlockAlloc* pool, unsigned int flags);
 
+    StoreBlockAlloc(size_t size, unsigned int id);
+    ~StoreBlockAlloc();
     void* FUN_141d4da80();
 
     // src: reasoned names for the user pool's state and locking word.
@@ -1196,20 +1198,22 @@ const unsigned int heapSize = 128 * 1024 * 1024;
 extern "C" void FUN_141b1be00(StoreBlockAlloc* pool, BSSmallBlockAllocator* allocator, size_t blockSize,
                             unsigned int poolID);
 
+StoreBlockAlloc::StoreBlockAlloc(size_t size, unsigned int id)
+{
+    MemoryManager::Instance();
+    FUN_141b1be00(this, DAT_1438ccdb0, size, id);
+    // Q14: This layout view exposes the dispatch slot installed by the locking pool.
+    dispatchTable = &DAT_142e3b138;
+    lockCount = 0;
+}
+
 // src: PC_PDB_2019 0x141d4cf80
 BSD3DResourceCreator::BufferAllocator::BufferAllocator()
+    : StoreBlockAllocator(sizeof(StoreBlock), 93)
 {
     StoreBlockAlloc* pool = &StoreBlockAllocator;
-    MemoryManager::Instance();
 
-    // src: reasoned name for the small-block allocator's pool identifier.
-    const unsigned int poolID = 93;
-    FUN_141b1be00(pool, DAT_1438ccdb0, sizeof(StoreBlock), poolID);
-    // Q14: This layout view exposes the dispatch slot installed by the locking pool.
-    pool->dispatchTable = &DAT_142e3b138;
-    const unsigned int initialOffset = 0;
-    pool->lockCount = initialOffset;
-    CurrAllocHeap = initialOffset;
+    CurrAllocHeap = 0;
     HeapsInUse = 1;
 
     D3DBufferHeap* heap = HeapA;
@@ -1218,7 +1222,7 @@ BSD3DResourceCreator::BufferAllocator::BufferAllocator()
         StoreBlock* newBlock = static_cast<StoreBlock*>(pool->FUN_141d4da80());
         heap->lastBlock = newBlock;
         newBlock->size = heapSize;
-        heap->lastBlock->offset = initialOffset;
+        heap->lastBlock->offset = 0;
         StoreBlock* block = heap->lastBlock;
         bool inserted;
         heap->blocksByAddress.FUN_141d4ecc0(block, inserted);

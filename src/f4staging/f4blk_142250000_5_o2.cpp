@@ -156,7 +156,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
         if (--messageNode->RefCount == 0)
             FUN_1421aca00(messageNode);
         result.Result = false;
-        goto done;
+        return result;
     }
 
     {
@@ -170,7 +170,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
             if (--messageNode->RefCount == 0)
                 FUN_1421aca00(messageNode);
             result.Result = false;
-            goto done;
+            return result;
         }
 
         CheckResultBuffer checkResult;
@@ -187,34 +187,32 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
             else
             {
                 result.Result = false;
-                goto done;
+                return result;
             }
         }
 
+        struct ValueGuard {
+            Value& v;
+            ~ValueGuard() {
+                if (static_cast<int>(v.Flags & 0x1F) > 9) {
+                    unsigned char weakFlags = static_cast<unsigned char>(v.Flags >> 9);
+                    if (weakFlags & 1)
+                        FUN_1420c6b30(&v);
+                    else
+                        FUN_1420c6890(&v);
+                }
+            }
+        };
         converted.Flags = 0;
         converted.Bonus.pWeakProxy = nullptr;
+        ValueGuard guard = { converted };
         if (!FUN_1422c05e0(this, &checkResult.result, &tr, &v, &converted)->Result)
         {
-            result.Result = false;
+            return false;
         }
-        else
-        {
-            result.Result = true;
-            ValueA.Data.Data[elementIndex] = converted.value.VS._1.VInt;
-        }
-
-        // Q14: Preserve the signed value-kind and shifted weak-reference tests.
-        if (static_cast<int>(converted.Flags & 0x1F) > 9)
-        {
-            unsigned char weakFlags = static_cast<unsigned char>(converted.Flags >> 9);
-            if (weakFlags & 1)
-                FUN_1420c6b30(&converted);
-            else
-                FUN_1420c6890(&converted);
-        }
+        ValueA.Data.Data[elementIndex] = converted.value.VS._1.VInt;
+        return true;
     }
-// Q14: Keep all exits on the returned CheckResult object.
-done:
     return result;
 }
 }   // namespace f4m_142255060

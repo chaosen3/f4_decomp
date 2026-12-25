@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
@@ -18,7 +19,6 @@
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
 
-class NiAVObject;
 class NiNode;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
@@ -276,41 +276,6 @@ class Actor : public TESObjectREFR
 {
   public:
     bool IsKnockedOut() const;
-};
-
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class NiAVObject : public NiRefObject
-{
-  public:
-    virtual ~NiAVObject();
-    virtual void unknown010();
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
 };
 
 template <class HandleType> class BSPointerHandleManager;

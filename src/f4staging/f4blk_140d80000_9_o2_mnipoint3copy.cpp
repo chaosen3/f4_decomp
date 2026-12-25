@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
@@ -14,26 +15,6 @@ namespace f4m_140d898a0 {
 class AIProcess;
 
 // src: PC_PDB_2019 (NiAVObject: only the world transform this function reads is known)
-class NiAVObject
-{
-public:
-    void* unk000;   // 0x0
-    void* unk008;   // 0x8
-    void* unk010;   // 0x10
-    void* unk018;   // 0x18
-    void* unk020;   // 0x20
-    void* unk028;   // 0x28
-    void* unk030;   // 0x30
-    void* unk038;   // 0x38
-    void* unk040;   // 0x40
-    void* unk048;   // 0x48
-    void* unk050;   // 0x50
-    void* unk058;   // 0x58
-    void* unk060;   // 0x60
-    void* unk068;   // 0x68
-    NiTransform m_kWorld;   // 0x70
-};
-
 // src: PC_PDB_2019 (TESRace: only the head-forward axis word this function reads is known)
 class TESRace
 {

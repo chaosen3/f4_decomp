@@ -51,11 +51,8 @@ int FUN_140af15e0(void* handle);
 int FUN_140c12200(Context_140c12200* context, SecondArg_140c12200* arg)
 {
     TrackedObject_140c12200* object = arg->object;
-    if (object == 0)
-        goto earlyReturn;
-    if ((uint8_t)(object->flags >> 15) & 1)
-        goto earlyReturn;
-
+    if (object != 0 && !((uint8_t)(object->flags >> 15) & 1))
+    {
     void* handle = FUN_14006fad0(object);
     float value = FUN_14006d1d0(arg);
     FUN_140560d00(0x1d, (*reinterpret_cast<void**>(&DAT_145aa4388)), context->unk00, context->unk08, &value);
@@ -76,8 +73,7 @@ int FUN_140c12200(Context_140c12200* context, SecondArg_140c12200* arg)
         if (index != 0xFFFFFFFF)
             array->items[index].amount += value;
     }
-
-earlyReturn:
+    }
     return 1;
 }
 }   // namespace f4m_140c12200

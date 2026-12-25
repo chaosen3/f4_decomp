@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+namespace Umbra { class OutOfMemoryException {}; }
+
 // @f4 0x1428f60e0
 namespace f4m_1428f60e0 {
 namespace Umbra
@@ -61,7 +63,7 @@ public:
     virtual ~InputStream();
     virtual unsigned read(void *, unsigned) = 0;
 };
-class OutOfMemoryException {};
+using ::Umbra::OutOfMemoryException;
 class ImpTome;
 class TomeCollection {
 public:
@@ -221,7 +223,7 @@ Umbra::TomeCollection::ErrorCode Umbra::ImpTomeCollection::deserialize(InputStre
             return TomeCollection::StreamError;
         }
         return TomeCollection::Success;
-    } catch (const OutOfMemoryException &) {
+    } catch (OutOfMemoryException) {
         return TomeCollection::OutOfMemory;
     }
 }

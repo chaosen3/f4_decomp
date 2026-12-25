@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include <math.h>
 
@@ -26,13 +27,6 @@ class NiFrustum {
 public:
   float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
   bool m_bOrtho;
-};
-
-class NiAVObject {
-public:
-  char objectData[0x30];
-  NiTransform m_kLocal, m_kWorld;
-  unsigned char sceneData[0x70];
 };
 
 class NiCamera : public NiAVObject {

@@ -2,11 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiAVObject.h"
 #include <new>
 
 // @f4 0x1409d3700
 namespace f4m_1409d3700 {
-struct NiAVObject {};
 struct NiNode : NiAVObject {};
 
 struct NiUpdateData {

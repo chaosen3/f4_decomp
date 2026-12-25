@@ -118,26 +118,29 @@ void FUN_1426b9350(void* self, size_t newLen) throw(...);
 void FUN_142577820(int level, const char* fmt, ...);
 }
 
-struct FixedWStringTmp_1426b8440 {
+struct FixedWStringBase_1426b8440 {
     wchar_t* heap;
     wchar_t* end;
     wchar_t* cap;
+    FixedWStringBase_1426b8440() : heap(0), cap(0) {}
+    ~FixedWStringBase_1426b8440() {
+        if (heap) {
+            DAT_1465a34c0(heap);
+        }
+    }
+};
+
+struct FixedWStringTmp_1426b8440 : FixedWStringBase_1426b8440 {
     size_t len;
     wchar_t inlineBuf[128];
 
     FixedWStringTmp_1426b8440(const wchar_t* s, size_t n) {
-        heap = 0;
-        cap = 0;
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
         FUN_142645050(this, s, n);
     }
-    ~FixedWStringTmp_1426b8440() {
-        if (heap) {
-            DAT_1465a34c0(heap);
-        }
-    }
+    ~FixedWStringTmp_1426b8440() {}
     const wchar_t* CStr() const {
         return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
     }
@@ -225,6 +228,10 @@ struct BnetPtrVector {
   MediaType *last;
   MediaType *limit;
   BnetPtrVector() : first(0), last(0), limit(0) {}
+  ~BnetPtrVector() {
+    if (first)
+      DAT_1465a34c0(first);
+  }
 };
 extern BnetPtrVector &BnetPtrVector_Assign(BnetPtrVector *,
                                            const BnetPtrVector &);
@@ -250,8 +257,6 @@ struct AcceptTypes : BnetPtrVector {
     if (first != last)
       last = first;
     count = 0;
-    if (first)
-      DAT_1465a34c0(first);
   }
   size_t size() const { return last - first; }
   size_t capacity() const { return limit - first; }

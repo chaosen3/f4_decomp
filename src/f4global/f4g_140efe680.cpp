@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
@@ -23,7 +24,6 @@
 #include <math.h>
 #include <float.h>
 
-class NiAVObject;
 class NiNode;
 class Actor;
 class PlayerCharacter;
@@ -209,19 +209,6 @@ public:
     bool GetCurrentAction(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& arOut) const;
     uint8_t pad000[0x40];
     unsigned int eMode;
-};
-
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    uint8_t pad008[0x68];
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
 };
 
 class NiNode : public NiAVObject {

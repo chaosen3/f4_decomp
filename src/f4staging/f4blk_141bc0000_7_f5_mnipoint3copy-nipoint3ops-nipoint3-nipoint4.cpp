@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
@@ -242,13 +243,6 @@ class BSTHashMapBase : public Traits, public Traits::TableType {};
 template <class Key, class Value, template <class, class> class Table = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key, Value> > > {};
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<class NiTimeController> m_spControllers;
-    class NiExtraDataContainer* pExtra;
-};
-
 class __declspec(align(16)) NiBound {
 public:
     NiPoint3 m_kCenter;
@@ -256,23 +250,6 @@ public:
         float m_fRadius;
         int m_iRadiusAsInt;
     };
-};
-
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<class NiCollisionObject> m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
 };
 
 class NiGeometryData : public NiObject {
