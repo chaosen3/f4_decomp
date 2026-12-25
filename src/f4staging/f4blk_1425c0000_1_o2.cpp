@@ -216,14 +216,15 @@ class UniquePtr
 public:
     typedef void (*Deleter)(T*);
 
-    UniquePtr(UniquePtr&& other)
+    UniquePtr() : m_ptr(0), m_deleter(0) {}
+    __forceinline void Take(UniquePtr& other)
     {
-        Deleter deleter = other.m_deleter;
+        auto takenDeleter = other.m_deleter;
         other.m_deleter = 0;
-        m_deleter = deleter;
-        T* ptr = other.m_ptr;
+        m_deleter = takenDeleter;
+        auto takenPtr = other.m_ptr;
         other.m_ptr = 0;
-        m_ptr = ptr;
+        m_ptr = takenPtr;
     }
     ~UniquePtr()
     {
@@ -264,7 +265,8 @@ UniquePtr<const Vec>&& Callback<UniquePtr<const Vec>, HttpResponseInfo>::MoveDat
 {
     if (!m_dataSet)
     {
-        UniquePtr<const Vec> old(Move(m_data));
+        UniquePtr<const Vec> old;
+        old.Take(m_data);
         old.Reset();
     }
     return Move(m_data);
@@ -532,21 +534,20 @@ struct _Container_base0 {
 class FUN_1425bdb50;
 void FUN_1425bfa10(FUN_1425bdb50* apThis, const char* apText, size_t auiLen);
 
-void FUN_1425c1deb(void* apThis);
 struct Storage {
     char* pBegin;
     char* pEnd;
     char* pCap;
-    char* pExtra;
-    Storage() : pBegin(0), pEnd(0), pCap(0), pExtra(0) {}
-    ~Storage() { FUN_1425c1deb(this); }
+    Storage() : pBegin(0), pEnd(0), pCap(0) {}
+    ~Storage();
 };
 // bnet::_impl::FixedString<1024, 1, 1, StdAllocator<char>>, named after its destructor.
 class FUN_1425bdb50 : public std::_Container_base0 {
 public:
     Storage kStorage;
+    char* pExtra;
     char acBuffer[1024];
-    FUN_1425bdb50() : kStorage() {
+    FUN_1425bdb50() : kStorage(), pExtra(0) {
         acBuffer[0] = 0;
         _Orphan_all();
         kStorage.pEnd = kStorage.pBegin;

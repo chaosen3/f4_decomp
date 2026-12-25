@@ -146,46 +146,62 @@ void FUN_1426653d0(OwnedBlock* block)
 
 // @f4 0x142665420
 namespace f4m_142665420 {
+
+extern void (*DAT_1465a34c0)(void*);
+
+struct HeapVector;
 // FUN_142665420: destroy the live element range, then release the backing block.
 // The catch keeps a cleared state if element destruction throws.
 // src: the RTTI-named DestroyRange_14260f460 callee and the field layout of its element stride.
-
 struct Elem_14260f460;
+void FUN_1426661a0(HeapVector* self);
+void FUN_1426667f0(HeapVector* self, Elem_14260f460* first, Elem_14260f460* last);
 
-struct VectorState_14260bba0 {
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            FUN_1426667f0(this, first, last);
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
     Elem_14260f460* first;
     Elem_14260f460* last;
     Elem_14260f460* limit;
+};
+
+struct VectorState_14260bba0
+{
+    __forceinline ~VectorState_14260bba0()
+    {
+        Elem_14260f460* first = heap.first;
+        Elem_14260f460* last = heap.last;
+        if (first == last)
+            FUN_1426661a0(&heap);
+        else
+        {
+            FUN_1426667f0(&heap, first, last);
+            heap.last = heap.first;
+        }
+        count = 0;
+    }
+
+    HeapVector heap;
     uint64_t count;
 };
 
-extern "C" void FUN_1426661a0(void*);
-extern "C" void FUN_1426667f0(void*, Elem_14260f460*, Elem_14260f460*);
-
-typedef void (*ReleaseFn)(void*);
-extern "C" ReleaseFn DAT_1465a34c0;
-
 void FUN_142665420(VectorState_14260bba0* self)
 {
-    try {
-        if (self->first == self->last) {
-            FUN_1426661a0(self);
-        } else {
-            FUN_1426667f0(self, self->first, self->last);
-            self->last = self->first;
-        }
-        self->count = 0;
-        if (self->first != nullptr) {
-            FUN_1426667f0(self, self->first, self->last);
-            DAT_1465a34c0(self->first);
-            self->first = nullptr;
-            self->last = nullptr;
-            self->limit = nullptr;
-        }
-    } catch (...) {
-        self->count = 0;
-    }
+    self->~VectorState_14260bba0();
 }
+
 }   // namespace f4m_142665420
 
 // @f4 0x1426654a0
@@ -357,23 +373,12 @@ void FUN_1426655c0(Object* object)
 
 // @f4 0x142665610
 namespace f4m_142665610 {
-extern "C" {
-    extern void* DAT_14305ddb8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142665610 {
-    ~Member_142665610() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142665610();   // 0x14260c2a0
 };
 
 struct Base_142665610 {
-    void* vftable;
-    ~Base_142665610() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142665610();   // 0x14260c030
 };
 
 struct HttpRequest_142665610 : public Base_142665610 {
@@ -383,12 +388,11 @@ struct HttpRequest_142665610 : public Base_142665610 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142665610();
+    virtual ~HttpRequest_142665610();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142665610::~HttpRequest_142665610() {
-    vftable = &DAT_14305ddb8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -596,53 +600,40 @@ void* FUN_142665930(void* apArg1, int apArg2)
 namespace f4m_142665960 {
 void FreeDefaultAlignedAllocation(void* memory);
 
-extern const void* DAT_14305ddb8[];
-
 namespace bnet {
-
-void FUN_14260c030(void* request);
-void FUN_14260c2a0(void* response);
 
 // The request state shared by every HTTP request type (destroyed out of line).
 struct BaseHttpRequestState {
-    ~BaseHttpRequestState() { FUN_14260c030(this); }
+    virtual ~BaseHttpRequestState();
 
-    const void* const* vtable; // +0x00
     uint8_t requestData[0x215d0]; // +0x08
 };
 
 // The parsed response (destroyed out of line).
-struct HttpResponseState {
-    ~HttpResponseState() { FUN_14260c2a0(this); }
+struct HttpResponseState_FUN_14260c2a0 {
+    ~HttpResponseState_FUN_14260c2a0();
 
     uint8_t responseData[0x1070]; // +0x00
 };
 
-// The completion callback: the release function is called with the user data when the request goes away.
-struct HttpCompletionCallback {
-    ~HttpCompletionCallback() {
+struct HttpRequestExternalIdAccounts : BaseHttpRequestState {
+    virtual ~HttpRequestExternalIdAccounts() {
         if (release) {
             release(userData);
         }
         userData = 0;
     }
-
-    void* userData;             // +0x00
-    void (*release)(void* data); // +0x08
-};
-
-struct HttpRequestExternalIdAccounts : BaseHttpRequestState {
-    ~HttpRequestExternalIdAccounts() { vtable = DAT_14305ddb8; }
     void* FUN_142665960(unsigned int flags);
 
-    HttpResponseState response;       // +0x215D8
-    HttpCompletionCallback callback;  // +0x22648
+    HttpResponseState_FUN_14260c2a0 response;       // +0x215D8
+    void* userData;                   // +0x22648
+    void (*release)(void* data);      // +0x22650, called with the user data when the request goes away
 };
 
 // Scalar deleting destructor.
 void* HttpRequestExternalIdAccounts::FUN_142665960(unsigned int flags)
 {
-    this->~HttpRequestExternalIdAccounts();
+    this->HttpRequestExternalIdAccounts::~HttpRequestExternalIdAccounts();
     if (flags & 1) {
         FreeDefaultAlignedAllocation(this);
     }
@@ -698,23 +689,15 @@ extern "C" Cls_1426659e0* FUN_1426659e0(Cls_1426659e0* self, uint32_t flags)
 // @f4 0x142665a50
 namespace f4m_142665a50 {
 extern "C" {
-    extern void* DAT_14305ddb8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_142665a50 {
-    ~Member_142665a50() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142665a50();   // 0x14260c2a0
 };
 
 struct Base_142665a50 {
-    void* vftable;
-    ~Base_142665a50() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142665a50();   // 0x14260c030
 };
 
 struct HttpRequest_142665a50 : public Base_142665a50 {
@@ -724,8 +707,7 @@ struct HttpRequest_142665a50 : public Base_142665a50 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142665a50() {
-        vftable = &DAT_14305ddb8;
+    virtual ~HttpRequest_142665a50() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -735,7 +717,7 @@ struct HttpRequest_142665a50 : public Base_142665a50 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_142665a50(HttpRequest_142665a50* p, unsigned int flags) {
-    p->~HttpRequest_142665a50();
+    p->HttpRequest_142665a50::~HttpRequest_142665a50();
     if (flags & 1) {
         FUN_140003110(p);
     }
