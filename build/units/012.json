@@ -39357,7 +39357,7 @@
 },
 {
 "address":"0x141bd7500",
-"symbol":"?RegisterStreamables@NiTriStrips@f4m_141bd7500@@UEAA_NAEAVNiStream@2@@Z",
+"symbol":"?LoadBinary@NiTriStrips@f4m_141bd7500@@UEAAXAEAVNiStream@2@@Z",
 "size":5
 }
 ],
@@ -39434,7 +39434,6 @@
 "?FUN_141b964a0@f4m_141bd7fb0@@YAXPEAUNiVectorExtraDataStreamView@1@AEAUPairStream@1@@Z":"0x141b964a0",
 "?FUN_141bc9a60@f4m_141bd72b0@@YAXPEAXH@Z":"0x141bc9a60",
 "?FUN_141bc9af0@f4m_141bd7420@@YAXPEAVNiTriStrips@1@0PEAX@Z":"0x141bc9af0",
-"?FUN_141bc9b00@f4m_141bd7500@@YA_NPEAVNiTriStrips@1@AEAVNiStream@1@@Z":"0x141bc9b00",
 "?FUN_141bc9b10@f4m_141bd7510@@YAXXZ":"0x141bc9b10",
 "?FUN_141bc9b20@f4m_141bd7520@@YAXXZ":"0x141bc9b20",
 "?FUN_141bc9b30@f4m_141bd7530@@YAXXZ":"0x141bc9b30",
@@ -39456,6 +39455,7 @@
 "?FUN_141bd6d50@f4m_141bd7b20@@YAPEAXPEAXGU?$TPtrAllocation@UNiPoint3@f4m_141bd7b20@@@NiGeometryData@1@1HGGPEAG2@Z":"0x141bd6d50",
 "?FUN_141bd6de0@f4m_141bd7bf0@@YAPEAXPEAXGUPtr@1@GG00@Z":"0x141bd6de0",
 "?FUN_141bd6ea0@f4m_141bd7310@@YAXPEAVNiTriStripsData@1@@Z":"0x141bd6ea0",
+"?LoadBinary@NiTriBasedGeom@f4m_141bd7500@@UEAAXAEAVNiStream@2@@Z":"0x141bc9b00",
 "?NiFree@f4m_141bd70b0@@YAXPEAX@Z":"0x141b3d920",
 "?UpdateInitState@MemoryManager@f4m_141bd70b0@@KAXPEADPEAI@Z":"0x141b0f450",
 "DAT_1438cc980":"0x1438cc980",
@@ -52410,7 +52410,7 @@
 },
 {
 "address":"0x141c2c990",
-"symbol":"?SaveBinary@NiKeyBasedInterpolator@f4m_141c2c990@@UEAAXAEAVNiStream@2@@Z",
+"symbol":"?LinkObject@NiKeyBasedInterpolator@f4m_141c2c990@@UEAAXAEAVNiStream@2@@Z",
 "size":5
 },
 {
@@ -53683,7 +53683,7 @@
 },
 {
 "address":"0x141c31b80",
-"symbol":"?RegisterStreamables@NiBlendColorInterpolator@f4m_141c31b80@@UEAA_NAEAVNiStream@2@@Z",
+"symbol":"?LinkObject@NiBlendColorInterpolator@f4m_141c31b80@@UEAAXAEAVNiStream@2@@Z",
 "size":5
 },
 {
@@ -53777,6 +53777,7 @@
 "?FUN_141c314a0@f4m_141c318b0@@YAXXZ":"0x141c314a0",
 "?FUN_141c31e80@f4m_141c31d80@@YA_NPEAUNiBlendColorInterpolatorUpdateView@1@MPEAVNiObjectNET@1@AEAUNiColorA@1@@Z":"0x141c31e80",
 "?FUN_141c31f30@f4m_141c31d80@@YA_NPEAUNiBlendColorInterpolatorUpdateView@1@MPEAVNiObjectNET@1@AEAUNiColorA@1@@Z":"0x141c31f30",
+"?LinkObject@NiBlendInterpolator@f4m_141c31b80@@UEAAXAEAVNiStream@2@@Z":"0x141c29d10",
 "?UpdateInitState@MemoryManager@f4m_141c314a0@@KAXPEADPEAI@Z":"0x141b0f450",
 "DAT_142b57d10":"0x142b57d10",
 "DAT_142c4bb83":"0x142c4bb83",
@@ -53788,7 +53789,6 @@
 "DAT_1458d4170":"0x1458d4170",
 "DAT_1458d4178":"0x1458d4178",
 "FUN_141b41d40":"0x141b41d40",
-"FUN_141c29d10":"0x141c29d10",
 "FUN_141c2a960":"0x141c2a960",
 "FUN_141c2aaa0":"0x141c2aaa0",
 "FUN_141c3f390":"0x141c3f390",
@@ -61600,7 +61600,7 @@
 },
 {
 "address":"0x141c4a800",
-"symbol":"?RegisterStreamables@BSFrustumFOVController@f4m_141c4a800@@UEAA_NAEAVNiStream@2@@Z",
+"symbol":"?LoadBinary@BSFrustumFOVController@f4m_141c4a800@@UEAAXAEAVNiStream@2@@Z",
 "size":5
 },
 {
@@ -61752,6 +61752,7 @@
 "?FUN_141c56450@f4m_141c4a830@@YAXXZ":"0x141c56450",
 "?FUN_141c56460@f4m_141c4a840@@YAXXZ":"0x141c56460",
 "?FUN_141c565e0@f4m_141c4a900@@YAXPEAUCombatInventoryItem@1@@Z":"0x141c565e0",
+"?LoadBinary@NiFloatInterpController@f4m_141c4a800@@UEAAXAEAVNiStream@2@@Z":"0x141c56420",
 "DAT_142c49180":"0x142c49180",
 "DAT_142e24cf8":"0x142e24cf8",
 "DAT_1438cc980":"0x1438cc980",
@@ -61759,7 +61760,6 @@
 "FUN_141b0efd0":"0x141b0efd0",
 "FUN_141b0f450":"0x141b0f450",
 "FUN_141c56410":"0x141c56410",
-"FUN_141c56420":"0x141c56420",
 "FUN_141c565e0":"0x141c565e0",
 "__ImageBase":"0x140000000",
 "__real@3f400000":"0x142c67568",
@@ -71266,7 +71266,7 @@
 },
 {
 "address":"0x141c6e260",
-"symbol":"?RegisterStreamables@NiPSysDragFieldModifier@f4m_141c6e260@@UEAA_NAEAVNiStream@2@@Z",
+"symbol":"?LinkObject@NiPSysDragFieldModifier@f4m_141c6e260@@UEAAXAEAVNiStream@2@@Z",
 "size":5
 },
 {
@@ -71327,11 +71327,11 @@
 "?FUN_141c80760@f4m_141c6e0a0@@YAXPEAX@Z":"0x141c80760",
 "?FUN_141c80760@f4m_141c6e360@@YAXPEAUObject_141c6e360@1@@Z":"0x141c80760",
 "?FUN_141c80760@f4m_141c6ea70@@YAXPEAUFieldModifier@1@@Z":"0x141c80760",
+"?LinkObject@NiPSysFieldModifier@f4m_141c6e260@@UEAAXAEAVNiStream@2@@Z":"0x141c80410",
 "DAT_142c48d60":"0x142c48d60",
 "DAT_145c08da0":"0x145c08da0",
 "DAT_145c08da4":"0x145c08da4",
 "DAT_145c08da8":"0x145c08da8",
-"FUN_141c80410":"0x141c80410",
 "_tls_index":"0x1467347b4"
 }
 },
@@ -71825,7 +71825,7 @@
 },
 {
 "address":"0x141c70390",
-"symbol":"?IsEqual@NiPSysEmitterDeclinationCtlr@f4m_141c70390@@UEAA_NPEAVNiObject@2@@Z",
+"symbol":"?RegisterStreamables@NiPSysEmitterDeclinationCtlr@f4m_141c70390@@UEAA_NAEAVNiStream@2@@Z",
 "size":5
 },
 {
@@ -72040,7 +72040,6 @@
 "?FUN_141c7ff10@f4m_141c70730@@YAXXZ":"0x141c7ff10",
 "?FUN_141c7ff10@f4m_141c70ad0@@YAXXZ":"0x141c7ff10",
 "?FUN_141c7ff10@f4m_141c70e80@@YAXXZ":"0x141c7ff10",
-"?FUN_141c7ffc0@NiPSysModifierFloatCtlr@f4m_141c70390@@UEAA_NPEAVNiObject@2@@Z":"0x141c7ffc0",
 "?FUN_141c7ffc0@f4m_141c70740@@YAXXZ":"0x141c7ffc0",
 "?FUN_141c7ffc0@f4m_141c70ae0@@YAXXZ":"0x141c7ffc0",
 "?FUN_141c7ffc0@f4m_141c70e90@@YAXXZ":"0x141c7ffc0",
@@ -72064,6 +72063,7 @@
 "?FUN_141c80240@f4m_141c70bf0@@YAXPEAUDispatchObject141c70bf0@1@@Z":"0x141c80240",
 "?FUN_141c80240@f4m_141c70d90@@YAXPEAX@Z":"0x141c80240",
 "?FUN_141c80240@f4m_141c70fa0@@YAXPEAUDispatchObject141c70fa0@1@@Z":"0x141c80240",
+"?RegisterStreamables@NiPSysModifierFloatCtlr@f4m_141c70390@@UEAA_NAEAVNiStream@2@@Z":"0x141c7ffc0",
 "DAT_145c0be60":"0x145c0be60",
 "FUN_141c64c50":"0x141c64c50",
 "__ImageBase":"0x140000000",
@@ -72357,7 +72357,7 @@
 },
 {
 "address":"0x141c71d40",
-"symbol":"?IsEqual@NiPSysFieldAttenuationCtlr@f4m_141c71d40@@UEAA_NPEAVNiObject@2@@Z",
+"symbol":"?RegisterStreamables@NiPSysFieldAttenuationCtlr@f4m_141c71d40@@UEAA_NAEAVNiStream@2@@Z",
 "size":5
 },
 {
@@ -72596,7 +72596,6 @@
 "?FUN_141c7ffc0@f4m_141c71230@@YAXXZ":"0x141c7ffc0",
 "?FUN_141c7ffc0@f4m_141c715e0@@YAXXZ":"0x141c7ffc0",
 "?FUN_141c7ffc0@f4m_141c71990@@YAXXZ":"0x141c7ffc0",
-"?FUN_141c7ffc0@f4m_141c71d40@@YA_NPEAVNiPSysFieldAttenuationCtlr@1@PEAVNiObject@1@@Z":"0x141c7ffc0",
 "?FUN_141c7ffd0@f4m_141c71240@@YAXXZ":"0x141c7ffd0",
 "?FUN_141c7ffd0@f4m_141c715f0@@YAXXZ":"0x141c7ffd0",
 "?FUN_141c7ffd0@f4m_141c719a0@@YAXXZ":"0x141c7ffd0",
@@ -72618,6 +72617,7 @@
 "?FUN_141c80240@f4m_141c71c40@@YAXPEAX@Z":"0x141c80240",
 "?FUN_141c80240@f4m_141c71e50@@YAXPEAUDispatchObject141c71e50@1@@Z":"0x141c80240",
 "?FUN_141c80240@f4m_141c71ff0@@YAXPEAX@Z":"0x141c80240",
+"?RegisterStreamables@NiPSysModifierFloatCtlr@f4m_141c71d40@@UEAA_NAEAVNiStream@2@@Z":"0x141c7ffc0",
 "DAT_145c0be60":"0x145c0be60",
 "DAT_145c0c3b8":"0x145c0c3b8",
 "FUN_141c64c50":"0x141c64c50",

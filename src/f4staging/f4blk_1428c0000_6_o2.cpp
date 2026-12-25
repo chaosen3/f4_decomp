@@ -947,10 +947,11 @@ namespace f4m_1428c6800 {
 // src: PC_PDB_2019 0x1428c6800
 class NiStream;
 
+// src: PC_PDB_2019 0x141c56430
 class NiFloatInterpController
 {
 public:
-    virtual void SaveBinary(NiStream& arStream);
+    virtual void LinkObject(NiStream& arStream);
 };
 
 class BSNiAlphaPropertyTestRefController : public NiFloatInterpController
@@ -962,7 +963,7 @@ public:
 // src: PC_PDB_2019 0x1428c6800
 void BSNiAlphaPropertyTestRefController::LinkObject(NiStream& arStream)
 {
-    NiFloatInterpController::SaveBinary(arStream);
+    NiFloatInterpController::LinkObject(arStream);
 }
 }   // namespace f4m_1428c6800
 

@@ -1242,20 +1242,25 @@ void FUN_141c71d30(void)
 // @f4 0x141c71d40
 namespace f4m_141c71d40 {
 // src: PC_PDB_2019 0x141c71d40
-class NiObject;
+class NiStream;
 
-class NiPSysFieldAttenuationCtlr
+// src: PC_PDB_2019 0x141c7ffc0
+class NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool IsEqual(NiObject* pkObject);
+    virtual bool RegisterStreamables(NiStream& kStream);
 };
 
-extern bool FUN_141c7ffc0(NiPSysFieldAttenuationCtlr* controller, NiObject* pkObject);
+class NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream) override;
+};
 
 // src: PC_PDB_2019 0x141c71d40
-bool NiPSysFieldAttenuationCtlr::IsEqual(NiObject* pkObject)
+bool NiPSysFieldAttenuationCtlr::RegisterStreamables(NiStream& kStream)
 {
-    return FUN_141c7ffc0(this, pkObject);
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c71d40
 

@@ -717,25 +717,23 @@ namespace f4m_141c31b80 {
 // src: PC_PDB_2019 0x141c31b80
 class NiStream;
 
+// src: PC_PDB_2019 0x141c29d10
 class NiBlendInterpolator
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LinkObject(NiStream& kStream);
 };
 
 class NiBlendColorInterpolator : public NiBlendInterpolator
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream) override;
+    virtual void LinkObject(NiStream& kStream) override;
 };
 
 // src: PC_PDB_2019 0x141c31b80
-extern "C" bool FUN_141c29d10(NiBlendInterpolator* interpolator, NiStream& kStream);
-
-// src: PC_PDB_2019 0x141c31b80
-bool NiBlendColorInterpolator::RegisterStreamables(NiStream& kStream)
+void NiBlendColorInterpolator::LinkObject(NiStream& kStream)
 {
-    return FUN_141c29d10(this, kStream);
+    NiBlendInterpolator::LinkObject(kStream);
 }
 }   // namespace f4m_141c31b80
 

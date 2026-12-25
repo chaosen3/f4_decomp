@@ -242,6 +242,7 @@ namespace f4m_141c2c990 {
 // src: PC_PDB_2019 0x141c2c990
 class NiStream;
 
+// src: PC_PDB_2019 0x141c2bce0
 class NiInterpolator
 {
 public:
@@ -251,11 +252,11 @@ public:
 class NiKeyBasedInterpolator : public NiInterpolator
 {
 public:
-    virtual void SaveBinary(NiStream& kStream);
+    virtual void LinkObject(NiStream& kStream) override;
 };
 
 // src: PC_PDB_2019 0x141c2c990
-void NiKeyBasedInterpolator::SaveBinary(NiStream& kStream)
+void NiKeyBasedInterpolator::LinkObject(NiStream& kStream)
 {
     NiInterpolator::LinkObject(kStream);
 }
