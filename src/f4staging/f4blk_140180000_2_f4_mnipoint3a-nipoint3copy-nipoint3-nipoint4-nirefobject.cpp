@@ -7,6 +7,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include "NiPoint3A.h"
@@ -40,10 +41,6 @@ class TESObjectCELL;
 class BGSTextureSet;
 
 extern const __m128 DAT_142c4a520;   // g_XMInfinity
-
-class NiAVObject : public NiRefObject
-{
-};
 
 inline __m128 LoadRow(const NiPoint4& arRow)
 {

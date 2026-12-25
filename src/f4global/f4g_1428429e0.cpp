@@ -1,4 +1,5 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#include "NiExtraData.h"
 #include "NiTransform.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -238,14 +239,6 @@ struct BufferTable
         while (!Insert(entries, h, key, value))
             FUN_142849a10(this);
     }
-};
-
-class NiExtraData
-{
-  public:
-    virtual ~NiExtraData();
-    char extraData[0x10];
-    virtual void LoadBinary(NiStream& kStream);
 };
 
 class BSPackedCombinedGeomDataExtra : public NiExtraData

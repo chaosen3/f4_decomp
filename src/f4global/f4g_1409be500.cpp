@@ -2,6 +2,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include "NiRefObject.h"
@@ -28,39 +29,6 @@ inline void NiMatrix3::MultiplyTranspose(const NiPoint3& kPt, NiPoint3& kResult)
 }
 
 // src: PC_PDB_2019 NiBound, NiObjectNET, NiAVObject and NiNode (partial layouts).
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class NiObjectNET : public NiRefObject
-{
-public:
-    const char* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    void* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
-
 template <class T>
 class NiTArray
 {

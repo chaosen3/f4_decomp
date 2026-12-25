@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142550000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 
 // @f4 0x142553ac0
@@ -219,7 +220,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStandard_Sca
 // @f4 0x142553d80
 namespace f4m_142553d80 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -253,7 +253,6 @@ void* IBSTCreator<MovementAgent>::FUN_142553d80(unsigned int flags)
 // @f4 0x142553dd0
 namespace f4m_142553dd0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -369,11 +368,6 @@ void* FUN_142553e70(Object* apArg1, int apArg2)
 
 // @f4 0x142553f10
 namespace f4m_142553f10 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton

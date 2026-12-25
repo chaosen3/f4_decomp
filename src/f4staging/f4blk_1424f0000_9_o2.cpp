@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424f0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 
 // @f4 0x1424f9020
@@ -40,7 +41,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementTweenerAgentFixedDelta_S
 // @f4 0x1424f9070
 namespace f4m_1424f9070 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -74,7 +74,6 @@ void* IBSTCreator<MovementAgent>::FUN_1424f9070(unsigned int flags)
 // @f4 0x1424f90c0
 namespace f4m_1424f90c0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -142,7 +141,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementTweenerAgentFixedDelta_Mov
 // @f4 0x1424f9160
 namespace f4m_1424f9160 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -175,7 +173,6 @@ void* IMovementQueryTweenerState::FUN_1424f9160(unsigned int flags)
 // @f4 0x1424f91c0
 namespace f4m_1424f91c0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -230,11 +227,6 @@ void* FUN_1424f9220(void* apArg1, int apArg2)
 
 // @f4 0x1424f9280
 namespace f4m_1424f9280 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton

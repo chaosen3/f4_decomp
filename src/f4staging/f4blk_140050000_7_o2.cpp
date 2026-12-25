@@ -874,38 +874,36 @@ BSVisitControl FUN_140057e70(NiAVObject* apAVObject, const TraverseVisitor& visi
 {
     unsigned int visited = 0;
     BSVisitControl control = VisitContinue;
-    if (apAVObject == nullptr)
-        goto done;
-
-    NiCollisionObject* collision = apAVObject->m_spCollisionObject;
-    if (collision != nullptr && collision->IsbhkNPCollisionObject() != nullptr)
+    if (apAVObject != nullptr)
     {
-        bhkNPCollisionObject* npObject = reinterpret_cast<bhkNPCollisionObject*>(collision);
-        hknpBSWorld* world = FUN_141d7f880(npObject);
-        if (world != nullptr)
-            visitor(*world, *npObject, nullptr);
+        NiCollisionObject* collision = apAVObject->m_spCollisionObject;
+        if (collision != nullptr && collision->IsbhkNPCollisionObject() != nullptr)
+        {
+            bhkNPCollisionObject* npObject = reinterpret_cast<bhkNPCollisionObject*>(collision);
+            hknpBSWorld* world = FUN_141d7f880(npObject);
+            if (world != nullptr)
+                visitor(*world, *npObject, nullptr);
+        }
+
+        NiNode* node = apAVObject->IsNode_2();
+        if (node != nullptr)
+        {
+            unsigned int childCount = node->m_usSize;
+            if (childCount != 0)
+            {
+                unsigned __int64 childIndex = 0;
+                do
+                {
+                    if (control == VisitStop)
+                        break;
+                    NiAVObject* child = node->m_pChildren[childIndex];
+                    control = FUN_140057e70(child, visitor);
+                    ++visited;
+                    ++childIndex;
+                } while (visited < childCount);
+            }
+        }
     }
-
-    NiNode* node = apAVObject->IsNode_2();
-    if (node == nullptr)
-        goto done;
-
-    unsigned int childCount = node->m_usSize;
-    if (childCount == 0)
-        goto done;
-
-    unsigned __int64 childIndex = 0;
-loop_top:
-    if (control == VisitStop)
-        goto done;
-    NiAVObject* child = node->m_pChildren[childIndex];
-    control = FUN_140057e70(child, visitor);
-    ++visited;
-    ++childIndex;
-    if (visited < childCount)
-        goto loop_top;
-
-done:
     return control;
 }
 }   // namespace f4m_140057e70

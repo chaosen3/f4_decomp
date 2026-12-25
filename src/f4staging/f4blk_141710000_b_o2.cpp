@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141710000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <emmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -104,11 +105,6 @@ int FUN_14171b2f0()
 
 // @f4 0x14171b300
 namespace f4m_14171b300 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -182,11 +178,6 @@ void FUN_14171b300(ScatterTable* table)
 
 // @f4 0x14171b410
 namespace f4m_14171b410 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

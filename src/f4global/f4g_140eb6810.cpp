@@ -9,6 +9,7 @@ extern __declspec(align(16)) const int DAT_142d43650[16 * 4];
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "NiAVObject.h"
 #include "Setting.h"
 #include <intrin.h>
 
@@ -85,11 +86,6 @@ public:
   bool IncrementPickTime, AllowFailedPicks, bPickFailed;
 };
 
-class NiAVObject : public NiRefObject {
-public:
-  char pad10[0x60];
-  NiTransform m_kWorld;
-};
 class NiCamera : public NiAVObject {};
 
 class TESWorldSpace;

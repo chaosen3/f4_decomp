@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -86,17 +87,6 @@ inline const XMVECTOR &RotationRow(const NiTransform &transform, unsigned row) {
 inline const XMVECTOR &PositionScale(const NiTransform &transform) {
     return *reinterpret_cast<const XMVECTOR *>(&transform.m_Translate);
 }
-struct NiAVObject : NiRefObject {
-    void *name, *controllers, *extra, *m_pkParent;
-    NiTransform m_kLocal, m_kWorld;
-    XMVECTOR m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void *m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 struct NiFrustum {
     float left, right, top, bottom, nearPlane, farPlane;
     bool orthographic;

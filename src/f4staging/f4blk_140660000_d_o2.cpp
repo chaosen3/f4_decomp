@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140660000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
@@ -218,10 +219,6 @@ Entry_14066d080* REntryCache_14066d080::Acquire(const ID_14066d080& arID, void (
 // @f4 0x14066d410
 namespace f4m_14066d410 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager *, int *);
@@ -450,10 +447,6 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
 // @f4 0x14066d7c0
 namespace f4m_14066d7c0 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager *, int *);

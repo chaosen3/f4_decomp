@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412b0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string>
@@ -241,12 +242,6 @@ public:
 
 class BGSMusicTypeForm : public TESForm, public BGSMusicType
 {
-};
-
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
 };
 
 class FollowTargetBase

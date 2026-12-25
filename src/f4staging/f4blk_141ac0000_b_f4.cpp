@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 
@@ -127,7 +128,6 @@ bool BSAudioManager::IsPaused(unsigned int auiSoundID) const {
 // @f4 0x141acb890
 namespace f4m_141acb890 {
 class BSISoundCategory;
-class NiAVObject;
 
 namespace BSISoundCategoryUtils {
 enum FadeType : unsigned int;
@@ -258,15 +258,6 @@ public:
 
 private:
     MEM_CONTEXT previousContext;
-};
-
-class NiAVObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-private:
-    void* vtable;
-    volatile long refCount;
 };
 
 enum SOUND_MSG { kFadeVolume = 0xe };

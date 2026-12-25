@@ -2,12 +2,12 @@
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
+#include "NiAVObject.h"
 #include "TESObjectREFR.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 
-class NiAVObject;
 class NiNode;
 class TBO_InstanceData;
 class TESBoundObject;
@@ -25,10 +25,6 @@ struct DBTraits
     struct ArgsType;
 };
 }
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiNode : public NiAVObject
 {

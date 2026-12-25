@@ -1,4 +1,5 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#include "NiExtraData.h"
 #include "NiTransform.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
@@ -226,12 +227,6 @@ struct BufferTable {
 struct ShapeMap {
     void *storage;
     BufferTable table;
-};
-
-class NiExtraData : public NiRefObject {
-public:
-    BSFixedString m_kName;
-    virtual void LoadBinary(NiStream& kStream);
 };
 
 class BSPackedCombinedGeomDataExtra : public NiExtraData {

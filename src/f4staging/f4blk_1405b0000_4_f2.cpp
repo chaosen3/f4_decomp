@@ -108,8 +108,7 @@ void FUN_1405b4500(__int64 a0, int a1, float a2)
             v1064 = (__int64)((__int64)&a2);
             v1065 = (__int64)(v1045);
             v1070 = (unsigned char)FUN_1405c9a50((__int64)(v1065), (__int64)(v1060), (int)((int)(v1063)), (__int64)(v1062), (__int64)(v1064), (__int64)(v1061));
-            if (v1070 != (unsigned char)0) goto L1405b46d3;
-            do {
+            while (!v1070) {
                 v1079 = (__int64)(v1045);
                 FUN_1405d1450((__int64)(v1079));
                 v1093 = (__int64)(*(__int64*)((char*)(v1045) + 32));
@@ -118,10 +117,9 @@ void FUN_1405b4500(__int64 a0, int a1, float a2)
                 v1096 = (__int64)((__int64)&a1);
                 v1097 = (unsigned int)(v1059);
                 v1098 = (__int64)(v1045);
-                v1103 = (unsigned char)FUN_1405c9a50((__int64)(v1098), (__int64)(v1093), (int)((int)(v1097)), (__int64)(v1096), (__int64)(v1095), (__int64)(v1094));
-            } while (v1103 == (unsigned char)0);
-            return;
-        }
+                v1070 = (unsigned char)FUN_1405c9a50((__int64)(v1098), (__int64)(v1093), (int)((int)(v1097)), (__int64)(v1096), (__int64)(v1095), (__int64)(v1094));
+            }
+        } else {
         v1115 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 760));
         if (v1115 != (__int64)0) {
             v1116 = (__int64)((__int64)&a1);
@@ -166,7 +164,7 @@ void FUN_1405b4500(__int64 a0, int a1, float a2)
                 }
             }
         }
-        L1405b46d3:;
+        }
     }
     return;
 }

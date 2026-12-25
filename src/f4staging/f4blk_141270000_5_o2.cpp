@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 
 // @f4 0x141275070
@@ -817,11 +818,6 @@ void FUN_141275e70(Table_FUN_141275e70* table)
 
 // @f4 0x141275f80
 namespace f4m_141275f80 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

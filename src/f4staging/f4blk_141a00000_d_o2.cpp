@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a00000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <new>
 #include <string.h>
 
@@ -620,7 +621,6 @@ struct HksObject { unsigned int t; unsigned long long v; };
 namespace hks {
 struct StructSlot { char pad0[8]; unsigned short m_structId; char pad0a[14]; };                 // src: reasoned
 struct StructProto { unsigned long long m_numSlots; char pad8[0xc]; unsigned short m_typeId; char pad16[2]; unsigned long long m_name; StructSlot m_slots[1]; }; // src: reasoned
-struct MemoryManager { char pad[1]; };
 struct GlobalState {                                                                              // src: reasoned
   char pad0[0x1d8]; StructProto** m_structs; unsigned short m_numStructs; unsigned short m_structCapacity;
   char pad1e4[4]; unsigned long long m_structTable;

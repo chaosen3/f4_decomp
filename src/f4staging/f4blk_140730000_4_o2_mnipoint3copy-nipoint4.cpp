@@ -4,6 +4,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
+#include "NiAVObject.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -39,22 +40,6 @@ public:
     unsigned short sCellFlags;
     unsigned short sCellGameFlags;
     unsigned char cCellState;
-};
-
-class NiObjectNET : public NiRefObject
-{
-public:
-    BSFixedString m_kName;
-    void* m_pkControllers;
-    void* m_pkExtraData;
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
 };
 
 namespace BSModelDB

@@ -205,32 +205,33 @@ static inline uint8_t Cond_1(const char* name)
 
 uint32_t FUN_140bf7bb0(void* apArg1, Form* form)
 {
-    int i = 0;
-    int ret_p2;
+    uint32_t result = 0;
     if (form && ((&form->flags)[0] & 0xff000000) > 0u)
     {
         auto t1 = (&form->flags)[0];
         uint8_t* __restrict base = FUN_14011ae30(DAT_1458cf080, t1);
         const char* name = (const char*)(0x70 + base);
         if (Cond_1(name))
-            { ret_p2 = i + 8; goto exit_p2; }
-        uint32_t found = -1;
-        do
         {
-            if ((uint32_t)i >= 7)
-                break;
-            const char* s = FUN_14292bca0((uint32_t)i);
-            if (_stricmp(name, s) == 0)
-                found = i + 1;
-            i++;
-        } while (found == -1);
-        { ret_p2 = found; goto exit_p2;
+            result = 8;
+        }
+        else
+        {
+            int i = 0;
+            uint32_t found = -1;
+            do
+            {
+                if ((uint32_t)i >= 7)
+                    break;
+                const char* s = FUN_14292bca0((uint32_t)i);
+                if (_stricmp(name, s) == 0)
+                    found = i + 1;
+                i++;
+            } while (found == -1);
+            result = found;
+        }
     }
-    return i;
-}
-    ret_p2 = i;
-    exit_p2:
-    return ret_p2;
+    return result;
 }
 }   // namespace f4m_140bf7bb0
 

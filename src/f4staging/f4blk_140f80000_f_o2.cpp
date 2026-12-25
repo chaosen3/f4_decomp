@@ -179,30 +179,30 @@ template <class TVisitor>
 BSVisitControl TraverseScenegraphAVObjects( NiAVObject* apAVObject, const TVisitor* visitor )
 {
     BSVisitControl result = BSVC_CONTINUE;
-    if ( apAVObject == nullptr )
-        goto done;
-    if ( apAVObject->m_pVtbl->IsLight( apAVObject ) != nullptr )
-        apAVObject->m_pVtbl->SetAppCulled( apAVObject, true );
+    if ( apAVObject != nullptr )
     {
+        if ( apAVObject->m_pVtbl->IsLight( apAVObject ) != nullptr )
+            apAVObject->m_pVtbl->SetAppCulled( apAVObject, true );
         NiNode* node = apAVObject->m_pVtbl->IsNode_2( apAVObject );
-        if ( node == nullptr )
-            goto done;
-        unsigned int count = node->m_kChildren.m_usEmptyRunStart;
-        unsigned int index = 0;
-        if ( count == 0 )
-            goto done;
-        size_t offset = 0;
-    scan:
-        if ( result == BSVC_STOP )
-            goto done;
-        NiAVObject* child = *(NiAVObject**)( (char*)node->m_kChildren.m_ppObjects + offset );
-        result = TraverseScenegraphAVObjects( child, visitor );
-        ++index;
-        offset += sizeof( NiAVObject* );
-        if ( index < count )
-            goto scan;
+        if ( node != nullptr )
+        {
+            unsigned int count = node->m_kChildren.m_usEmptyRunStart;
+            unsigned int index = 0;
+            if ( count != 0 )
+            {
+                size_t offset = 0;
+                do
+                {
+                    if ( result == BSVC_STOP )
+                        break;
+                    NiAVObject* child = *(NiAVObject**)( (char*)node->m_kChildren.m_ppObjects + offset );
+                    result = TraverseScenegraphAVObjects( child, visitor );
+                    ++index;
+                    offset += sizeof( NiAVObject* );
+                } while ( index < count );
+            }
+        }
     }
-done:
     return result;
 }
 

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
 
@@ -818,10 +819,6 @@ ShaderEntry* ShaderEntryCache::FUN_141c9da50(const ResourceID& arID, void (&arFu
 // @f4 0x141c9dde0
 namespace f4m_141c9dde0 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager *, int *);

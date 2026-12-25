@@ -1,10 +1,6 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <new>
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned alignment, bool aligned);
-    void Deallocate(void* pointer, bool aligned);
-};
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, uint32_t*);

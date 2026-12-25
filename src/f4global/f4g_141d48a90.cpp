@@ -57,6 +57,7 @@ class BSSemaphore
 {
 public:
     explicit BSSemaphore(long aiCount) : hSemaphore(CreateSemaphoreA(NULL, aiCount, aiCount, NULL)) {}
+    ~BSSemaphore();
 
     HANDLE hSemaphore;   // name is a guess
 };
@@ -65,6 +66,7 @@ class BSEventFlag
 {
 public:
     explicit BSEventFlag(bool abManualReset = false) : hEvent(CreateEventA(NULL, abManualReset, FALSE, NULL)) {}
+    ~BSEventFlag();
 
     HANDLE hEvent;
 };

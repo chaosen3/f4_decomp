@@ -11,6 +11,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
@@ -125,15 +126,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class NiAVObject: the parent and the world transform at their offsets, the size, 0x120)
-class NiAVObject
-{
-public:
-    uint8_t unknown000[0x28];
-    NiNode* m_pkParent;  // 28
-    NiTransform m_kLocal;  // 30
-    NiTransform m_kWorld;  // 70
-    uint8_t unknown0b0[0x70];
-};
 class NiNode : public NiAVObject
 {
 public:
