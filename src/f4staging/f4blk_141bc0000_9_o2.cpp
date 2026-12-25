@@ -6,7 +6,6 @@
 
 // @f4 0x141bc90b0
 namespace f4m_141bc90b0 {
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 
@@ -62,7 +61,6 @@ void* FUN_141bc9100(void* apArg1, int apArg2)
 
 // @f4 0x141bc9180
 namespace f4m_141bc9180 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -83,7 +81,6 @@ void* FUN_141bc9180(ArrayAllocator*, uint32_t count)
 
 // @f4 0x141bc9280
 namespace f4m_141bc9280 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -1045,10 +1042,6 @@ namespace f4m_141bc9ca0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();

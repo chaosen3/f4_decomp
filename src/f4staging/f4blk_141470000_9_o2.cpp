@@ -10,7 +10,6 @@
 
 // @f4 0x141479040
 namespace f4m_141479040 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -396,11 +395,6 @@ void FUN_141479610()
 
 // @f4 0x1414796a0
 namespace f4m_1414796a0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -816,7 +810,6 @@ bool FUN_141479bd0(HashMap_141479bd0* a_map, void** a_key)
 
 // @f4 0x141479c30
 namespace f4m_141479c30 {
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 

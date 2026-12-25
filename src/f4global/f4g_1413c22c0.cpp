@@ -1,13 +1,9 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 
 class Actor;
 class BSFixedString;
-
-struct MemoryManager
-{
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
 
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00; // 2 once the memory manager is initialised

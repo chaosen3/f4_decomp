@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "havok_base.h"
+#include "MemoryManager.h"
 
 // @f4 0x1414ab050
 namespace f4m_1414ab050 {
@@ -125,10 +126,6 @@ void FUN_14054dfb0(HandleArray* array, bool freeMemory) throw();   // BSTArray<.
 void FUN_141b10fc0(ArrayBase* base) throw();
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
@@ -1406,7 +1403,6 @@ HeapObject* FUN_1414abd50(void* owner, void* argument)
 
 // @f4 0x1414abdd0
 namespace f4m_1414abdd0 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -1425,7 +1421,6 @@ void FUN_1414abdd0(void*, void* block)
 
 // @f4 0x1414abe10
 namespace f4m_1414abe10 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;

@@ -1,10 +1,5 @@
 #include "f4_common.h"
-
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-};
+#include "MemoryManager.h"
 
 void FUN_141b0f450(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                                   // the memory manager singleton

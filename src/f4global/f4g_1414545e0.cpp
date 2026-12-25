@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 #include "f4_common.h"
 
 class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
@@ -225,7 +226,6 @@ uint32_t BhkCharProxyControllerPtrArray::AddUninitialized()
 
 // @f4 0x141dd33d0
 namespace f4m_141dd33d0 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -460,11 +460,6 @@ bool ScatterTableContains_141dd3720(ScatterTable_141dd3720* table, const uint64_
 
 // @f4 0x141dd37b0
 namespace f4m_141dd37b0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

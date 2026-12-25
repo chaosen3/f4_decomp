@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -1019,7 +1020,6 @@ struct ScatterTable
     Entry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 
@@ -1073,7 +1073,6 @@ void FUN_140229c70(ScatterTable* table, void (*clear)(Entry* target, Entry* sour
 // @f4 0x140229d30
 namespace f4m_140229d30 {
 struct PoolState { int state; };
-struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
 extern MemoryManager DAT_1438cc980;
 extern PoolState DAT_1438cce00;
 void FUN_141b0f450(MemoryManager*, PoolState*);
