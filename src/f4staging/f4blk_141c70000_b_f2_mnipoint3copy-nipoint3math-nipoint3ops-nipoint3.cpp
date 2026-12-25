@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -76,13 +77,6 @@ struct ParticleTransform : NiTransform {
 };
 
 // The modifier reads the target and field objects only through their world transforms.
-class NiAVObject : public NiRefObject {
-public:
-    unsigned char objectState[0x20];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
-
 class NiColorA;
 
 class NiPSysModifier {

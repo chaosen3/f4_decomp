@@ -10,6 +10,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <DirectXPackedVector.h>
@@ -68,33 +69,8 @@ namespace BSGraphics {
 
 class NiTimeController;
 class NiExtraData;
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData* m_spExtra;
-};
-
 class NiNode;
 class NiCollisionObject;
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiPoint3 m_kWorldBoundCenter;
-    float m_fWorldBoundRadius;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
-
 static_assert(sizeof(NiAVObject) == 288, "NiAVObject layout");
 
 class NiAlphaProperty;

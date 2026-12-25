@@ -8,6 +8,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -44,7 +45,6 @@ struct MemoryContextScope  // Our name for the context guard.
 
 class hknpShapeInstance;
 class bhkNPCollisionObject;
-class NiAVObject;
 class hknpCapsuleShape;
 
 class bhkCharacterControllerShapeManager {
@@ -71,30 +71,10 @@ extern "C" void* FUN_141659fa0(void* apCinfo, const hknpShapeInstance* apInstanc
                                int aCount, const void* apMassConfig);   // hknpCompoundShapeCinfo ctor
 extern "C" void* FUN_14165c4a0(void* apThis, const void* apCinfo);     // hknpDynamicCompoundShape ctor
 
-struct NiBound {
-    NiPoint3 m_kCenter;   // 0x00
-    float m_fRadius;      // 0x0c
-};
-
 // The inherited fields through the world bound are laid out as in NiObjectNET and NiAVObject.
 class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString m_kName;                       // 0x10
-    NiPointer<NiTimeController> m_spControllers; // 0x18
-    NiExtraDataContainer* pExtra;                // 0x20
-};
-
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;                          // 0x28
-    NiTransform m_kLocal;                        // 0x30
-    NiTransform m_kWorld;                        // 0x70
-    NiBound m_kWorldBound;                       // 0xb0
-};
-
 class BSBound : public NiRefObject {
 public:
     static BSBound* Find(const NiObjectNET* apObject);

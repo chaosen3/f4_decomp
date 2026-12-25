@@ -6,6 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "hkPlanarPrelude.h"
@@ -37,26 +38,7 @@ namespace f4m_140fe4140 {
 
 // Partial engine declarations. Field names and inline operations outside
 // the PDB layouts are inferred from the access patterns in the launch path.
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter; // 0x0
-    float m_fRadius;    // 0xc
-};
-
 class NiNode;
-class NiAVObject : public NiRefObject
-{
-public:
-    unsigned char pad010[0x18];
-    NiNode* m_pkParent; // 0x28
-    NiTransform m_kLocal;   // 0x30
-    NiTransform m_kWorld;   // 0x70
-    NiBound m_kWorldBound;  // 0xb0
-    NiTransform m_kPreviousWorld;   // 0xc0
-    unsigned char pad100[0x20];
-};
-
 class TESObjectWEAP;
 struct WeaponFiringData
 {

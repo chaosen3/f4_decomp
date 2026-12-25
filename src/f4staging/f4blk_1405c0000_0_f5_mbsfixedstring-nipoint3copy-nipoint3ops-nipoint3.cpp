@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiExtraData.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
@@ -74,16 +75,6 @@ static inline NiPoint3 rotatePoint(const NiMatrix3 &rot, const NiPoint3 &p) {
                     rot.m_pEntry[0].v.z * p.x + rot.m_pEntry[1].v.z * p.y + rot.m_pEntry[2].v.z * p.z);
 }
 
-class NiObjectNET {
-  public:
-    char objectData[0x10];
-    BSFixedString m_kName;
-    char extraData[0x18];
-};
-class NiAVObject : public NiObjectNET {
-  public:
-    NiTransform m_kLocal;
-};
 extern const NiPoint3 DAT_1438487d0;
 extern const BSFixedString DAT_1458d4c18;
 namespace BGSCharacterMorph {

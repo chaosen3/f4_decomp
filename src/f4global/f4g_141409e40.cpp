@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "BSScript_IVirtualMachine.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <intrin.h>
@@ -31,12 +32,6 @@ public:
 } // namespace BSScript
 class TESBoundObject : public TESForm {};
 class NiNode;
-class NiAVObject : public NiRefObject {
-public:
-  char objectNetState[0x18];
-  NiNode *m_pkParent;
-  NiTransform m_kLocal, m_kWorld;
-};
 struct PackedTransform {
   __m128 rows[4];
 };

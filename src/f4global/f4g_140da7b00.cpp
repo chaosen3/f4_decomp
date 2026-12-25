@@ -30,6 +30,7 @@ public:
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
@@ -311,7 +312,6 @@ class MovementControllerNPC;
 class MovementMessageActorCollision;
 class MovementMessageNewPath;
 class MovementMessageUpdateRequestImmediate;
-class NiAVObject;
 class NiNode;
 class NiPoint3;
 class NiPoint3A;
@@ -927,24 +927,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class NiBound: the centre and the radius, the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 // src: PDB 1.10.155 (class NiAVObject: the parent, the transforms and the world bound at their offsets)
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t unk10, unk18, unk20;
-    NiNode* m_pkParent;      // 28
-    NiTransform m_kLocal;    // 30
-    NiTransform m_kWorld;    // 70
-    NiBound m_kWorldBound;   // b0
-};
-
 // src: PDB 1.10.155 (struct hknpCollisionResult and its body info: members at their offsets, the size, 0x60)
 struct hknpCollisionResult
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiAVObject.h"
 
 // @f4 0x140db49c0
 namespace f4m_140db49c0 {
@@ -10,7 +11,6 @@ class ActorValueInfo;
 class BSExtraData;
 class BSFaceGenNiNode;
 class ExtraDataList;
-class NiAVObject;
 class NiNode;
 class TaskQueueInterface;
 class TESObjectCELL;
@@ -18,14 +18,6 @@ class bhkWorld;
 class hknpBSWorld;
 
 // The engine's scene-graph node: only the virtual that culls it is modelled.
-class NiAVObject {
-public:
-    void SetAppCulled(bool culled) {
-        typedef void (*SetAppCulledFn)(NiAVObject*, bool);
-        reinterpret_cast<SetAppCulledFn*>(*reinterpret_cast<void***>(this))[0x168 / 8](this, culled);
-    }
-};
-
 class NiNode : public NiAVObject {};
 
 // Actor values are kept in a singleton table of ActorValueInfo pointers.

@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
@@ -140,12 +141,6 @@ static __forceinline void copyTransform(NiTransform& dst, const NiTransform& src
 // The transform comparison receives the cached transform as its object.
 extern bool FUN_141b8fe30(const NiTransform* self, const NiTransform& xform);
 
-class NiAVObject {
-public:
-    unsigned char objectState[0x30];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 class NiParticleSystem : public NiAVObject {};
 
 class NiPSysColliderManager {

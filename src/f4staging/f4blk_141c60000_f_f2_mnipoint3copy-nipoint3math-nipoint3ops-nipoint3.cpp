@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 #include "NiTransform.h"
 
 // @f4 0x141c6f420
@@ -64,12 +65,6 @@ static __forceinline void InvertTransform(const NiTransform &source, NiTransform
     _mm_store_ps(dest.m_Rotate.m_pEntry[2].m_pt, z);
     _mm_store_ps(&dest.m_Translate.x, inv);
 }
-
-struct NiAVObject {
-    unsigned char objectState[0x30];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 class NiColorA;
 

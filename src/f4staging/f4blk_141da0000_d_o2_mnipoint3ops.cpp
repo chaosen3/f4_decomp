@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
@@ -105,7 +106,6 @@ class hclSimClothInstance;
 class hclBuffer;
 struct hclAction;
 class NiNode;
-class NiAVObject;
 
 struct hclTransformSetUsage;
 
@@ -185,15 +185,6 @@ public:
 };
 
 // src: REASONED, scene object prefix through the world transform at 0x70.
-class NiAVObject : public NiRefObject
-{
-public:
-    unsigned char pad_0010[0x18];
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
-
 hkQsTransformf& NI2HKNS(hkQsTransformf& hkTransform, const NiTransform& niTransform);
 
 // src: PC_PDB_2019 (BoneMap is a BSTArray of intrusive pointers).
