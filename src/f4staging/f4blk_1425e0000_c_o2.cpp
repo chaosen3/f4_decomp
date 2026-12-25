@@ -62,16 +62,18 @@ void FUN_1425ec0d0(UniquePtr& x, UniquePtr& y) {
 // @f4 0x1425ec180
 namespace f4m_1425ec180 {
 // src: PC_PDB_2019 0x1425ec180
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_1425ec180 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_1425ec180 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_1425ec180(void* apFirst, void* apLast);
@@ -81,9 +83,6 @@ void FUN_1425ec420(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_1425ec180::FixedVectorImpl_1425ec180(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_1425ec420(this, apFirst, apLast);
 }
@@ -100,8 +99,8 @@ namespace bnet {
 class __declspec(novtable) Job { public: unsigned __int64 field08,field10; Job(){FUN_142642770(this);} virtual ~Job(){FUN_142642790(this);} virtual void Execute()=0; };
 class IJobCollection { public: virtual ~IJobCollection(){} };
 namespace _detail {
-struct CollectionStorage { unsigned __int64 data, end, capacity, allocator; CollectionStorage():data(0),end(0),capacity(0),allocator(0){} ~CollectionStorage(){FUN_1425b0d40(this);} };
-struct Collection : CollectionStorage { Collection(const Collection& other):CollectionStorage(){FUN_1425ec420(this,&other);} ~Collection(){FUN_1425ed090(this);} };
+struct CollectionStorage { unsigned __int64 data, end, capacity; CollectionStorage():data(0),end(0),capacity(0){} ~CollectionStorage(){FUN_1425b0d40(this);} };
+struct Collection : CollectionStorage { unsigned __int64 allocator; Collection(const Collection& other):CollectionStorage(),allocator(0){FUN_1425ec420(this,&other);} ~Collection(){FUN_1425ed090(this);} };
 class Composite: public Job, public IJobCollection { public: Collection entries; Composite(const Collection&); virtual ~Composite(){} virtual void Execute(); };
 }}
 // src: RTTI Composite vtables and paired destructor, 0x1425ec2b0

@@ -76,16 +76,18 @@ FUN_1426817c0::FUN_1426817c0() :
 // @f4 0x142681800
 namespace f4m_142681800 {
 // src: PC_PDB_2019 0x142681800
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142681800 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142681800 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -96,9 +98,6 @@ void FUN_1425bf7b0(void* apThis);
 
 FixedVectorImpl2_142681800::FixedVectorImpl2_142681800()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -109,16 +108,18 @@ FixedVectorImpl2_142681800::FixedVectorImpl2_142681800()
 // @f4 0x142681840
 namespace f4m_142681840 {
 // src: PC_PDB_2019 0x142681840
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142681840 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142681840 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -129,9 +130,6 @@ void FUN_142594c00(void* apThis);
 
 FixedVectorImpl2_142681840::FixedVectorImpl2_142681840()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -183,16 +181,18 @@ FUN_1426818b0::FUN_1426818b0() :
 // @f4 0x1426818f0
 namespace f4m_1426818f0 {
 // src: PC_PDB_2019 0x1426818f0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1426818f0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1426818f0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -203,9 +203,6 @@ void FUN_1425bf7b0(void* apThis);
 
 FixedVectorImpl2_1426818f0::FixedVectorImpl2_1426818f0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -216,16 +213,18 @@ FixedVectorImpl2_1426818f0::FixedVectorImpl2_1426818f0()
 // @f4 0x142681930
 namespace f4m_142681930 {
 // src: PC_PDB_2019 0x142681930
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142681930 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142681930 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -236,9 +235,6 @@ void FUN_142594c00(void* apThis);
 
 FixedVectorImpl2_142681930::FixedVectorImpl2_142681930()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -593,39 +589,45 @@ void FUN_142681e60(Object* apArg1)
 
 // @f4 0x142681e90
 namespace f4m_142681e90 {
-struct ManagedObject_142681e90
-{
-    void* data;
-    void* unk08;
-    void* unk10;
-    uint8_t unk18[0x17a0];
-    uint64_t subObject;
-    volatile unsigned char catchFlag;
-};
 
 extern void (*DAT_1465a34c0)(void*);
 
-void FUN_142681d20(uint64_t* subObject, uint64_t first, uint64_t second, uint64_t third);
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    void* first;
+    void* last;
+    void* limit;
+};
+
+struct SubObject
+{
+    ~SubObject();
+};
+
+struct ManagedObject_142681e90
+{
+    HeapVector block;
+    uint8_t unk18[0x17a0];
+    SubObject subObject;    // +0x17b8
+};
 
 void FUN_142681e90(ManagedObject_142681e90* object, uint64_t first, uint64_t second, uint64_t third)
 {
-    try
-    {
-        FUN_142681d20(&object->subObject, first, second, third);
-    }
-    catch (...)
-    {
-        (void)object->catchFlag;
-        throw;
-    }
-    if (object->data != nullptr)
-    {
-        DAT_1465a34c0(object->data);
-        object->data = nullptr;
-        object->unk08 = nullptr;
-        object->unk10 = nullptr;
-    }
+    object->~ManagedObject_142681e90();
 }
+
 }   // namespace f4m_142681e90
 
 // @f4 0x142681ee0

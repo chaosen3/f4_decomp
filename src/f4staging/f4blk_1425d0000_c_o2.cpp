@@ -49,286 +49,228 @@ Obj* FUN_1425dc2c0(Obj* self, Obj* other) {
 
 // @f4 0x1425dc310
 namespace f4m_1425dc310 {
+// src: PC_PDB_2019 0x1425dc310
+
 namespace std {
-struct _Container_base0 {
-    __declspec(dllimport) void _Orphan_all();
+class __declspec(dllimport) _Container_base0
+{
+public:
+    void _Orphan_all();
 };
-}
+}  // namespace std
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer : std::_Container_base0
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { _Orphan_all(); last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
 
 namespace bnet {
 namespace _impl {
-
 template <class T> class StdAllocator {};
 
-template <int N, int A, int B, class Alloc> class FixedString;
-
-namespace _detail {
-
-template <class C, int N, int A, int B, class Alloc>
+template <int N, int A, int B, class Alloc>
 class FixedString
 {
-    friend class bnet::_impl::FixedString<N, A, B, Alloc>;
-
-    struct Vec : public std::_Container_base0
-    {
-        void clear() { _Orphan_all(); _Mylast = _Myfirst; }
-        size_t capacity() const { return _Myend - _Myfirst; }
-        const C& operator[](size_t pos) const { return _Myfirst[pos]; }
-        C* _Myfirst;        // 0x00
-        C* _Mylast;         // 0x08
-        C* _Myend;          // 0x10
-    };
-
-    ~FixedString() throw();
-    void Append(const C* ptr, size_t len);
-    const C* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
-    size_t length() const { return m_length; }
-
-    Vec m_data;             // 0x00
-    uint64_t m_length;      // 0x18
-    C m_buffer[N];          // 0x20
-};
-
-}
-
-template <int N, int A, int B, class Alloc>
-class FixedString : public _detail::FixedString<char, N, A, B, Alloc>
-{
 public:
-    FixedString()
+    FixedString(const FixedString& other) : m_length(0)
     {
-        this->m_data._Myfirst = 0;
-        this->m_data._Mylast = 0;
-        this->m_data._Myend = 0;
-        this->m_length = 0;
-        this->m_buffer[0] = 0;
-        this->m_data.clear();
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
     }
-    FixedString(const FixedString& that)
-    {
-        this->m_data._Myfirst = 0;
-        this->m_data._Mylast = 0;
-        this->m_data._Myend = 0;
-        this->m_length = 0;
-        this->m_buffer[0] = 0;
-        this->m_data.clear();
-        this->Append(that.c_str(), that.length());
-    }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
 };
 
-}
+template FixedString<50, 1, 1, StdAllocator<char>>::FixedString(const FixedString<50, 1, 1, StdAllocator<char>>&);
+}  // namespace _impl
+}  // namespace bnet
 
-// src: PC_PDB_2019 0x1425dc310
-template _impl::FixedString<50, 1, 1, _impl::StdAllocator<char> >::FixedString(const _impl::FixedString<50, 1, 1, _impl::StdAllocator<char> >&);
-
-}
 }   // namespace f4m_1425dc310
 
 // @f4 0x1425dc380
 namespace f4m_1425dc380 {
+
 namespace std {
-struct __declspec(dllimport) _Container_base0 {
+class __declspec(dllimport) _Container_base0
+{
+public:
     void _Orphan_all();
 };
+}  // namespace std
 
-template <class T, class Alloc>
-class vector {
-public:
-    T* _Myfirst;
-    T* _Mylast;
-    T* _Myend;
-    ~vector();
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer : std::_Container_base0
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { _Orphan_all(); last = first; }
+
+    char* first;
+    char* last;
+    char* end;
 };
-}
 
 namespace bnet {
 namespace _impl {
+template <class T> class StdAllocator {};
 
-template <class T>
-class StdAllocator {
-public:
-    typedef T value_type;
-};
-
-template <size_t N, int A, int B, class Allocator>
-class FixedString;
-
-namespace _detail {
-
-template <class CharT, size_t N, int A, int B, class Allocator = bnet::_impl::StdAllocator<CharT> >
-class FixedString {
-    template <size_t, int, int, class> friend class bnet::_impl::FixedString;
-
-    void Append(const CharT* str, unsigned __int64 len);
-    std::vector<CharT, Allocator> m_dynamicBuffer;
-    unsigned __int64 m_length;
-    CharT m_buffer[N];
-};
-
-} // namespace _detail
-
-template <size_t N, int A, int B, class Allocator>
-class FixedString : public _detail::FixedString<char, N, A, B, Allocator> {
-public:
-    FixedString(const FixedString& other);
-};
-
-template <size_t N, int A, int B, class Allocator>
-FixedString<N, A, B, Allocator>::FixedString(const FixedString& other) // src: PC_PDB_2019 0x1425dc380
+template <int N, int A, int B, class Alloc>
+class FixedString
 {
-    this->m_dynamicBuffer._Myfirst = 0;
-    this->m_dynamicBuffer._Mylast = 0;
-    this->m_dynamicBuffer._Myend = 0;
-    this->m_length = 0;
-    this->m_buffer[0] = 0;
-    ((std::_Container_base0*)&this->m_dynamicBuffer)->_Orphan_all();
-    this->m_dynamicBuffer._Mylast = this->m_dynamicBuffer._Myfirst;
+public:
+    FixedString(const FixedString& other) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
+    }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
 
-    const unsigned __int64 len = other.m_length;
-    const char* str = (other.m_dynamicBuffer._Myend != other.m_dynamicBuffer._Myfirst)
-        ? other.m_dynamicBuffer._Myfirst
-        : other.m_buffer;
-    this->Append(str, len);
-}
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
+};
 
-template FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> >::FixedString(const FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> >&);
+template FixedString<64, 1, 1, StdAllocator<char>>::FixedString(const FixedString<64, 1, 1, StdAllocator<char>>&);
+}  // namespace _impl
+}  // namespace bnet
 
-} // namespace _impl
-} // namespace bnet
 }   // namespace f4m_1425dc380
 
 // @f4 0x1425dc3f0
 namespace f4m_1425dc3f0 {
+
 namespace std {
-struct __declspec(dllimport) _Container_base0 {
+class __declspec(dllimport) _Container_base0
+{
+public:
     void _Orphan_all();
 };
+}  // namespace std
 
-template <class T, class Alloc>
-class vector {
-public:
-    T* _Myfirst;
-    T* _Mylast;
-    T* _Myend;
-    ~vector();
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer : std::_Container_base0
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { _Orphan_all(); last = first; }
+
+    char* first;
+    char* last;
+    char* end;
 };
-}
 
 namespace bnet {
 namespace _impl {
-
-template <class T>
-class StdAllocator {
-public:
-    typedef T value_type;
-};
+template <class T> class StdAllocator {};
 
 namespace _detail {
-
-template <class CharT, size_t N, int A, int B, class Allocator = bnet::_impl::StdAllocator<CharT> >
-class FixedString {
-private:
-    void Append(const CharT* str, unsigned __int64 len);
-
+template <class C, int N, int A, int B, class Alloc>
+class FixedString
+{
 public:
-    std::vector<CharT, Allocator> m_dynamicBuffer;
-    unsigned __int64 m_length;
-    CharT m_buffer[N];
+    FixedString(const FixedString& other) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
+    }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
 
-    FixedString(const FixedString& other);
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
 };
 
-template <class CharT, size_t N, int A, int B, class Allocator>
-FixedString<CharT, N, A, B, Allocator>::FixedString(const FixedString& other) // src: PC_PDB_2019 0x1425dc3f0
-{
-    m_dynamicBuffer._Myfirst = 0;
-    m_dynamicBuffer._Mylast = 0;
-    m_dynamicBuffer._Myend = 0;
-    m_length = 0;
-    m_buffer[0] = 0;
-    ((std::_Container_base0*)&m_dynamicBuffer)->_Orphan_all();
-    m_dynamicBuffer._Mylast = m_dynamicBuffer._Myfirst;
+template FixedString<char, 50, 1, 1, StdAllocator<char>>::FixedString(const FixedString<char, 50, 1, 1, StdAllocator<char>>&);
+}  // namespace _detail
+}  // namespace _impl
+}  // namespace bnet
 
-    const unsigned __int64 len = other.m_length;
-    const CharT* str = (other.m_dynamicBuffer._Myend != other.m_dynamicBuffer._Myfirst)
-        ? other.m_dynamicBuffer._Myfirst
-        : other.m_buffer;
-    Append(str, len);
-}
-
-template FixedString<char, 50, 1, 1, bnet::_impl::StdAllocator<char> >::FixedString(const FixedString<char, 50, 1, 1, bnet::_impl::StdAllocator<char> >&);
-
-} // namespace _detail
-} // namespace _impl
-} // namespace bnet
 }   // namespace f4m_1425dc3f0
 
 // @f4 0x1425dc460
 namespace f4m_1425dc460 {
+// src: PC_PDB_2019 0x1425dc460
+
 namespace std {
-struct __declspec(dllimport) _Container_base0 {
+class __declspec(dllimport) _Container_base0
+{
+public:
     void _Orphan_all();
 };
+}  // namespace std
 
-template <class T, class Alloc>
-class vector {
-public:
-    T* _Myfirst;
-    T* _Mylast;
-    T* _Myend;
-    ~vector();
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer : std::_Container_base0
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { _Orphan_all(); last = first; }
+
+    char* first;
+    char* last;
+    char* end;
 };
-}
 
 namespace bnet {
 namespace _impl {
-
-template <class T>
-class StdAllocator {
-public:
-    typedef T value_type;
-};
+template <class T> class StdAllocator {};
 
 namespace _detail {
-
-template <class CharT, size_t N, int A, int B, class Allocator = bnet::_impl::StdAllocator<CharT> >
-class FixedString {
+template <class C, int N, int A, int B, class Alloc>
+class FixedString
+{
 public:
-    FixedString(const FixedString& other);
+    FixedString(const FixedString& other) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
+    }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
 
-private:
-    void Append(const CharT* str, unsigned __int64 len);
-
-    std::vector<CharT, Allocator> m_dynamicBuffer;   // +0x00
-    unsigned __int64 m_length;                       // +0x18
-    CharT m_buffer[N];                               // +0x20
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
 };
 
-// src: PC_PDB_2019 0x1425dc460
-template <class CharT, size_t N, int A, int B, class Allocator>
-FixedString<CharT, N, A, B, Allocator>::FixedString(const FixedString& other)
-{
-    this->m_dynamicBuffer._Myfirst = 0;
-    this->m_dynamicBuffer._Mylast = 0;
-    this->m_dynamicBuffer._Myend = 0;
-    this->m_length = 0;
-    this->m_buffer[0] = 0;
-    ((std::_Container_base0*)&this->m_dynamicBuffer)->_Orphan_all();
-    this->m_dynamicBuffer._Mylast = this->m_dynamicBuffer._Myfirst;
+template FixedString<char, 64, 1, 1, StdAllocator<char>>::FixedString(const FixedString<char, 64, 1, 1, StdAllocator<char>>&);
+}  // namespace _detail
+}  // namespace _impl
+}  // namespace bnet
 
-    const unsigned __int64 len = other.m_length;
-    const char* str = (other.m_dynamicBuffer._Myend != other.m_dynamicBuffer._Myfirst)
-        ? other.m_dynamicBuffer._Myfirst
-        : other.m_buffer;
-    this->Append(str, len);
-}
-
-template FixedString<char, 64, 1, 1, bnet::_impl::StdAllocator<char> >::FixedString(
-    const FixedString<char, 64, 1, 1, bnet::_impl::StdAllocator<char> >&);
-
-}   // namespace _detail
-}   // namespace _impl
-}   // namespace bnet
 }   // namespace f4m_1425dc460
 
 // @f4 0x1425dc530
@@ -403,6 +345,8 @@ class FixedString
 
     struct Vec : public std::_Container_base0
     {
+        Vec() : _Myfirst(0), _Mylast(0), _Myend(0) {}
+        ~Vec();
         void clear() { _Orphan_all(); _Mylast = _Myfirst; }
         size_t capacity() const { return _Myend - _Myfirst; }
         const C& operator[](size_t pos) const { return _Myfirst[pos]; }
@@ -411,6 +355,12 @@ class FixedString
         C* _Myend;          // 0x10
     };
 
+    FixedString(const FixedString& that) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.clear();
+        Append(that.c_str(), that.length());
+    }
     ~FixedString() throw();
     void Append(const C* ptr, size_t len);
     const C* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
@@ -427,25 +377,10 @@ template <int N, int A, int B, class Alloc>
 class FixedString : public _detail::FixedString<char, N, A, B, Alloc>
 {
 public:
-    FixedString()
+    FixedString(const FixedString& that) : _detail::FixedString<char, N, A, B, Alloc>(that)
     {
-        this->m_data._Myfirst = 0;
-        this->m_data._Mylast = 0;
-        this->m_data._Myend = 0;
-        this->m_length = 0;
-        this->m_buffer[0] = 0;
-        this->m_data.clear();
     }
-    FixedString(const FixedString& that)
-    {
-        this->m_data._Myfirst = 0;
-        this->m_data._Mylast = 0;
-        this->m_data._Myend = 0;
-        this->m_length = 0;
-        this->m_buffer[0] = 0;
-        this->m_data.clear();
-        this->Append(that.c_str(), that.length());
-    }
+    ~FixedString();
 };
 
 }
@@ -523,13 +458,10 @@ struct FunctionBox {
     ~FunctionBox() { Reset(); }
 };
 
-extern void *DAT_14303b1d0;
-
 namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
-    void *vtable;
-    ~BSAsyncRequestBase() { vtable = &DAT_14303b1d0; }
+    virtual ~BSAsyncRequestBase() {}
     bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, 0> > observer;
     BSFixedString name;
     void *pad;
@@ -551,29 +483,20 @@ void FUN_1425dc880(BSPlatform::BSAsyncRequestDerived *self)
 
 // @f4 0x1425dc900
 namespace f4m_1425dc900 {
-extern "C" {
-    extern void* DAT_143049518;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1425dc900 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425dc900() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425dc900() {}
 };
 
 struct Callback_1425dc900 : public CallbackBase_1425dc900 {
-    ~Callback_1425dc900();
+    virtual ~Callback_1425dc900();
 };
 
 // src: PC_PDB_2019 0x1425dc900
 Callback_1425dc900::~Callback_1425dc900() {
-    vftable = &DAT_143049518;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -583,29 +506,20 @@ Callback_1425dc900::~Callback_1425dc900() {
 
 // @f4 0x1425dc950
 namespace f4m_1425dc950 {
-extern "C" {
-    extern void* DAT_1430495a0;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1425dc950 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425dc950() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425dc950() {}
 };
 
 struct Callback_1425dc950 : public CallbackBase_1425dc950 {
-    ~Callback_1425dc950();
+    virtual ~Callback_1425dc950();
 };
 
 // src: PC_PDB_2019 0x1425dc950
 Callback_1425dc950::~Callback_1425dc950() {
-    vftable = &DAT_1430495a0;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -615,29 +529,20 @@ Callback_1425dc950::~Callback_1425dc950() {
 
 // @f4 0x1425dc9a0
 namespace f4m_1425dc9a0 {
-extern "C" {
-    extern void* DAT_143049518;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1425dc9a0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425dc9a0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425dc9a0() {}
 };
 
 struct Callback_1425dc9a0 : public CallbackBase_1425dc9a0 {
-    ~Callback_1425dc9a0();
+    virtual ~Callback_1425dc9a0();
 };
 
 // src: PC_PDB_2019 0x1425dc9a0
 Callback_1425dc9a0::~Callback_1425dc9a0() {
-    vftable = &DAT_143049518;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -647,29 +552,20 @@ Callback_1425dc9a0::~Callback_1425dc9a0() {
 
 // @f4 0x1425dc9f0
 namespace f4m_1425dc9f0 {
-extern "C" {
-    extern void* DAT_1430495a0;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1425dc9f0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425dc9f0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425dc9f0() {}
 };
 
 struct Callback_1425dc9f0 : public CallbackBase_1425dc9f0 {
-    ~Callback_1425dc9f0();
+    virtual ~Callback_1425dc9f0();
 };
 
 // src: PC_PDB_2019 0x1425dc9f0
 Callback_1425dc9f0::~Callback_1425dc9f0() {
-    vftable = &DAT_1430495a0;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -946,8 +842,6 @@ void* FUN_1425dcdd0(void* apArg1, int apArg2)
 // @f4 0x1425dce30
 namespace f4m_1425dce30 {
 extern "C" {
-    extern void* DAT_143049518;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -955,19 +849,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425dce30 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425dce30() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425dce30() {}
 };
 
 struct Callback_1425dce30 : public CallbackBase_1425dce30 {
-    ~Callback_1425dce30() {
-        vftable = &DAT_143049518;
+    virtual ~Callback_1425dce30() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -977,7 +867,7 @@ struct Callback_1425dce30 : public CallbackBase_1425dce30 {
 
 // src: PC_PDB_2019 0x1425dce30
 void* scalar_dtor_1425dce30(Callback_1425dce30* p, unsigned int flags) {
-    p->~Callback_1425dce30();
+    p->Callback_1425dce30::~Callback_1425dce30();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -991,8 +881,6 @@ void* scalar_dtor_1425dce30(Callback_1425dce30* p, unsigned int flags) {
 // @f4 0x1425dcec0
 namespace f4m_1425dcec0 {
 extern "C" {
-    extern void* DAT_1430495a0;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -1000,19 +888,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425dcec0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425dcec0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425dcec0() {}
 };
 
 struct Callback_1425dcec0 : public CallbackBase_1425dcec0 {
-    ~Callback_1425dcec0() {
-        vftable = &DAT_1430495a0;
+    virtual ~Callback_1425dcec0() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -1022,7 +906,7 @@ struct Callback_1425dcec0 : public CallbackBase_1425dcec0 {
 
 // src: PC_PDB_2019 0x1425dcec0
 void* scalar_dtor_1425dcec0(Callback_1425dcec0* p, unsigned int flags) {
-    p->~Callback_1425dcec0();
+    p->Callback_1425dcec0::~Callback_1425dcec0();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -1036,8 +920,6 @@ void* scalar_dtor_1425dcec0(Callback_1425dcec0* p, unsigned int flags) {
 // @f4 0x1425dcf50
 namespace f4m_1425dcf50 {
 extern "C" {
-    extern void* DAT_143049518;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -1045,19 +927,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425dcf50 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425dcf50() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425dcf50() {}
 };
 
 struct Callback_1425dcf50 : public CallbackBase_1425dcf50 {
-    ~Callback_1425dcf50() {
-        vftable = &DAT_143049518;
+    virtual ~Callback_1425dcf50() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -1067,7 +945,7 @@ struct Callback_1425dcf50 : public CallbackBase_1425dcf50 {
 
 // src: PC_PDB_2019 0x1425dcf50
 void* scalar_dtor_1425dcf50(Callback_1425dcf50* p, unsigned int flags) {
-    p->~Callback_1425dcf50();
+    p->Callback_1425dcf50::~Callback_1425dcf50();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);

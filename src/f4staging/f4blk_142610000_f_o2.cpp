@@ -77,61 +77,74 @@ Buffer_14261f140::Buffer_14261f140(const char* string)
 
 // @f4 0x14261f1a0
 namespace f4m_14261f1a0 {
-struct Base_14261f1a0
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
 {
-    Base_14261f1a0() : a(0), b(0), c(0), d(0), e(0) {}
-    ~Base_14261f1a0();
-    void* volatile a;
-    void* volatile b;
-    void* c;
-    void* d;
-    uint16_t e;
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    wchar_t* first;
+    wchar_t* last;
+    wchar_t* end;
 };
 
-struct Obj_14261f1a0 : Base_14261f1a0
+struct Obj_14261f1a0
 {
     Obj_14261f1a0();
     void FUN_14261f610();
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    wchar_t m_buffer[1];    // +0x20
 };
 
-Obj_14261f1a0::Obj_14261f1a0()
+Obj_14261f1a0::Obj_14261f1a0() : m_length(0)
 {
-    b = a;
+    m_buffer[0] = 0;
+    m_data.Clear();
     FUN_14261f610();
 }
+
 }   // namespace f4m_14261f1a0
 
 // @f4 0x14261f1f0
 namespace f4m_14261f1f0 {
-struct Range_14261f1f0
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
 {
-    Range_14261f1f0() : a(0), b(0) {}
-    void Rewind() { b = a; }
-    void* a;
-    void* b;
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    wchar_t* first;
+    wchar_t* last;
+    wchar_t* end;
 };
 
-struct Base_14261f1f0
-{
-    Base_14261f1f0() : c(0), d(0), e(0) {}
-    ~Base_14261f1f0();
-    Range_14261f1f0 range;
-    void* c;
-    void* d;
-    uint16_t e;
-};
-
-struct Obj_14261f1f0 : Base_14261f1f0
+struct Obj_14261f1f0
 {
     Obj_14261f1f0();
     void FUN_14261f610();
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    wchar_t m_buffer[1];    // +0x20
 };
 
-Obj_14261f1f0::Obj_14261f1f0()
+Obj_14261f1f0::Obj_14261f1f0() : m_length(0)
 {
-    range.Rewind();
+    m_buffer[0] = 0;
+    m_data.Clear();
     FUN_14261f610();
 }
+
 }   // namespace f4m_14261f1f0
 
 // @f4 0x14261f260
@@ -275,18 +288,25 @@ void FUN_14261f410(Object* apArg1)
 
 // @f4 0x14261f440
 namespace f4m_14261f440 {
-extern char DAT_143052598[],DAT_1430525f8[],DAT_143052608[],DAT_143052628[];
 extern void FUN_1425fc630(void*);
 extern void FUN_14267d240(void*);
 extern void FUN_14267d1d0(void*);
 extern void FUN_14269e660(void*);
-struct OperationView {void* vtable; unsigned __int64 field08,field10,field18,field20;};
-struct DownloaderStorage {void* jobVtable; __int64 field08; unsigned __int64 field10; void* collectionVtable; unsigned __int64 field020; unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; OperationView operation; void* downloaderVtable; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; unsigned __int64 field198; unsigned __int64 field1a0; unsigned __int64 field1a8; unsigned __int64 field1b0; unsigned __int64 field1b8; unsigned __int64 field1c0; unsigned __int64 field1c8; unsigned __int64 field1d0; unsigned __int64 field1d8; unsigned __int64 field1e0; unsigned __int64 field1e8; unsigned __int64 field1f0; unsigned __int64 field1f8; unsigned __int64 field200; unsigned __int64 field208; unsigned __int64 field210; unsigned __int64 field218; unsigned __int64 field220; unsigned __int64 field228; unsigned __int64 field230; unsigned __int64 field238; unsigned __int64 field240; unsigned __int64 field248; unsigned __int64 field250; unsigned __int64 field258; unsigned __int64 field260; unsigned __int64 field268; unsigned __int64 field270; unsigned __int64 field278; unsigned __int64 field280; unsigned __int64 field288; unsigned __int64 field290; unsigned __int64 field298; unsigned __int64 field2a0; unsigned __int64 field2a8; unsigned __int64 field2b0; unsigned __int64 field2b8; unsigned __int64 field2c0; unsigned __int64 field2c8; unsigned __int64 field2d0; unsigned __int64 field2d8; unsigned __int64 field2e0; unsigned __int64 field2e8; unsigned __int64 field2f0; unsigned __int64 field2f8; unsigned __int64 field300; unsigned __int64 field308; unsigned __int64 field310; unsigned __int64 field318; unsigned __int64 field320; unsigned __int64 field328; unsigned __int64 field330; unsigned __int64 field338; unsigned __int64 field340; unsigned __int64 field348; unsigned __int64 field350; unsigned __int64 field358; unsigned __int64 field360; unsigned __int64 field368; unsigned __int64 field370; unsigned __int64 field378; unsigned __int64 field380; unsigned __int64 field388; unsigned __int64 field390; unsigned __int64 field398; unsigned __int64 field3a0; unsigned __int64 field3a8; unsigned __int64 field3b0; unsigned __int64 field3b8; unsigned __int64 field3c0; ~DownloaderStorage(){FUN_14269e660(this);}};
+struct JobStorage {virtual ~JobStorage(); __int64 field08; unsigned __int64 field10;};
+struct JobCollectionStorage {virtual ~JobCollectionStorage(); unsigned __int64 field020[32];};
+struct OperationStorage {virtual ~OperationStorage(); unsigned __int64 field128,field130,field138,field140;};
+struct DownloaderInterface {virtual ~DownloaderInterface(); unsigned __int64 field150[79];};
+struct Downloader_FUN_14269e660:JobStorage,JobCollectionStorage,OperationStorage,DownloaderInterface {virtual ~Downloader_FUN_14269e660();};
 struct FileContainerBase {unsigned __int64 field00,field08,field10; ~FileContainerBase(){FUN_14267d1d0(this);}};
 struct FileContainer:FileContainerBase {};
-class FUN_14261f440:public DownloaderStorage {public: FileContainer files; ~FUN_14261f440();};
+class FUN_14261f440:public Downloader_FUN_14269e660 {public: FileContainer files; virtual ~FUN_14261f440();};
 // src: RTTI FileDownloader destructor, 0x14261f440
-FUN_14261f440::~FUN_14261f440(){jobVtable=DAT_143052598;collectionVtable=DAT_1430525f8;operation.vtable=DAT_143052608;downloaderVtable=DAT_143052628;operation.field20=static_cast<unsigned __int64>(_InterlockedOr64(&field08,0));FUN_1425fc630(&operation);FUN_14267d240(&files);}
+FUN_14261f440::~FUN_14261f440()
+{
+    field140=static_cast<unsigned __int64>(_InterlockedOr64(&field08,0));
+    FUN_1425fc630(static_cast<OperationStorage*>(this));
+    FUN_14267d240(&files);
+}
 }   // namespace f4m_14261f440
 
 // @f4 0x14261f4f0

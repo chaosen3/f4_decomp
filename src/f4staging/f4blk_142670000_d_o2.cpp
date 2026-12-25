@@ -171,6 +171,7 @@ struct Vec_14267d3a0 {
     char* last;
     char* end;
     Vec_14267d3a0() : first(0), last(0), end(0) {}
+    ~Vec_14267d3a0();
     void clear() { last = first; }
 };
 
@@ -527,52 +528,57 @@ FixedStringW2000::FixedStringW2000(FixedStringW2000&& other)
 
 // @f4 0x14267dc40
 namespace f4m_14267dc40 {
-// Stand-in for the 0x22-byte string/container object this function initialises.
-struct Buf
+
+// The growing part of the buffer; it frees itself when the rest of the constructor fails.
+struct GrowingBuffer
 {
-    volatile void* begin;
-    volatile void* end;
-    volatile void* unk10;
-    volatile void* unk18;
-    volatile unsigned short unk20;
+    GrowingBuffer() : first(0), last(0), end(0) {}
+    ~GrowingBuffer();
+
+    void* first;
+    void* last;
+    void* end;
 };
 
-extern "C" void FUN_14267eea0(Buf* state, void* arg);
+struct Buf;
+void FUN_14267eea0(Buf* state, void* arg);
+
+struct Buf
+{
+    __forceinline Buf(void* arg) : unk18(0), unk20(0)
+    {
+        buffer.last = buffer.first;
+        FUN_14267eea0(this, arg);
+    }
+
+    GrowingBuffer buffer;
+    void* unk18;
+    unsigned short unk20;
+};
 
 Buf* FUN_14267dc40(Buf* state, void* arg)
 {
-    try
-    {
-        state->begin = 0;
-        state->end = 0;
-        state->unk10 = 0;
-        state->unk18 = 0;
-        state->unk20 = 0;
-        state->end = state->begin;
-        FUN_14267eea0(state, arg);
-    }
-    catch (...)
-    {
-        (void)state->unk20;
-        throw;
-    }
+    state->Buf::Buf(arg);
     return state;
 }
+
 }   // namespace f4m_14267dc40
 
 // @f4 0x14267dc90
 namespace f4m_14267dc90 {
 // src: PC_PDB_2019 0x14267dc90
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14267dc90 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14267dc90 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14267dc90(void* apFirst, void* apLast);
@@ -582,9 +588,6 @@ void FUN_14267e4a0(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14267dc90::FixedVectorImpl_14267dc90(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14267e4a0(this, apFirst, apLast);
 }
@@ -608,58 +611,81 @@ namespace f4m_14267dd30 {
 // bnet wide string constructed from text: clears, then appends the text including its terminator.
 unsigned __int64 FUN_14259b740(const wchar_t* text); // string length
 
-class WideString_14267dd30
+// Owns the text; its constructor leaves an empty string behind.
+class WideStringBase_14267dd30
 {
 public:
-    WideString_14267dd30(const wchar_t* text);
-    void FUN_14260edc0(const wchar_t* text, unsigned __int64 count); // append
-    std::vector<wchar_t> m_dynamicBuffer;
+    struct Range
+    {
+        wchar_t* m_begin;
+        wchar_t* m_end;
+        wchar_t* m_capacity;
+        Range() : m_begin(0), m_end(0), m_capacity(0) {}
+        void clear() { m_end = m_begin; }
+    };
+    WideStringBase_14267dd30() : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_range.clear();
+    }
+    ~WideStringBase_14267dd30();
+    Range m_range;
     unsigned __int64 m_length;
     wchar_t m_buffer[16];
 };
 
-WideString_14267dd30::WideString_14267dd30(const wchar_t* text) : m_length(0)
+class WideString_14267dd30 : public WideStringBase_14267dd30
 {
-    m_buffer[0] = 0;
-    m_dynamicBuffer.clear();
+public:
+    WideString_14267dd30(const wchar_t* text);
+    void FUN_14260edc0(const wchar_t* text, unsigned __int64 count); // append
+};
+
+WideString_14267dd30::WideString_14267dd30(const wchar_t* text)
+{
     FUN_14260edc0(text, FUN_14259b740(text) + 1);
 }
 }   // namespace f4m_14267dd30
 
 // @f4 0x14267dd90
 namespace f4m_14267dd90 {
-// src: PC_PDB_2019 0x14267dd90
-// Clears the record, hands the head pointer to the tail and runs the block's setup routine. If
-// that setup throws, the record is released here and the exception carries on to the caller.
 
-#pragma pack(push, 1)
+// The growing part of the buffer; it frees itself when the rest of the constructor fails.
+struct RecordBuffer
+{
+    RecordBuffer() : first(0), last(0), end(0) {}
+    ~RecordBuffer();
+
+    void* first;
+    void* last;
+    void* end;
+};
+
+struct RecordSlots;
+void FUN_14267eea0(RecordSlots* record);
+
 struct RecordSlots
 {
-	void* pHead;
-	void* pTail;
-	void* pItem;
+	__forceinline RecordSlots() : pEnd(0), uiFlags(0)
+	{
+		buffer.last = buffer.first;
+		FUN_14267eea0(this);
+	}
+
+	RecordBuffer buffer;
 	void* pEnd;
 	unsigned short uiFlags;
 };
-#pragma pack(pop)
 
-void FUN_14267eea0(RecordSlots* record);
-
+// src: PC_PDB_2019 0x14267dd90
+// Clears the record, hands the head pointer to the tail and runs the block's setup routine. If
+// that setup throws, the record is released here and the exception carries on to the caller.
 RecordSlots* FUN_14267dd90(RecordSlots* record)
 {
-	try
-	{
-		memset(record, 0, sizeof(RecordSlots));
-		record->pTail = record->pHead;
-		FUN_14267eea0(record);
-	}
-	catch (...)
-	{
-		free(record);
-		throw;
-	}
+	record->RecordSlots::RecordSlots();
 	return record;
 }
+
 }   // namespace f4m_14267dd90
 
 // @f4 0x14267dde0
@@ -667,20 +693,38 @@ namespace f4m_14267dde0 {
 // bnet wide string constructed from text: clears, then appends the text including its terminator.
 unsigned __int64 FUN_14259b740(const wchar_t* text); // string length
 
-class WideString_14267dde0
+// Owns the text; its constructor leaves an empty string behind.
+class WideStringBase_14267dde0
 {
 public:
-    WideString_14267dde0(const wchar_t* text);
-    void FUN_142645630(const wchar_t* text, unsigned __int64 count); // append
-    std::vector<wchar_t> m_dynamicBuffer;
+    struct Range
+    {
+        wchar_t* m_begin;
+        wchar_t* m_end;
+        wchar_t* m_capacity;
+        Range() : m_begin(0), m_end(0), m_capacity(0) {}
+        void clear() { m_end = m_begin; }
+    };
+    WideStringBase_14267dde0() : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_range.clear();
+    }
+    ~WideStringBase_14267dde0();
+    Range m_range;
     unsigned __int64 m_length;
     wchar_t m_buffer[16];
 };
 
-WideString_14267dde0::WideString_14267dde0(const wchar_t* text) : m_length(0)
+class WideString_14267dde0 : public WideStringBase_14267dde0
 {
-    m_buffer[0] = 0;
-    m_dynamicBuffer.clear();
+public:
+    WideString_14267dde0(const wchar_t* text);
+    void FUN_142645630(const wchar_t* text, unsigned __int64 count); // append
+};
+
+WideString_14267dde0::WideString_14267dde0(const wchar_t* text)
+{
     FUN_142645630(text, FUN_14259b740(text) + 1);
 }
 }   // namespace f4m_14267dde0
@@ -701,20 +745,38 @@ namespace f4m_14267de60 {
 // bnet wide string constructed from text: clears, then appends the text including its terminator.
 unsigned __int64 FUN_14259b740(const wchar_t* text); // string length
 
-class WideString_14267de60
+// Owns the text; its constructor leaves an empty string behind.
+class WideStringBase_14267de60
 {
 public:
-    WideString_14267de60(const wchar_t* text);
-    void FUN_14260edc0(const wchar_t* text, unsigned __int64 count); // append
-    std::vector<wchar_t> m_dynamicBuffer;
+    struct Range
+    {
+        wchar_t* m_begin;
+        wchar_t* m_end;
+        wchar_t* m_capacity;
+        Range() : m_begin(0), m_end(0), m_capacity(0) {}
+        void clear() { m_end = m_begin; }
+    };
+    WideStringBase_14267de60() : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_range.clear();
+    }
+    ~WideStringBase_14267de60();
+    Range m_range;
     unsigned __int64 m_length;
     wchar_t m_buffer[16];
 };
 
-WideString_14267de60::WideString_14267de60(const wchar_t* text) : m_length(0)
+class WideString_14267de60 : public WideStringBase_14267de60
 {
-    m_buffer[0] = 0;
-    m_dynamicBuffer.clear();
+public:
+    WideString_14267de60(const wchar_t* text);
+    void FUN_14260edc0(const wchar_t* text, unsigned __int64 count); // append
+};
+
+WideString_14267de60::WideString_14267de60(const wchar_t* text)
+{
     FUN_14260edc0(text, FUN_14259b740(text) + 1);
 }
 }   // namespace f4m_14267de60

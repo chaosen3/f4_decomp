@@ -114,12 +114,9 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t DAT_1438cc980[];
 extern uint32_t DAT_1438cce00;
-extern void* DAT_143038348[];
 extern void* DAT_14303b1d0[];
-extern void* DAT_143049550[];
 extern void* DAT_14303b1f0[];
 extern const char DAT_143049580[];
-extern void* DAT_143049518[];
 }
 extern bool FUN_1425b28d0(const void* acctMgr, bool flag);
 extern void FUN_142583400();
@@ -161,7 +158,6 @@ struct CallbackSub_1425da280 {
 };
 
 struct BaseCallback_1425da280 {
-    void* volatile vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
@@ -178,12 +174,11 @@ struct BaseCallback_1425da280 {
 
     BaseCallback_1425da280()
         : m08((uint64_t)-1), m10(0), m18(0), m20(0), m28(0), m30(-1), m34(-1), s1(), s2() {}
-    ~BaseCallback_1425da280() { vtbl = DAT_143038348; }
+    virtual ~BaseCallback_1425da280() { }
 };
 
 struct MidCallback_1425da280 : public BaseCallback_1425da280 {
-    ~MidCallback_1425da280() {
-        vtbl = DAT_143049518;
+    virtual ~MidCallback_1425da280() {
         if (m20) {
             m20(m18);
         }
@@ -195,7 +190,6 @@ struct CallbackBind_1425da280 : public MidCallback_1425da280 {
     void* pObj;
     void (*pHandler)();
     CallbackBind_1425da280(void* obj, void (*handler)()) : MidCallback_1425da280() {
-        vtbl = DAT_143049550;
         pObj = obj;
         pHandler = handler;
     }
@@ -314,12 +308,9 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t DAT_1438cc980[];
 extern uint32_t DAT_1438cce00;
-extern void* DAT_143038348[];
 extern void* DAT_14303b1d0[];
-extern void* DAT_1430495d8[];
 extern void* DAT_143049610[];
 extern const char DAT_143049618[];
-extern void* DAT_1430495a0[];
 }
 extern bool FUN_1425b28d0(const void* acctMgr, bool flag);
 extern void FUN_1425da9a0();
@@ -360,7 +351,6 @@ struct CallbackSub_1425da620 {
 };
 
 struct BaseCallback_1425da620 {
-    void* volatile vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
@@ -377,12 +367,11 @@ struct BaseCallback_1425da620 {
 
     BaseCallback_1425da620()
         : m08((uint64_t)-1), m10(0), m18(0), m20(0), m28(0), m30(-1), m34(-1), s1(), s2() {}
-    ~BaseCallback_1425da620() { vtbl = DAT_143038348; }
+    virtual ~BaseCallback_1425da620() { }
 };
 
 struct MidCallback_1425da620 : public BaseCallback_1425da620 {
-    ~MidCallback_1425da620() {
-        vtbl = DAT_1430495a0;
+    virtual ~MidCallback_1425da620() {
         if (m20) {
             m20(m18);
         }
@@ -394,7 +383,6 @@ struct CallbackBind_1425da620 : public MidCallback_1425da620 {
     void* pObj;
     void (*pHandler)();
     CallbackBind_1425da620(void* obj, void (*handler)()) : MidCallback_1425da620() {
-        vtbl = DAT_1430495d8;
         pObj = obj;
         pHandler = handler;
     }
@@ -610,24 +598,26 @@ namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 
 extern uint32_t DAT_1438cce00;
 extern uint8_t DAT_1438cc980[];
-extern "C" void FUN_141b0f450(void* cbuffer, uint32_t* fence);
-extern "C" void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
+void FUN_141b0f450(void* cbuffer, uint32_t* fence);
+void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
 extern "C" uint8_t DAT_143049698[];
 
 struct FuncImpl { void* vtable; uint64_t a, b, c; };
-struct Func { uint8_t pad[0x18]; FuncImpl* impl; };
+struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
+struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
-Func* Construct_1425dad40(Func* self, const void* lambda) {
-    FuncImpl* p;
-    try {
-        if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
-        p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
-    } catch (...) { self->impl = 0; throw; }
+Func::Func(const void* lambda) {
+    if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+    FuncImpl* p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
     if (!p) std::_Xbad_alloc();
     p->vtable = DAT_143049698;
     p->a = *(const uint64_t*)lambda;
     p->b = *(const uint64_t*)((const uint8_t*)lambda + 8);
-    self->impl = p;
+    impl = p;
+}
+
+Func* Construct_1425dad40(Func* self, const void* lambda) {
+    self->Func::Func(lambda);
     return self;
 }
 }   // namespace f4m_1425dad40
@@ -644,24 +634,26 @@ namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 
 extern uint32_t DAT_1438cce00;
 extern uint8_t DAT_1438cc980[];
-extern "C" void FUN_141b0f450(void* cbuffer, uint32_t* fence);
-extern "C" void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
+void FUN_141b0f450(void* cbuffer, uint32_t* fence);
+void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
 extern "C" uint8_t DAT_1430496d8[];
 
 struct FuncImpl { void* vtable; uint64_t a, b, c; };
-struct Func { uint8_t pad[0x18]; FuncImpl* impl; };
+struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
+struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
-Func* Construct_1425dae10(Func* self, const void* lambda) {
-    FuncImpl* p;
-    try {
-        if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
-        p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
-    } catch (...) { self->impl = 0; throw; }
+Func::Func(const void* lambda) {
+    if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+    FuncImpl* p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
     if (!p) std::_Xbad_alloc();
     p->vtable = DAT_1430496d8;
     p->a = *(const uint64_t*)lambda;
     p->b = *(const uint64_t*)((const uint8_t*)lambda + 8);
-    self->impl = p;
+    impl = p;
+}
+
+Func* Construct_1425dae10(Func* self, const void* lambda) {
+    self->Func::Func(lambda);
     return self;
 }
 }   // namespace f4m_1425dae10

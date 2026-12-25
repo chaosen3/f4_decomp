@@ -496,16 +496,18 @@ void* FUN_1426338a0(void* a, void* b, void* c, Empty d)
 // @f4 0x1426338c0
 namespace f4m_1426338c0 {
 // src: PC_PDB_2019 0x1426338c0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1426338c0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1426338c0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -516,9 +518,6 @@ void FUN_142594e60(void* apThis);
 
 FixedVectorImpl2_1426338c0::FixedVectorImpl2_1426338c0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -529,16 +528,18 @@ FixedVectorImpl2_1426338c0::FixedVectorImpl2_1426338c0()
 // @f4 0x142633900
 namespace f4m_142633900 {
 // src: PC_PDB_2019 0x142633900
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142633900 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142633900 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -549,9 +550,6 @@ void FUN_142594e60(void* apThis);
 
 FixedVectorImpl2_142633900::FixedVectorImpl2_142633900()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -668,37 +666,35 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::
 
 // @f4 0x142633a70
 namespace f4m_142633a70 {
-struct ListPlatformsRequest
+
+struct RequestBase
 {
-    void* vtable;
+    RequestBase(int kind, void* params, const char* path, int flags, void* context, bool retry);
+    virtual ~RequestBase();
 };
 
-extern char DAT_1430556d8;
-
-void FUN_142633960(ListPlatformsRequest* self, int kind, void* params, const char* path, int flags,
-                   void* context, bool retry);
+struct ListPlatformsRequest;
 void FUN_14267e800(ListPlatformsRequest* self);
 void FUN_14267e8f0(ListPlatformsRequest* self);
+
+struct ListPlatformsRequest : RequestBase
+{
+    __forceinline ListPlatformsRequest(void* params, void* context)
+        : RequestBase(6, params, "/ugc-static/list/platforms", 0, context, false)
+    {
+        FUN_14267e800(this);
+        FUN_14267e8f0(this);
+    }
+    virtual ~ListPlatformsRequest();
+};
 
 // src: RTTI
 ListPlatformsRequest* ListPlatformsRequest_ctor(ListPlatformsRequest* self, void* params, void* context)
 {
-    try {
-        FUN_142633960(self, 6, params, "/ugc-static/list/platforms", 0, context, false);
-    } catch (...) {
-        FUN_14267e8f0(self);
-        throw;
-    }
-    self->vtable = &DAT_1430556d8;
-    try {
-        FUN_14267e800(self);
-        FUN_14267e8f0(self);
-    } catch (...) {
-        FUN_14267e800(self);
-        throw;
-    }
+    self->ListPlatformsRequest::ListPlatformsRequest(params, context);
     return self;
 }
+
 }   // namespace f4m_142633a70
 
 // @f4 0x142633ae0
@@ -730,23 +726,12 @@ void FUN_142633ae0(OwnedBlock* block)
 
 // @f4 0x142633b30
 namespace f4m_142633b30 {
-extern "C" {
-    extern void* DAT_143055658;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142633b30 {
-    ~Member_142633b30() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142633b30();   // 0x14260c2a0
 };
 
 struct Base_142633b30 {
-    void* vftable;
-    ~Base_142633b30() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142633b30();   // 0x14260c030
 };
 
 struct HttpRequest_142633b30 : public Base_142633b30 {
@@ -756,12 +741,11 @@ struct HttpRequest_142633b30 : public Base_142633b30 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142633b30();
+    virtual ~HttpRequest_142633b30();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142633b30::~HttpRequest_142633b30() {
-    vftable = &DAT_143055658;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -813,23 +797,12 @@ void FUN_142633bd0(OwnerSlot58A* self)
 
 // @f4 0x142633c10
 namespace f4m_142633c10 {
-extern "C" {
-    extern void* DAT_143055658;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142633c10 {
-    ~Member_142633c10() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142633c10();   // 0x14260c2a0
 };
 
 struct Base_142633c10 {
-    void* vftable;
-    ~Base_142633c10() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142633c10();   // 0x14260c030
 };
 
 struct HttpRequest_142633c10 : public Base_142633c10 {
@@ -839,12 +812,11 @@ struct HttpRequest_142633c10 : public Base_142633c10 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142633c10();
+    virtual ~HttpRequest_142633c10();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142633c10::~HttpRequest_142633c10() {
-    vftable = &DAT_143055658;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -918,23 +890,15 @@ extern "C" Cls_142633da0* FUN_142633da0(Cls_142633da0* self, uint32_t flags)
 // @f4 0x142633e00
 namespace f4m_142633e00 {
 extern "C" {
-    extern void* DAT_143055658;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_142633e00 {
-    ~Member_142633e00() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142633e00();   // 0x14260c2a0
 };
 
 struct Base_142633e00 {
-    void* vftable;
-    ~Base_142633e00() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142633e00();   // 0x14260c030
 };
 
 struct HttpRequest_142633e00 : public Base_142633e00 {
@@ -944,8 +908,7 @@ struct HttpRequest_142633e00 : public Base_142633e00 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142633e00() {
-        vftable = &DAT_143055658;
+    virtual ~HttpRequest_142633e00() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -955,7 +918,7 @@ struct HttpRequest_142633e00 : public Base_142633e00 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_142633e00(HttpRequest_142633e00* p, unsigned int flags) {
-    p->~HttpRequest_142633e00();
+    p->HttpRequest_142633e00::~HttpRequest_142633e00();
     if (flags & 1) {
         FUN_140003110(p);
     }

@@ -8,50 +8,57 @@
 
 // @f4 0x14260c030
 namespace f4m_14260c030 {
-extern const unsigned char DAT_143050188[];
-
 typedef void (*Deallocator)(void*);
 extern Deallocator DAT_1465a34c0;
 
-extern "C" void FUN_14267d240(void*);
-extern "C" void FUN_14260bba0(void*);
-extern "C" void FUN_14267d1d0(void*);
+void FUN_14267d240(void*);
+void FUN_14260bba0(void*);
+void FUN_14267d1d0(void*);
 
 struct Buffer
 {
     void* begin;
     void* end;
     void* capacity;
+
+    ~Buffer()
+    {
+        if (begin != nullptr)
+        {
+            DAT_1465a34c0(begin);
+            begin = nullptr;
+            end = nullptr;
+            capacity = nullptr;
+        }
+    }
 };
 
-struct BoolGuard
+struct OptionalNumber
 {
+    unsigned value;
     bool flag;
-    ~BoolGuard()
+
+    ~OptionalNumber()
     {
         if (flag)
             flag = false;
     }
 };
 
-struct OwnedBuffer
+struct OptionalText
 {
-    Buffer data;
+    void* begin;
+    void* end;
+    void* capacity;
     char pad[0xa0 - 0x18];
     bool flag;
+    char padA1[0xb0 - 0xa1];
 
-    ~OwnedBuffer()
+    ~OptionalText()
     {
         if (flag)
         {
-            void* value = data.begin;
-            if (value != nullptr)
-            {
-                DAT_1465a34c0(value);
-                data.begin = nullptr;
-                data.end = nullptr;
-                data.capacity = nullptr;
-            }
+            reinterpret_cast<Buffer*>(this)->~Buffer();
             flag = false;
         }
     }
@@ -60,67 +67,61 @@ struct OwnedBuffer
 struct Connection
 {
     char storage[0x28];
+
     ~Connection()
     {
         FUN_14267d1d0(this);
     }
 };
 
+struct Text
+{
+    Buffer data;
+    char pad18[0x1160 - 0x1b8];
+};
+
 struct TailBuffer
 {
     Buffer data;
     void* reserved;
+    char pad20[0x1198 - 0x1180];
+
+    ~TailBuffer()
+    {
+        if (data.begin != data.end)
+            data.end = data.begin;
+        reserved = nullptr;
+    }
+};
+
+struct Headers
+{
+    char storage[0x40];
+
+    ~Headers()
+    {
+        FUN_14260bba0(this);
+    }
 };
 
 struct HttpRequestLayout
 {
-    const unsigned char* vftable;
-    char pad008[0x00c - 0x008];
-    BoolGuard flagC;
-    char pad00d[0x010 - 0x00d];
-    OwnedBuffer owned10;
-    char pad0b8[0x0c0 - 0x0b8];
-    OwnedBuffer ownedC0;
-    char pad168[0x178 - 0x168];
-    Connection connection;
-    Buffer owned1A0;
-    char pad1b8[0x1160 - 0x1b8];
-    TailBuffer tail;
-    char pad1180[0x1198 - 0x1180];
-    char headers[0x40];
+    virtual ~HttpRequestLayout();
 
-    ~HttpRequestLayout();
+    OptionalNumber number08;
+    OptionalText text10;
+    OptionalText textC0;
+    char pad170[0x178 - 0x170];
+    Connection connection;
+    Text text1A0;
+    TailBuffer tail;
+    Headers headers;
 };
 
 // src: PDB 1.10.155 bnet::BaseHttpRequest::~BaseHttpRequest
 HttpRequestLayout::~HttpRequestLayout()
 {
-    vftable = DAT_143050188;
     FUN_14267d240(&connection);
-    __nop();
-    FUN_14260bba0(headers);
-    __nop();
-
-    void* tailValue = tail.data.begin;
-    if (tailValue != tail.data.end)
-        tail.data.end = tailValue;
-    tail.reserved = nullptr;
-    if (tailValue != nullptr)
-    {
-        DAT_1465a34c0(tailValue);
-        tail.data.begin = nullptr;
-        tail.data.end = nullptr;
-        tail.data.capacity = nullptr;
-    }
-
-    void* extraValue = owned1A0.begin;
-    if (extraValue != nullptr)
-    {
-        DAT_1465a34c0(extraValue);
-        owned1A0.begin = nullptr;
-        owned1A0.end = nullptr;
-        owned1A0.capacity = nullptr;
-    }
 }
 }   // namespace f4m_14260c030
 
@@ -275,52 +276,53 @@ namespace f4m_14260c2a0 {
 // src: PC_PDB_2019 0x14260c2a0
 // Releases the two owned heap blocks of the request payload and empties them.
 
-typedef void (*Deallocator)(void*);
-extern "C" Deallocator DAT_1465a34c0;
+extern void (*DAT_1465a34c0)(void*);
 
-struct HeapArray {
-    void* data;
-    void* finish;
-    void* limit;
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    char* first;
+    char* last;
+    char* limit;
 };
 
-struct InlineBuffer {
-    void* data;
-    void* finish;
-    void* limit;
-    void* scratch;
+struct InlineBuffer
+{
+    ~InlineBuffer()
+    {
+        if (heap.first != heap.last)
+            heap.last = heap.first;
+        size = 0;
+    }
+
+    HeapVector heap;
+    uint64_t size;
 };
 
-struct RequestData {
-    HeapArray head;
-    uint8_t gap[0x1020 - sizeof(HeapArray)];
+struct RequestData
+{
+    ~RequestData();
+
+    HeapVector head;
+    uint8_t gap[0x1020 - sizeof(HeapVector)];
     InlineBuffer tail;
 };
 
-extern "C" void FUN_14260c2a0(RequestData* self)
+RequestData::~RequestData()
 {
-    try {
-        void* p = self->tail.data;
-        if (p != self->tail.finish)
-            self->tail.finish = p;
-        self->tail.scratch = nullptr;
-        if (p) {
-            DAT_1465a34c0(p);
-            self->tail.data = nullptr;
-            self->tail.finish = nullptr;
-            self->tail.limit = nullptr;
-        }
-        p = self->head.data;
-        if (p) {
-            DAT_1465a34c0(p);
-            self->head.data = nullptr;
-            self->head.finish = nullptr;
-            self->head.limit = nullptr;
-        }
-    } catch (...) {
-        DAT_1465a34c0(self);
-    }
 }
+
 }   // namespace f4m_14260c2a0
 
 // @f4 0x14260c320
@@ -633,61 +635,45 @@ uint64_t FUN_14260c7d0(uint64_t arg1, uint32_t arg2)
 
 // @f4 0x14260c850
 namespace f4m_14260c850 {
-// bnet::HttpRequest<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> > scalar deleting destructor
-// (vtable slot 0, class name from RTTI): releases the callback context, destroys the response member and the
-// bnet::BaseHttpRequest base, then frees the object when asked to.
-
-extern const void* const DAT_143050228[];   // HttpRequest<Callback<void_t, HttpResponseInfo>> vtable
-
-void FUN_14260c030(void* request);   // bnet::BaseHttpRequest::~BaseHttpRequest
-void FUN_14260c2a0(void* member);    // destructor of the member at +0x215d8
 
 // src: PC_PDB_2019 (operator delete)
 void FreeDefaultAlignedAllocation(void* apMemory);
 
-// bnet::BaseHttpRequest (destroyed out of line)
-struct BaseHttpRequestPart
-{
-    ~BaseHttpRequestPart() { FUN_14260c030(this); }
+struct HttpRequestBase {
+    virtual ~HttpRequestBase();
 
-    const void* const* vftable;   // 00
+    char pad08[0x215d0];
 };
 
-// the member at +0x215d8 (destroyed out of line)
-struct HttpRequestResponsePart
-{
-    ~HttpRequestResponsePart() { FUN_14260c2a0(this); }
+struct JsonBuilder {
+    ~JsonBuilder();
 
-    char m_unk00[0x8];
+    char data[0x1070];
 };
 
-// bnet::HttpRequest<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> >
-struct VoidHttpRequest : BaseHttpRequestPart
-{
-    ~VoidHttpRequest()
+struct VoidHttpRequest : HttpRequestBase {
+    virtual ~VoidHttpRequest()
     {
-        vftable = DAT_143050228;
-        if (pfnReleaseContext)
-            pfnReleaseContext(pContext);
-        pContext = 0;
+        if (callbackFunction)
+            callbackFunction(callbackArgument);
+        callbackArgument = 0;
     }
 
     void* FUN_14260c850(unsigned int auiFlags);
 
-    char m_unk00008[0x215d0];
-    HttpRequestResponsePart response;    // 215d8
-    char m_unk215e0[0x1068];
-    void* pContext;                      // 22648
-    void (*pfnReleaseContext)(void*);    // 22650
+    JsonBuilder jsonBuilder;             // +0x215d8
+    void* callbackArgument;              // +0x22648
+    void (*callbackFunction)(void*);     // +0x22650
 };
 
 void* VoidHttpRequest::FUN_14260c850(unsigned int auiFlags)
 {
-    this->~VoidHttpRequest();
+    this->VoidHttpRequest::~VoidHttpRequest();
     if (auiFlags & 1)
         FreeDefaultAlignedAllocation(this);
     return this;
 }
+
 }   // namespace f4m_14260c850
 
 // @f4 0x14260c8d0

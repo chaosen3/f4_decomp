@@ -121,15 +121,24 @@ struct QueryContext {
 // src: Reasoned name for the mapper allocation's allocator binding.
 struct MapperAllocator {
     explicit MapperAllocator(StackAlloc& stack) : allocator(&stack) {}
-    ~MapperAllocator();
 
     StackAlloc* allocator;
+};
+
+// The number a mapper takes from the running counter, given back when the mapper goes.
+struct MapperIndex
+{
+    MapperIndex(TagState* counter) : tags(counter), tag(tags->acquire()) {}
+    ~MapperIndex();
+
+    TagState* tags;
+    unsigned tag;
 };
 
 // src: Shared ArrayMapper::fetch and ArrayMapper destructor symbols.
 struct ArrayMapper : MapperAllocator {
     ArrayMapper(QueryContext& context, int elementSize, int capacity)
-        : MapperAllocator(context.allocator), tags(&context.tags), tag(tags->acquire())
+        : MapperAllocator(context.allocator), index(&context.tags)
     {
         FUN_142904c20(elementSize, capacity);
     }
@@ -140,9 +149,7 @@ struct ArrayMapper : MapperAllocator {
 
     void* mappedData;
     const void* sourceData;
-    TagState* tags;
-    unsigned tag;
-    int elementSize;
+    MapperIndex index;
     int capacity;
     int mappedIndex;
     int mappedCount;
@@ -601,29 +608,32 @@ struct ArrayMapper_14290bb30
     ~ArrayMapper_14290bb30() { FUN_142902bd0(this); }
 };
 
-struct Base_14290bb30 : ArrayMapper_14290bb30
+// One block taken from an allocator.
+struct AllocatedBlock_14290bb30
+{
+    StackAlloc_14290bb30* allocator;
+    void* ptr;
+
+    ~AllocatedBlock_14290bb30()
+    {
+        if (ptr != 0)
+            FUN_1429036e0(allocator, (uint8_t*)ptr - 0x10);
+    }
+};
+
+struct Object_14290bb30 : ArrayMapper_14290bb30
 {
     ArrayMapper_14290bb30 mapper1;
     ArrayMapper_14290bb30 mapper2;
     ArrayMapper_14290bb30 mapper3;
     AllocWrapper_14290bb30* allocWrapper;
-    StackAlloc_14290bb30* alloc2;
-    void* ptr2;
-
-    ~Base_14290bb30()
-    {
-        if (ptr2 != 0)
-            FUN_1429036e0(alloc2, (uint8_t*)ptr2 - 0x10);
-    }
-};
-
-struct Object_14290bb30 : Base_14290bb30
-{
+    AllocatedBlock_14290bb30 block2;
     uint8_t unk00f8[0x5de8];
     void* ptr1;
 
     ~Object_14290bb30();
 };
+
 
 Object_14290bb30::~Object_14290bb30()
 {

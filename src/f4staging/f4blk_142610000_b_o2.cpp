@@ -9,6 +9,20 @@
 
 // @f4 0x14261b0e0
 namespace f4m_14261b0e0 {
+// The heap half of the string.
+struct CharBlock
+{
+    CharBlock() : first(0), last(0), limit(0) {}
+    ~CharBlock();
+
+    void clear() { last = first; }
+    size_t capacity() const { return limit - first; }
+
+    char* first;
+    char* last;
+    char* limit;
+};
+
 namespace bnet {
 namespace _impl {
 
@@ -53,12 +67,18 @@ class FixedString
         m_buffer[0] = 0;
         m_data.clear();
     }
+    FixedString(const FixedString& that) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.clear();
+        Append(that.c_str(), that.length());
+    }
 
     void Append(const C* ptr, size_t len);
-    const C* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
+    const C* c_str() const { return m_data.capacity() ? m_data.first : m_buffer; }
     size_t length() const { return m_length; }
 
-    std::vector<C, Alloc> m_data;   // 0x00
+    CharBlock m_data;   // 0x00
     size_t m_length;                // 0x18
     C m_buffer[N];                  // 0x20
 };
@@ -70,9 +90,9 @@ class FixedString : public _detail::FixedString<char, N, A, B, Alloc>
 {
 public:
     FixedString() {}
-    FixedString(const FixedString& that)
+    ~FixedString();
+    FixedString(const FixedString& that) : _detail::FixedString<char, N, A, B, Alloc>(that)
     {
-        this->Append(that.c_str(), that.length());
     }
 };
 
@@ -120,29 +140,20 @@ Record_14261b0e0::Record_14261b0e0(Record_14261b0e0&& other)
 
 // @f4 0x14261b570
 namespace f4m_14261b570 {
-extern "C" {
-    extern void* DAT_143052170;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_14261b570 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_14261b570() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_14261b570() {}
 };
 
 struct Callback_14261b570 : public CallbackBase_14261b570 {
-    ~Callback_14261b570();
+    virtual ~Callback_14261b570();
 };
 
 // src: PDB 1.10.155
 Callback_14261b570::~Callback_14261b570() {
-    vftable = &DAT_143052170;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -152,29 +163,20 @@ Callback_14261b570::~Callback_14261b570() {
 
 // @f4 0x14261b5c0
 namespace f4m_14261b5c0 {
-extern "C" {
-    extern void* DAT_1430521e0;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_14261b5c0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_14261b5c0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_14261b5c0() {}
 };
 
 struct Callback_14261b5c0 : public CallbackBase_14261b5c0 {
-    ~Callback_14261b5c0();
+    virtual ~Callback_14261b5c0();
 };
 
 // src: PDB 1.10.155
 Callback_14261b5c0::~Callback_14261b5c0() {
-    vftable = &DAT_1430521e0;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -198,29 +200,20 @@ void FUN_14261b610(void* self)
 
 // @f4 0x14261b620
 namespace f4m_14261b620 {
-extern "C" {
-    extern void* DAT_143052170;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_14261b620 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_14261b620() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_14261b620() {}
 };
 
 struct Callback_14261b620 : public CallbackBase_14261b620 {
-    ~Callback_14261b620();
+    virtual ~Callback_14261b620();
 };
 
 // src: PDB 1.10.155
 Callback_14261b620::~Callback_14261b620() {
-    vftable = &DAT_143052170;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -230,29 +223,20 @@ Callback_14261b620::~Callback_14261b620() {
 
 // @f4 0x14261b670
 namespace f4m_14261b670 {
-extern "C" {
-    extern void* DAT_1430521e0;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_14261b670 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_14261b670() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_14261b670() {}
 };
 
 struct Callback_14261b670 : public CallbackBase_14261b670 {
-    ~Callback_14261b670();
+    virtual ~Callback_14261b670();
 };
 
 // src: PDB 1.10.155
 Callback_14261b670::~Callback_14261b670() {
-    vftable = &DAT_1430521e0;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -262,29 +246,20 @@ Callback_14261b670::~Callback_14261b670() {
 
 // @f4 0x14261b6c0
 namespace f4m_14261b6c0 {
-extern "C" {
-    extern void* DAT_14303b4d8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_14261b6c0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_14261b6c0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_14261b6c0() {}
 };
 
 struct Callback_14261b6c0 : public CallbackBase_14261b6c0 {
-    ~Callback_14261b6c0();
+    virtual ~Callback_14261b6c0();
 };
 
 // src: PDB 1.10.155
 Callback_14261b6c0::~Callback_14261b6c0() {
-    vftable = &DAT_14303b4d8;
     if (m_fn) {
         m_fn(m_ctx);
     }
