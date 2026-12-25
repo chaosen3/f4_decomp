@@ -11,26 +11,32 @@
 namespace f4m_1426750a0 {
 void FUN_142676720(void* self, const char* format, __int64 value);
 
+// Owns the text; its constructor leaves an empty string behind.
 struct Buffer_1426750a0
 {
-    void* first;
-    void* last;
-    void* end;
-    Buffer_1426750a0() : first(0), last(0), end(0) {}
+    struct Range
+    {
+        void* first;
+        void* last;
+        void* end;
+        Range() : first(0), last(0), end(0) {}
+        void clear() { last = first; }
+    };
+    Range range;
+    void* extra;
+    char flags;
+
+    Buffer_1426750a0() : extra(0), flags(0) { range.clear(); }
     ~Buffer_1426750a0();
 };
 
-struct Obj_1426750a0
+struct Obj_1426750a0 : Buffer_1426750a0
 {
-    Buffer_1426750a0 buffer;
-    void* extra;
-    char flags;
     Obj_1426750a0(__int64 value);
 };
 
-Obj_1426750a0::Obj_1426750a0(__int64 value) : extra(0), flags(0)
+Obj_1426750a0::Obj_1426750a0(__int64 value)
 {
-    buffer.last = buffer.first;
     FUN_142676720(this, "%I64i", value);
 }
 }   // namespace f4m_1426750a0
@@ -72,46 +78,42 @@ Buffer_FUN_1426750f0::Buffer_FUN_1426750f0(unsigned long long value)
 
 // @f4 0x142675140
 namespace f4m_142675140 {
-struct Object
+
+size_t FUN_14259b740(const char*);
+
+// The text and its write position; it frees itself when the rest of the constructor fails.
+struct Storage
 {
-    void* m0;
-    void* m8;
-    void* m10;
-    void* m18;
-    unsigned char m20;
+    __forceinline Storage() { memset(this, 0, offsetof(Storage, owned) + sizeof(owned)); current = begin; }
+    ~Storage();
+
+    char* begin;    // +0x0
+    char* current;  // +0x8
+    char* limit;    // +0x10
+    char* end;      // +0x18
+    bool owned;     // +0x20
 };
 
-extern "C" size_t FUN_14259b740(const char*);
-extern "C" void FUN_1426074b0(void*, const char*, void*);
+struct Object
+{
+    __forceinline Object(bool b)
+    {
+        if (b)
+            FUN_1426074b0("true", FUN_14259b740("true"));
+        else
+            FUN_1426074b0("false", FUN_14259b740("false"));
+    }
+    void FUN_1426074b0(const char* text, size_t length);
+
+    Storage storage;
+};
 
 void* FUN_142675140(Object* apArg1, bool b)
 {
-    apArg1->m0 = 0;
-    (&apArg1->m8)[0] = 0;
-    (&apArg1->m10)[0] = 0;
-    (&apArg1->m18)[0] = 0;
-    (&apArg1->m20)[0] = 0;
-    (&apArg1->m8)[0] = apArg1->m0;
-    try
-    {
-        if (b)
-        {
-            size_t result = FUN_14259b740("true");
-            FUN_1426074b0(apArg1, "true", (void*)result);
-        }
-        else
-        {
-            size_t result = FUN_14259b740("false");
-            FUN_1426074b0(apArg1, "false", (void*)result);
-        }
-    }
-    catch (...)
-    {
-        apArg1->m20 = 0;
-        throw;
-    }
+    apArg1->Object::Object(b);
     return apArg1;
 }
+
 }   // namespace f4m_142675140
 
 // @f4 0x1426751c0

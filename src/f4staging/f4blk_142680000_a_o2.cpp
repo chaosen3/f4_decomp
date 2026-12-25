@@ -359,15 +359,15 @@ namespace FUN_14260aed0 {
 struct Base {
     void* pad;
     Base(unsigned int, void*, char const*, unsigned int, void*, unsigned char) throw(...);
+    ~Base();
 };
 }
 
-struct Destructible { ~Destructible(); };
 
 struct UpdateFirstPartyEntitlementRequest : FUN_14260aed0::Base
 {
     void* vftable;
-    Destructible m;
+    void* m;
 
     UpdateFirstPartyEntitlementRequest(void*, void*, unsigned int, void*, void*, void*);
 };
@@ -383,23 +383,12 @@ UpdateFirstPartyEntitlementRequest::UpdateFirstPartyEntitlementRequest(
 
 // @f4 0x14268a840
 namespace f4m_14268a840 {
-extern "C" {
-    extern void* DAT_143050228;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_14268a840 {
-    ~Member_14268a840() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_14268a840();   // 0x14260c2a0
 };
 
 struct Base_14268a840 {
-    void* vftable;
-    ~Base_14268a840() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_14268a840();   // 0x14260c030
 };
 
 struct HttpRequest_14268a840 : public Base_14268a840 {
@@ -409,12 +398,11 @@ struct HttpRequest_14268a840 : public Base_14268a840 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_14268a840();
+    virtual ~HttpRequest_14268a840();
 };
 
 // src: PDB 1.10.155
 HttpRequest_14268a840::~HttpRequest_14268a840() {
-    vftable = &DAT_143050228;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -425,23 +413,15 @@ HttpRequest_14268a840::~HttpRequest_14268a840() {
 // @f4 0x14268a8a0
 namespace f4m_14268a8a0 {
 extern "C" {
-    extern void* DAT_143050228;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_14268a8a0 {
-    ~Member_14268a8a0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_14268a8a0();   // 0x14260c2a0
 };
 
 struct Base_14268a8a0 {
-    void* vftable;
-    ~Base_14268a8a0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_14268a8a0();   // 0x14260c030
 };
 
 struct HttpRequest_14268a8a0 : public Base_14268a8a0 {
@@ -451,8 +431,7 @@ struct HttpRequest_14268a8a0 : public Base_14268a8a0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_14268a8a0() {
-        vftable = &DAT_143050228;
+    virtual ~HttpRequest_14268a8a0() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -462,7 +441,7 @@ struct HttpRequest_14268a8a0 : public Base_14268a8a0 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_14268a8a0(HttpRequest_14268a8a0* p, unsigned int flags) {
-    p->~HttpRequest_14268a8a0();
+    p->HttpRequest_14268a8a0::~HttpRequest_14268a8a0();
     if (flags & 1) {
         FUN_140003110(p);
     }
@@ -917,45 +896,54 @@ void FUN_14268adc0(Obj_14268adc0* self)
 
 // @f4 0x14268ae20
 namespace f4m_14268ae20 {
-extern void (*DAT_1465a34c0)(void*);
 
-struct SubObj {
-    uint64_t unk00;
-    void FUN_142612120();
-    ~SubObj() { FUN_142612120(); }
+extern void (*DAT_1465a34c0)(void*);
+void FUN_142612120(void* details);
+
+struct Details {
+    ~Details() { FUN_142612120(this); }
+
+    uint8_t data[0x258];
 };
 
-struct BaseObj {
-    uint64_t unk00;
-    void* data;
-    void* unk10;
-    void* unk18;
-    ~BaseObj() {
+struct HeapText {
+    ~HeapText()
+    {
         if (data) {
             DAT_1465a34c0(data);
             data = 0;
-            unk10 = 0;
-            unk18 = 0;
+            end = 0;
+            capacity = 0;
         }
     }
+
+    void* data;
+    void* end;
+    void* capacity;
 };
 
-struct OwnedObj : BaseObj {
+struct OwnedObj {
+    ~OwnedObj()
+    {
+        if (flag290)
+            flag290 = 0;
+    }
+
+    uint64_t unk00;
+    HeapText text;        // 008
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    SubObj sub38;
-    uint8_t unk40[0x250];
-    uint8_t flag290;
-    ~OwnedObj() {
-        if (flag290) flag290 = 0;
-    }
+    Details details;      // 038
+    uint8_t flag290;      // 290
 };
 
 void FUN_14268ae20(OwnedObj* obj)
 {
-    if (obj) obj->~OwnedObj();
+    if (obj)
+        obj->~OwnedObj();
 }
+
 }   // namespace f4m_14268ae20
 
 // @f4 0x14268aeb0

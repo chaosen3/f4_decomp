@@ -199,7 +199,8 @@ struct CallbackMove_1425dd240 {
     void* m_ctx;
     void (*m_fn)(void*);
 
-    CallbackMove_1425dd240(void*& ctx, void (*&fn)(void*)) {
+    CallbackMove_1425dd240() : m_ctx(0), m_fn(0) {}
+    void Take(void*& ctx, void (*&fn)(void*)) {
         void (*tmp_fn)(void*) = fn;
         fn = 0;
         m_fn = tmp_fn;
@@ -237,7 +238,8 @@ void CallbackBind_1425dd240::Call() {
     }
     void* a28 = m_arg28;
     if (!m_called) {
-        CallbackMove_1425dd240 tmp(m_ctx, m_fn);
+        CallbackMove_1425dd240 tmp;
+        tmp.Take(m_ctx, m_fn);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
@@ -259,7 +261,8 @@ struct CallbackMove_1425dd300 {
     void* m_ctx;
     void (*m_fn)(void*);
 
-    CallbackMove_1425dd300(void*& ctx, void (*&fn)(void*)) {
+    CallbackMove_1425dd300() : m_ctx(0), m_fn(0) {}
+    void Take(void*& ctx, void (*&fn)(void*)) {
         void (*tmp_fn)(void*) = fn;
         fn = 0;
         m_fn = tmp_fn;
@@ -297,7 +300,8 @@ void CallbackBind_1425dd300::Call() {
     }
     void* a28 = m_arg28;
     if (!m_called) {
-        CallbackMove_1425dd300 tmp(m_ctx, m_fn);
+        CallbackMove_1425dd300 tmp;
+        tmp.Take(m_ctx, m_fn);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
@@ -981,13 +985,14 @@ class UniquePtr {
 public:
     typedef void (*Deleter)(T*);
     UniquePtr() : m_ptr(0), m_deleter(0) {}
-    UniquePtr(UniquePtr&& o) {
-        Deleter d = o.m_deleter;
+    __forceinline void Take(UniquePtr& o)
+    {
+        auto takenDeleter = o.m_deleter;
         o.m_deleter = 0;
-        m_deleter = d;
-        T* p = o.m_ptr;
+        m_deleter = takenDeleter;
+        auto takenPtr = o.m_ptr;
         o.m_ptr = 0;
-        m_ptr = p;
+        m_ptr = takenPtr;
     }
     ~UniquePtr() {
         if (m_deleter)
@@ -1022,7 +1027,8 @@ typedef bnet::UniquePtr<bnet::Status::ExtServerStatusResult> StatusPtr;
 template <>
 StatusPtr&& bnet::Callback<StatusPtr, bnet::HttpResponseInfo>::MoveData() {
     if (!m_dataSet) {
-        StatusPtr kTemp(static_cast<StatusPtr&&>(m_data));
+        StatusPtr kTemp;
+        kTemp.Take(m_data);
         if (kTemp.m_deleter)
             kTemp.m_deleter(kTemp.m_ptr);
         kTemp.m_ptr = 0;

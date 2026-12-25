@@ -294,16 +294,18 @@ InlineString200::InlineString200(const InlineString200& other) : length(0) {
 // @f4 0x142670550
 namespace f4m_142670550 {
 // src: PC_PDB_2019 0x142670550
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_142670550 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_142670550 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_142670550(void* apFirst, void* apLast);
@@ -313,9 +315,6 @@ void FUN_142671080(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_142670550::FixedVectorImpl_142670550(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_142671080(this, apFirst, apLast);
 }
@@ -324,16 +323,18 @@ FixedVectorImpl_142670550::FixedVectorImpl_142670550(void* apFirst, void* apLast
 // @f4 0x1426705b0
 namespace f4m_1426705b0 {
 // src: PC_PDB_2019 0x1426705b0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_1426705b0 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_1426705b0 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_1426705b0(void* apFirst, void* apLast);
@@ -343,9 +344,6 @@ void FUN_142671100(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_1426705b0::FixedVectorImpl_1426705b0(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_142671100(this, apFirst, apLast);
 }
@@ -483,53 +481,52 @@ struct FixedStr256
     }
 };
 
-struct DynBase
+// The heap block of a string or list, freed when copying the content fails.
+template <class Owner>
+struct DynBlock
 {
     void* volatile m0;
     void* volatile m8;
     void* m10;
-    void* m18;
 
-    DynBase()
+    DynBlock()
     {
         m0 = 0;
         m8 = 0;
         m10 = 0;
-        m18 = 0;
     }
-
-    ~DynBase()
-    {
-        if (m0 != m10)
-            ((void(*)(void*))m0)(m8);
-    }
+    ~DynBlock();
 };
 
 template <int N, void (*AppendFn)(void*, const void*, void*)>
-struct DynStr : DynBase
+struct DynStr
 {
+    DynBlock<char> block;
+    void* m18;
     char buf[N];
-
-    DynStr(const DynStr& other)
+    DynStr(const DynStr& other) : m18(0)
     {
         buf[0] = 0;
-        m8 = m0;
-        const char* p = (const char*)other.m0;
-        if (other.m10 == p)
+        block.m8 = block.m0;
+        const char* p = (const char*)other.block.m0;
+        if (other.block.m10 == p)
             p = other.buf;
         AppendFn(this, p, other.m18);
     }
+    ~DynStr();
 };
 
 template <int N, void (*AssignFn)(void*, const void*)>
-struct DynVec : DynBase
+struct DynVec
 {
+    DynBlock<DynVec> block;
+    void* m18;
     uint8_t buf[N];
-
-    DynVec(const DynVec& other)
+    DynVec(const DynVec& other) : m18(0)
     {
         AssignFn(this, &other);
     }
+    ~DynVec();
 };
 
 struct FUN_1426707e0
@@ -702,23 +699,12 @@ void FUN_142670d20(ArrayBuffer* buffer)
 
 // @f4 0x142670d70
 namespace f4m_142670d70 {
-extern "C" {
-    extern void* DAT_14305fca8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142670d70 {
-    ~Member_142670d70() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142670d70();   // 0x14260c2a0
 };
 
 struct Base_142670d70 {
-    void* vftable;
-    ~Base_142670d70() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142670d70();   // 0x14260c030
 };
 
 struct HttpRequest_142670d70 : public Base_142670d70 {
@@ -728,12 +714,11 @@ struct HttpRequest_142670d70 : public Base_142670d70 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142670d70();
+    virtual ~HttpRequest_142670d70();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142670d70::~HttpRequest_142670d70() {
-    vftable = &DAT_14305fca8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -813,75 +798,66 @@ void Vec_142670e40::FUN_142670e40() {
 
 // @f4 0x142670eb0
 namespace f4m_142670eb0 {
-extern "C" void (*DAT_1465a34c0)(void*);
+extern void (*DAT_1465a34c0)(void*);
 
-void FUN_142670eb0(void* arg)
+// The heap block of a string, freed when it has one.
+struct TextBlock
 {
-    char* self = (char*)arg;
-    try {
-        void* p = *(void**)(self + 0x4d8);
-        if (p != *(void**)(self + 0x4e0))
-            *(void**)(self + 0x4e0) = p;
-        *(void**)(self + 0x4f0) = 0;
-        if (p) {
-            DAT_1465a34c0(p);
-            *(void**)(self + 0x4d8) = 0;
-            *(void**)(self + 0x4e0) = 0;
-            *(void**)(self + 0x4e8) = 0;
-        }
+    void* first;
+    void* last;
+    void* limit;
+    unsigned __int64 length;
 
-        p = *(void**)(self + 0x498);
-        if (p != *(void**)(self + 0x4a0))
-            *(void**)(self + 0x4a0) = p;
-        *(void**)(self + 0x4b0) = 0;
-        if (p) {
-            DAT_1465a34c0(p);
-            *(void**)(self + 0x498) = 0;
-            *(void**)(self + 0x4a0) = 0;
-            *(void**)(self + 0x4a8) = 0;
+    ~TextBlock()
+    {
+        if (first) {
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
         }
-
-        p = *(void**)(self + 0x340);
-        if (p) {
-            DAT_1465a34c0(p);
-            *(void**)(self + 0x340) = 0;
-            *(void**)(self + 0x348) = 0;
-            *(void**)(self + 0x350) = 0;
-        }
-
-        p = *(void**)(self + 0x2e8);
-        if (p) {
-            DAT_1465a34c0(p);
-            *(void**)(self + 0x2e8) = 0;
-            *(void**)(self + 0x2f0) = 0;
-            *(void**)(self + 0x2f8) = 0;
-        }
-
-        p = *(void**)(self + 0x260);
-        if (p) {
-            DAT_1465a34c0(p);
-            *(void**)(self + 0x260) = 0;
-            *(void**)(self + 0x268) = 0;
-            *(void**)(self + 0x270) = 0;
-        }
-
-        p = *(void**)(self + 0x178);
-        if (p) {
-            DAT_1465a34c0(p);
-            *(void**)(self + 0x178) = 0;
-            *(void**)(self + 0x180) = 0;
-            *(void**)(self + 0x188) = 0;
-        }
-
-        p = *(void**)(self + 0x120);
-        if (p) {
-            DAT_1465a34c0(p);
-            *(void**)(self + 0x120) = 0;
-            *(void**)(self + 0x128) = 0;
-            *(void**)(self + 0x130) = 0;
-        }
-    } catch (...) {
-        if (self) DAT_1465a34c0(self);
     }
+};
+
+template <int kBytes, int kPart>
+struct FixedText
+{
+    TextBlock block;
+    char text[kBytes];
+};
+
+template <int kPart>
+struct FixedList
+{
+    TextBlock block;
+    char items[0x20];
+
+    ~FixedList()
+    {
+        if (block.first != block.last)
+            block.last = block.first;
+        block.length = 0;
+    }
+};
+
+struct Record
+{
+    char unk000[0x120];
+    FixedText<0x38, 0> text120;
+    FixedText<0xc8, 1> text178;
+    FixedText<0x50, 2> text260;
+    char unk2d0[0x18];
+    FixedText<0x28, 3> text2e8;
+    char unk330[0x10];
+    FixedText<0x28, 4> text340;
+    char unk388[0x110];
+    FixedList<0> list498;
+    FixedList<1> list4d8;
+
+    ~Record();
+};
+
+Record::~Record()
+{
 }
 }   // namespace f4m_142670eb0

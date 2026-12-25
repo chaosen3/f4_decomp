@@ -20,6 +20,7 @@ struct BSTArrayAllocatorFunctor_14256c130
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 
+    BSTArrayAllocatorFunctor_14256c130(BSTArrayHeapAllocator* apAllocator) : vtable(DAT_142c4a948), allocator(apAllocator) {}
     ~BSTArrayAllocatorFunctor_14256c130()
     {
         vtable = DAT_142c4a948;
@@ -35,9 +36,7 @@ public:
 // src: PC_PDB_2019 0x14256c130
 bool BSTArrayIntHeapAllocatorReserve::InitialReserve(unsigned int aiReserveSize)
 {
-    BSTArrayAllocatorFunctor_14256c130 functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = this;
+    BSTArrayAllocatorFunctor_14256c130 functor(this);
     return FUN_141b10d50(*(BSTArrayBase*)((uint8_t*)this + 0x10), *(const BSTArrayBase::IAllocatorFunctor*)&functor, aiReserveSize, 4u);
 }
 }   // namespace f4m_14256c130
@@ -207,6 +206,15 @@ public:
     uint16_t m_bufLen;
 };
 
+// The owning pointer of the document's body.
+struct BodyPtr
+{
+    BodyPtr() : m_data(nullptr) {}
+    ~BodyPtr();
+
+    char* m_data;
+};
+
 namespace BSPlatform
 {
     class BSLegalDocument
@@ -225,7 +233,7 @@ namespace BSPlatform
         BSStringT<char, -1, DynamicMemoryManagementPol> sInternalName;
         BSStringT<char, -1, DynamicMemoryManagementPol> sInternalType;
         BSStringT<char, -1, DynamicMemoryManagementPol> sInternalURL;
-        char* upBody;
+        BodyPtr upBody;
     };
 }
 
@@ -246,7 +254,7 @@ BSPlatform::BSLegalDocument::BSLegalDocument(const bnet::LegalDocument& arLegalD
       sInternalName(),
       sInternalType(),
       sInternalURL(),
-      upBody(nullptr)
+      upBody()
 {
     SetDocument(arLegalDocument);
 }
@@ -271,6 +279,20 @@ struct BSStringT {
     ~BSStringT() { FUN_14004dead(this); }
 };
 
+// The owning pointer of the document's body.
+struct BodyPtr {
+    char* pText;
+
+    BodyPtr() : pText(0) {}
+    ~BodyPtr();
+    void Reset(char* apNew) {
+        if (apNew != pText) {
+            ::operator delete[](pText);
+            pText = apNew;
+        }
+    }
+};
+
 namespace BSPlatform {
 class BSLegalDocument {
 public:
@@ -280,22 +302,19 @@ public:
     BSStringT sInternalName;
     BSStringT sInternalType;
     BSStringT sInternalURL;
-    char* upBody;
+    BodyPtr upBody;
 };
 }
 
 BSPlatform::BSLegalDocument::BSLegalDocument(const BSLegalDocument& rhs)
     : iDocumentId(rhs.iDocumentId), eType(rhs.eType), sInternalName(rhs.sInternalName),
-      sInternalType(rhs.sInternalType), sInternalURL(rhs.sInternalURL), upBody(0)
+      sInternalType(rhs.sInternalType), sInternalURL(rhs.sInternalURL), upBody()
 {
-    if (rhs.upBody && rhs.upBody[0]) {
-        size_t uiSize = strlen(rhs.upBody) + 1;
+    if (rhs.upBody.pText && rhs.upBody.pText[0]) {
+        size_t uiSize = strlen(rhs.upBody.pText) + 1;
         char* pNew = (char*)::operator new[](uiSize);
-        if (pNew != upBody) {
-            ::operator delete[](upBody);
-            upBody = pNew;
-        }
-        strcpy_s(upBody, uiSize, rhs.upBody);
+        upBody.Reset(pNew);
+        strcpy_s(upBody.pText, uiSize, rhs.upBody.pText);
     }
 }
 }   // namespace f4m_14256c360
@@ -962,6 +981,7 @@ struct ContentCount
     }
 };
 
+template <int kPart>
 struct ContentList
 {
     ContentStorage storage;
@@ -994,12 +1014,12 @@ struct FUN_14256cfa0
     void* fourth;
     uint32_t count;
     Detail detail;
-    ContentList files;
-    ContentList images;
-    ContentList links;
-    ContentList requirements;
-    ContentList entries;
-    ContentList records;
+    ContentList<0> files;
+    ContentList<1> images;
+    ContentList<2> links;
+    ContentList<3> requirements;
+    ContentList<4> entries;
+    ContentList<5> records;
 
     FUN_14256cfa0(const Content& content);
 };
