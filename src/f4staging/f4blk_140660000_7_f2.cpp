@@ -71,7 +71,7 @@ extern float DAT_143733458, DAT_143733500, DAT_1437334e8, DAT_1437334b8;
 
 class BSFaceGenAnimationData {
 public:
-  enum LIP_SYNC_STATE { LS_NONE, LS_START, LS_FADE, LS_DONE };
+  enum LIP_SYNC_STATE { LIP_SYNC_STATE_NONE = 0, LIP_SYNC_STATE_PLAYING = 1, LIP_SYNC_STATE_ENDING = 2, LIP_SYNC_STATE_NO_LIP = 3 };
   char NiExtraData[0x18];
   float CurrentMorphData[54];
   float CurrentSpeechMorphData[54];
@@ -116,7 +116,7 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
     bChanged = false;
   }
   if (eResult == BSFaceGenAnimationUtils::Unavailable) {
-    if (ucLipSynchState == LS_FADE) {
+    if (ucLipSynchState == LIP_SYNC_STATE_ENDING) {
       float fDecay = DAT_1437334e8 * afDeltaTime;
       bool bAny = false;
       for (unsigned i = 0; i < 54; ++i) {
@@ -128,7 +128,7 @@ bool BSFaceGenAnimationData::UpdateMorphsFromLip(float afDeltaTime) {
           pSpeech[i] = fValue > 0.0f ? fValue - fDecay : fValue + fDecay;
       }
       if (!bAny) {
-        ucLipSynchState = LS_DONE;
+        ucLipSynchState = LIP_SYNC_STATE_NO_LIP;
         FaceEmotionalIdles::TransitionToState(sExpression, EmotionalIdleHandle, DAT_1437334b8);
       }
       bChanged = bAny;
