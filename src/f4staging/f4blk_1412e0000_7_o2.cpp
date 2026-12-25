@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <new>
 
 // @f4 0x1412e7050
@@ -588,7 +589,6 @@ uint32_t BSTSmartPointerBSInputEnableLayerBSTSmartPointerIntrusiveRefCountArray:
 
 // @f4 0x1412e75f0
 namespace f4m_1412e75f0 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -609,7 +609,6 @@ void* FUN_1412e75f0(ArrayAllocator*, uint32_t count)
 
 // @f4 0x1412e7640
 namespace f4m_1412e7640 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -630,7 +629,6 @@ void* FUN_1412e7640(ArrayAllocator*, uint32_t count)
 
 // @f4 0x1412e7810
 namespace f4m_1412e7810 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -649,7 +647,6 @@ void FUN_1412e7810(void*, void* block)
 
 // @f4 0x1412e7850
 namespace f4m_1412e7850 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -1103,11 +1100,6 @@ void* FUN_1412e7e30(UnkObject* self) {
 
 // @f4 0x1412e7e40
 namespace f4m_1412e7e40 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -1181,11 +1173,6 @@ void FUN_1412e7e40(ScatterTable* table)
 
 // @f4 0x1412e7f50
 namespace f4m_1412e7f50 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

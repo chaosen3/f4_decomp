@@ -1,8 +1,5 @@
 #include "f4_common.h"
-class MemoryManager {
-public:
-    void Deallocate(void*, bool);
-};
+#include "MemoryManager.h"
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, unsigned*);

@@ -1,12 +1,8 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <string.h>
 
 // The engine's heap.  src: modding community (MemoryManager)
-struct MemoryManager {
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-};
-
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, uint32_t* state);

@@ -30,10 +30,6 @@ extern "C" __declspec(dllimport) HANDLE __stdcall
 FindFirstFileA(const char *, WIN32_FIND_DATAA *);
 extern "C" __declspec(dllimport) int __stdcall FindClose(HANDLE);
 
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager *, unsigned *);

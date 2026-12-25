@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <cstdint>
 #include <intrin.h>
 
@@ -690,11 +691,6 @@ void FUN_141303820(Table_FUN_141303820* table)
 
 // @f4 0x141303930
 namespace f4m_141303930 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -768,11 +764,6 @@ void FUN_141303930(ScatterTable* table)
 
 // @f4 0x141303a40
 namespace f4m_141303a40 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -846,11 +837,6 @@ void FUN_141303a40(ScatterTable* table)
 
 // @f4 0x141303b50
 namespace f4m_141303b50 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -924,11 +910,6 @@ void FUN_141303b50(ScatterTable* table)
 
 // @f4 0x141303c60
 namespace f4m_141303c60 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -1002,11 +983,6 @@ void FUN_141303c60(ScatterTable* table)
 
 // @f4 0x141303d70
 namespace f4m_141303d70 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

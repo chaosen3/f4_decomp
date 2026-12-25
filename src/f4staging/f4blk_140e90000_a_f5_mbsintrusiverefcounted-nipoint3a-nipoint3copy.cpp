@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -51,7 +52,6 @@ class DoorTeleportData;
 class ExtraDataList;
 class HandleManager;
 class IOManager;
-class NiAVObject;
 class Pathing;
 class PathingLockData;
 class PlayerCharacter;
@@ -69,10 +69,6 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace BSJobs { class JobList; }
 template <class T> class BSTEventSource;
 template <class T, class Manager> class BSPointerHandleManagerInterface;
-
-class NiAVObject : public NiRefObject
-{
-};
 
 enum DifficultyLevel
 {

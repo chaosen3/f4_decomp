@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
@@ -13,62 +14,6 @@ class Explosion;
 class bhkNPCollisionObject;
 
 // src: PC_PDB_2019 (virtual names)
-class NiAVObject : public NiRefObject {
-public:
-    // The other virtuals in this partial declaration are identified by slot.
-    virtual void SceneObjectVirtual02();
-    virtual void SceneObjectVirtual03();
-    virtual void SceneObjectVirtual04();
-    virtual void SceneObjectVirtual05();
-    virtual void SceneObjectVirtual06();
-    virtual void SceneObjectVirtual07();
-    virtual void SceneObjectVirtual08();
-    virtual void SceneObjectVirtual09();
-    virtual void SceneObjectVirtual10();
-    virtual void SceneObjectVirtual11();
-    virtual void SceneObjectVirtual12();
-    virtual void SceneObjectVirtual13();
-    virtual void SceneObjectVirtual14();
-    virtual void SceneObjectVirtual15();
-    virtual void SceneObjectVirtual16();
-    virtual void SceneObjectVirtual17();
-    virtual void SceneObjectVirtual18();
-    virtual void SceneObjectVirtual19();
-    virtual void SceneObjectVirtual20();
-    virtual void SceneObjectVirtual21();
-    virtual void SceneObjectVirtual22();
-    virtual void SceneObjectVirtual23();
-    virtual void SceneObjectVirtual24();
-    virtual void SceneObjectVirtual25();
-    virtual void SceneObjectVirtual26();
-    virtual void SceneObjectVirtual27();
-    virtual void SceneObjectVirtual28();
-    virtual void SceneObjectVirtual29();
-    virtual void SceneObjectVirtual30();
-    virtual void SceneObjectVirtual31();
-    virtual void SceneObjectVirtual32();
-    virtual void SceneObjectVirtual33();
-    virtual void SceneObjectVirtual34();
-    virtual void SceneObjectVirtual35();
-    virtual void SceneObjectVirtual36();
-    virtual void SceneObjectVirtual37();
-    virtual void SceneObjectVirtual38();
-    virtual void SceneObjectVirtual39();
-    virtual void SceneObjectVirtual40();
-    virtual void SceneObjectVirtual41();
-    virtual void SceneObjectVirtual42();
-    virtual void SceneObjectVirtual43();
-    virtual void SceneObjectVirtual44();
-    virtual void SetAppCulled(bool culled);
-    virtual void SceneObjectVirtual46();
-    virtual void SceneObjectVirtual47();
-    virtual void SceneObjectVirtual48();
-    virtual void SceneObjectVirtual49();
-    virtual void SceneObjectVirtual50();
-    virtual void SceneObjectVirtual51();
-    virtual void UpdateWorldData(NiUpdateData* updateData);
-};
-
 // src: modding community (form header and non-player actor form type)
 enum class FormType : uint8_t {
     Actor = 0x41

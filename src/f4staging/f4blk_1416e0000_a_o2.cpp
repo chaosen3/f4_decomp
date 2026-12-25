@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1416e0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 
 // @f4 0x1416ea0b0
@@ -346,7 +347,6 @@ void* FUN_1416ea690(void* apArg1, int apArg2)
 
 // @f4 0x1416ea6f0
 namespace f4m_1416ea6f0 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -367,7 +367,6 @@ void* FUN_1416ea6f0(ArrayAllocator*, uint32_t count)
 
 // @f4 0x1416ea740
 namespace f4m_1416ea740 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -413,7 +412,6 @@ void FUN_1416ea7b0(ChainTarget* target, void* payload, void* key, void** link)
 
 // @f4 0x1416ea810
 namespace f4m_1416ea810 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -432,7 +430,6 @@ void FUN_1416ea810(void*, void* block)
 
 // @f4 0x1416ea850
 namespace f4m_1416ea850 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -960,11 +957,6 @@ void* FUN_1416eae30(UnkObject* self) {
 
 // @f4 0x1416eae40
 namespace f4m_1416eae40 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -1038,11 +1030,6 @@ void FUN_1416eae40(ScatterTable* table)
 
 // @f4 0x1416eaf50
 namespace f4m_1416eaf50 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

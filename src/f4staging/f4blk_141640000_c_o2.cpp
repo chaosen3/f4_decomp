@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 #include <emmintrin.h>
 
 // @f4 0x14164c010
@@ -486,11 +487,6 @@ bool ScatterTableContains_14164c590(ScatterTable_14164c590* table, const uint64_
 
 // @f4 0x14164c6b0
 namespace f4m_14164c6b0 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

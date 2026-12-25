@@ -16,26 +16,29 @@ void FUN_142620b30(void* self, size_t newLen) throw(...);
 void FUN_142577820(int level, const char* fmt, ...);
 }
 
-struct FixedWStringTmp_142620720 {
+struct FixedWStringBase_142620720 {
     wchar_t* heap;
     wchar_t* end;
     wchar_t* cap;
+    FixedWStringBase_142620720() : heap(0), cap(0) {}
+    ~FixedWStringBase_142620720() {
+        if (heap) {
+            DAT_1465a34c0(heap);
+        }
+    }
+};
+
+struct FixedWStringTmp_142620720 : FixedWStringBase_142620720 {
     size_t len;
     wchar_t inlineBuf[256];
 
     FixedWStringTmp_142620720(const wchar_t* s, size_t n) {
-        heap = 0;
-        cap = 0;
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
         FUN_14261f610(this, s, n);
     }
-    ~FixedWStringTmp_142620720() {
-        if (heap) {
-            DAT_1465a34c0(heap);
-        }
-    }
+    ~FixedWStringTmp_142620720() {}
     const wchar_t* CStr() const {
         return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
     }

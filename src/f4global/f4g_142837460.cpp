@@ -1,10 +1,6 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <memory>
-
-struct MemoryManager
-{
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
 
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;

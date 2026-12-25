@@ -112,25 +112,25 @@ void FUN_140d420a0(__int64 a0, __int64 a1)
                 v1033 = (__int64)FUN_140d4af90((__int64)(v1044), (__int64)(v1043));
             }
             v1057 = (unsigned int)((unsigned int)0);
-            if ((unsigned short)(v1057) >= (unsigned short)*(unsigned short*)((char*)(v1026) + 306)) goto L140d421a3;
-            do {
-                v1058 = (__int64)(*(__int64*)((char*)(v1026) + 296));
-                v1059 = (__int64)(v1007);
-                v1060 = (__int64)(*(__int64*)((char*)(v1058) + (v1057)*8));
-                FUN_140d420a0((__int64)(v1060), (__int64)(v1059));
-                v1074 = (unsigned int)(*(unsigned short*)((char*)(v1026) + 306));
-                v1057 = (unsigned int)((unsigned int)(v1057) + (unsigned int)1);
-            } while ((unsigned int)(v1057) < v1074);
-            return;
+            if ((unsigned short)(v1057) < (unsigned short)*(unsigned short*)((char*)(v1026) + 306)) {
+                do {
+                    v1058 = (__int64)(*(__int64*)((char*)(v1026) + 296));
+                    v1059 = (__int64)(v1007);
+                    v1060 = (__int64)(*(__int64*)((char*)(v1058) + (v1057)*8));
+                    FUN_140d420a0((__int64)(v1060), (__int64)(v1059));
+                    v1074 = (unsigned int)(*(unsigned short*)((char*)(v1026) + 306));
+                    v1057 = (unsigned int)((unsigned int)(v1057) + (unsigned int)1);
+                } while ((unsigned int)(v1057) < v1074);
+            }
+        } else {
+            (*(__int64*)((char*)(v1008)));
+            v1079 = (__int64)(v1008);
+            v1084 = (__int64)((vc1*)(v1079))->s8();
+            if (v1084 != (__int64)0) {
+                *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
+                *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
+            }
         }
-        (*(__int64*)((char*)(v1008)));
-        v1079 = (__int64)(v1008);
-        v1084 = (__int64)((vc1*)(v1079))->s8();
-        if (v1084 != (__int64)0) {
-            *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-            *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
-        }
-        L140d421a3:;
     }
     return;
 }

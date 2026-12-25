@@ -223,14 +223,6 @@ inline unsigned short XMConvertFloatToHalf(float value) {
 } // namespace PackedVector
 } // namespace DirectX
 
-class MemoryManager {
-public:
-  struct AutoScrapBuffer {
-    void *pPtr;
-    AutoScrapBuffer(size_t size, size_t alignment);
-    ~AutoScrapBuffer();
-  };
-};
 extern ID3D11Device *DAT_14609bf88;
 namespace BSGraphics {
 class Context {

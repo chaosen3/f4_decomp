@@ -1,5 +1,6 @@
 #define _VARIADIC_MAX 10
 #include <functional>
+#include "MemoryManager.h"
 
 namespace BSPlatform
 {
@@ -26,14 +27,6 @@ typedef std::_Bind<1, void, MyPmf,
 	std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> MyBind;
 
 typedef void FnType(BSPlatform::BNetResult, unsigned __int64);
-
-class MemoryManager
-{
-protected:
-	static void UpdateInitState(char*, unsigned int*);
-public:
-	void* Allocate(unsigned __int64, unsigned int, bool);
-};
 
 struct MMHelper : MemoryManager
 {

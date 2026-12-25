@@ -8,6 +8,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
@@ -46,7 +47,6 @@ class TESWorldSpace;
 class TBO_InstanceData;
 struct INSTANCE_FILTER;
 class bhkPickData;
-class NiAVObject;
 class ExtraDataList;
 class ContainerItemExtra;
 struct CALCED_OBJECT;
@@ -334,11 +334,6 @@ public:
         if ((uint16_t)updated == 0)
             ref->DeleteThis();
     }
-};
-
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
 };
 
 struct NEW_REFR_DATA {

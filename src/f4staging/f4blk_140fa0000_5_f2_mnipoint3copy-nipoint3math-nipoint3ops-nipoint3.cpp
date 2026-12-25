@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 
@@ -29,86 +30,6 @@ struct NiCloningProcess;
 struct NiUpdateData;
 class NiNode;
 class NiCollisionObject;
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual ~NiAVObject();                                                   // 00
-    // 08: NiRefObject::DeleteThis
-    virtual const NiRTTI* GetRTTI() const;                                   // 10
-    virtual bool unk18();                                                    // 18
-    virtual bool unk20();                                                    // 20
-    virtual bool unk28();                                                    // 28
-    virtual bool unk30();                                                    // 30
-    virtual bool unk38();                                                    // 38
-    virtual bool unk40();                                                    // 40
-    virtual bool unk48();                                                    // 48
-    virtual bool unk50();                                                    // 50
-    virtual int unk58();                                                     // 58
-    virtual bool unk60();                                                    // 60
-    virtual bool unk68();                                                    // 68
-    virtual bool unk70();                                                    // 70
-    virtual bool unk78();                                                    // 78
-    virtual bool unk80();                                                    // 80
-    virtual bool unk88();                                                    // 88
-    virtual bool unk90();                                                    // 90
-    virtual bool unk98();                                                    // 98
-    virtual bool unkA0();                                                    // A0
-    virtual int unkA8();                                                     // A8
-    virtual bool unkB0();                                                    // B0
-    virtual int unkB8();                                                     // B8
-    virtual bool unkC0();                                                    // C0
-    virtual void* unkC8();                                                   // C8
-    virtual NiAVObject* CreateClone(NiCloningProcess& kCloning);              // D0
-    virtual void LoadBinary(NiStream& kStream);                              // D8
-    virtual void LinkObject(NiStream& kStream);                              // E0
-    virtual bool RegisterStreamables(NiStream& kStream);                     // E8
-    virtual void SaveBinary(NiStream& kStream);                              // F0
-    virtual bool IsEqual(NiAVObject* pkObject);                              // F8
-    virtual void ProcessClone(NiCloningProcess& kCloning);                   // 100
-    virtual void PostLinkObject(NiStream& kStream);                          // 108
-    virtual bool unk110();                                                   // 110
-    virtual const NiRTTI* GetStreamableRTTI() const;                         // 118
-    virtual bool unk120();                                                   // 120
-    virtual bool unk128();                                                   // 128
-    virtual void unk130();                                                   // 130
-    virtual bool unk138();                                                   // 138
-    virtual void unk140();                                                   // 140
-    virtual void unk148();                                                   // 148
-    virtual void unk150();                                                   // 150
-    virtual void unk158();                                                   // 158
-    virtual void unk160();                                                   // 160
-    virtual void SetAppCulled(bool abAppCulled);                             // 168
-    virtual void unk170();                                                   // 170
-    virtual void SetSelectiveUpdateFlags(bool& abUpdateTransform, bool abUpdateRigid, bool abUpdateControllers);   // 178
-    virtual void unk180();                                                   // 180
-    virtual void UpdateSelectedDownwardPass(NiUpdateData& kUpdateData, unsigned int uiUpdateFlags);   // 188
-    virtual void unk190();                                                   // 190
-    virtual void unk198();                                                   // 198
-    virtual void UpdateWorldData(NiUpdateData* pkUpdateData);                // 1A0
-
-    unsigned char unk010[0x18];                     // 10: NiObjectNET's name and extra data
-    NiNode* m_pkParent;                             // 28
-    NiTransform m_kLocal;                           // 30
-    NiTransform m_kWorld;                           // 70
-    NiBound m_kWorldBound;                          // B0
-    NiTransform m_kPreviousWorld;                   // C0
-    NiCollisionObject* m_spCollisionObject;          // 100
-    unsigned __int64 m_uFlags;                      // 108
-    unsigned __int64 uiUserData;                    // 110
-    float fFadeAmount;                              // 118
-    unsigned char eMultType;                        // 11C
-    unsigned char cMeshLODFadingLevel;              // 11D
-    unsigned char ucCurrentMeshLODLevel;            // 11E
-    unsigned char ucPreviousMeshLODLevel;           // 11F
-};
 
 namespace
 {

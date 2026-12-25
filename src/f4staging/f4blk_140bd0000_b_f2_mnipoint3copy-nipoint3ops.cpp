@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "Setting.h"
 #include <float.h>
@@ -30,11 +31,6 @@ public:
   int iCursorPosX, iCursorPosY;
 };
 
-class NiAVObject : public NiRefObject {
-public:
-  char objectState[0x20];
-  NiTransform m_kLocal, m_kWorld;
-};
 class BGSBodyPart;
 
 namespace VATSMenuPrivate {

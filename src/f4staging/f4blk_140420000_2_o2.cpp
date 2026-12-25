@@ -563,17 +563,24 @@ bool FUN_140422a40(Table_140422a40* apThis, Entry_140422a40* apTable, uint32_t a
         else
         {
             Entry_140422a40* pCur = pEntry;
+            Entry_140422a40* pFound = 0;
             do
             {
                 if (pCur->key == wanted)
                 {
-                    pCur->value = arValue;
-                    result = true;
-                    goto done;
+                    pFound = pCur;
+                    break;
                 }
                 pCur = pCur->next;
             } while (pCur != apThis->pTerminator);
 
+            if (pFound)
+            {
+                pFound->value = arValue;
+                result = true;
+            }
+            else
+            {
             Entry_140422a40* pNew = FUN_14042b3b0(apThis, apTable);
             if (pNew)
             {
@@ -608,9 +615,9 @@ bool FUN_140422a40(Table_140422a40* apThis, Entry_140422a40* apTable, uint32_t a
                 }
                 result = true;
             }
+            }
         }
     }
-done:
     return result;
 }
 }   // namespace f4m_140422a40

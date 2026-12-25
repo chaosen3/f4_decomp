@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <stdint.h>
 #include <new>
 
@@ -90,7 +91,6 @@ IBSTCreator<BSPathingSolution>* AutoRegisterCreator_BSPathingSolution_BSTSmartPo
 // @f4 0x1424a31d0
 namespace f4m_1424a31d0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -124,7 +124,6 @@ void* IBSTCreator<BSPathingSolution>::FUN_1424a31d0(unsigned int flags)
 // @f4 0x1424a3220
 namespace f4m_1424a3220 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -411,11 +410,6 @@ extern "C" void FUN_1424a3550(Cls_1424a3550* self, uint32_t index, uint32_t coun
 
 // @f4 0x1424a35d0
 namespace f4m_1424a35d0 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton

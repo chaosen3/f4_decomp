@@ -483,7 +483,7 @@ public:
     virtual NiLight* IsLight();
     virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
     virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
     virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
     virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& cloneData);

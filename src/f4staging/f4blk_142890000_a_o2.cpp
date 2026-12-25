@@ -3,10 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x14289a420
 namespace f4m_14289a420 {
-struct MemoryManager;
 struct ImageSpaceEffectRadialBlur
 {
     ImageSpaceEffectRadialBlur* FUN_14289a420(uint32_t flags);
@@ -273,7 +273,6 @@ bool FUN_14289a7e0()
 // @f4 0x14289a7f0
 namespace f4m_14289a7f0 {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
@@ -347,7 +346,6 @@ uint64_t FUN_14289a860(uint8_t* a0)
 // @f4 0x14289a8b0
 namespace f4m_14289a8b0 {
 struct PoolState { int state; };
-struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
 extern MemoryManager DAT_1438cc980;
 extern PoolState DAT_1438cce00;
 void FUN_141b0f450(MemoryManager*, PoolState*);

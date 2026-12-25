@@ -503,17 +503,16 @@ struct S { I* ptr; };
 
 S* FUN_140045b90(S* self, S* other)
 {
-    if (self == other)
-        goto done;
-    I* p = other->ptr;
-    other->ptr = nullptr;
-    I* q = self->ptr;
-    if (p != q) {
-        if (q)
-            q->vf0(1);
-        self->ptr = p;
+    if (self != other) {
+        I* p = other->ptr;
+        other->ptr = nullptr;
+        I* q = self->ptr;
+        if (p != q) {
+            if (q)
+                q->vf0(1);
+            self->ptr = p;
+        }
     }
-done:
     return self;
 }
 }   // namespace f4m_140045b90

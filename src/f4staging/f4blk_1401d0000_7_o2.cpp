@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
 
@@ -66,9 +67,12 @@ namespace f4m_1401d7370 {
 // src: PC_PDB_2019 0x1401d7370
 // Shared/Misc/LipSynchAnim.cpp
 
+// src: the 1.10.155 PDB and include/SEX.h.
+// It stays a private copy rather than including SEX.h: the enum is part of the parameter's decorated name
+// (W4SEX@2@, a back-reference to this namespace), so moving it to file scope would rename the function.
 enum SEX {
-    SEX_FEMALE = 0,
-    SEX_MALE = 1
+    SEX_MALE = 0,
+    SEX_FEMALE = 1
 };
 
 extern float DAT_1458d5640[2][43][54];
@@ -413,10 +417,6 @@ Entry_1401d76f0* REntryCache_1401d76f0::Acquire(const ID_1401d76f0& arID, void (
 // @f4 0x1401d7a80
 namespace f4m_1401d7a80 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager *, int *);

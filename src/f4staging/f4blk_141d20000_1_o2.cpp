@@ -98,10 +98,26 @@ Position PagedBuffer::FUN_141d21160() const
 
 // @f4 0x141d21220
 namespace f4m_141d21220 {
+struct BSTArrayBase_141d21220 {
+ struct IAllocatorFunctor {
+  virtual bool Allocate(unsigned int count,unsigned int itemSize) const = 0;
+  virtual bool Reallocate(unsigned int minCount,unsigned int frontCount,unsigned int shiftCount,unsigned int backCount,unsigned int itemSize) const = 0;
+  virtual void Deallocate() const = 0;
+  virtual ~IAllocatorFunctor() {}
+ };
+ unsigned int size;
+};
+template<class A> struct BSTArrayAllocatorFunctor_141d21220 : BSTArrayBase_141d21220::IAllocatorFunctor {
+ BSTArrayAllocatorFunctor_141d21220(A* a) : allocator(a) {}
+ bool Allocate(unsigned int count,unsigned int itemSize) const;
+ bool Reallocate(unsigned int minCount,unsigned int frontCount,unsigned int shiftCount,unsigned int backCount,unsigned int itemSize) const;
+ void Deallocate() const;
+ A* allocator;
+};
 void FUN_141b10fd0(BSTArrayHeapAllocator*);
-void FUN_141b10d00(BSTArrayBase*);
-void FUN_141b10fc0(BSTArrayBase*);
-bool FUN_141b10f40(BSTArrayBase*,const BSTArrayBase::IAllocatorFunctor&,unsigned int,unsigned int,unsigned int);
+void FUN_141b10d00(BSTArrayBase_141d21220*);
+void FUN_141b10fc0(BSTArrayBase_141d21220*);
+bool FUN_141b10f40(BSTArrayBase_141d21220*,const BSTArrayBase_141d21220::IAllocatorFunctor&,unsigned int,unsigned int,unsigned int);
 class NiTexture;
 template<class T> class NiPointer { public: T* pObject; NiPointer():pObject(0) {} ~NiPointer(); };
 class NiPoint2 { public: float x,y; };
@@ -117,10 +133,10 @@ public: GraphicsHeapAllocator() { FUN_141b10fd0(this); } ~GraphicsHeapAllocator(
 template<class T> class GraphicsArray {
 public:
  GraphicsHeapAllocator allocator;
- BSTArrayBase base;
+ BSTArrayBase_141d21220 base;
  GraphicsArray() { FUN_141b10d00(&base); }
  ~GraphicsArray() { FUN_141b10fc0(&base); }
- void Reserve(unsigned int n) { BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator); FUN_141b10f40(&base,functor,allocator.capacity,n,sizeof(T)); }
+ void Reserve(unsigned int n) { BSTArrayAllocatorFunctor_141d21220<BSTArrayHeapAllocator> functor(&allocator); FUN_141b10f40(&base,functor,allocator.capacity,n,sizeof(T)); }
 };
 namespace BSGraphics {
 enum MultiSampleLevel { MS_NONE=0 };

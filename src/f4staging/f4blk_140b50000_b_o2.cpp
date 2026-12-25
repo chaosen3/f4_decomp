@@ -84,7 +84,6 @@ void ObjectStub::FUN_140b5b050()
 
 // @f4 0x140b5b0a0
 namespace f4m_140b5b0a0 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -462,7 +461,6 @@ extern "C" void FUN_140b5b6a0(FUN_140b09010_Struct* self)
 // @f4 0x140b5b6e0
 namespace f4m_140b5b6e0 {
 struct PoolState { int state; };
-struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
 extern MemoryManager DAT_1438cc980;
 extern PoolState DAT_1438cce00;
 void FUN_141b0f450(MemoryManager*, PoolState*);
@@ -662,7 +660,6 @@ unsigned int FUN_140b5bc00(void*, Arg1* apArg1)
 
 // @f4 0x140b5bc80
 namespace f4m_140b5bc80 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;

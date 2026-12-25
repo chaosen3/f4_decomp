@@ -31,13 +31,19 @@ typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, BSResource::Ent
 class BSFaceGenAnimationData
 {
 public:
-    enum LIP_SYNC_STATE { LS_NONE, LS_START, LS_FADE, LS_DONE };
+    // src: the 1.10.155 PDB, which carries these four enumerators with exactly these names and values.
+    enum LIP_SYNC_STATE {
+        LIP_SYNC_STATE_NONE = 0,
+        LIP_SYNC_STATE_PLAYING = 1,
+        LIP_SYNC_STATE_ENDING = 2,
+        LIP_SYNC_STATE_NO_LIP = 3
+    };
 
     BSFaceGenAnimationData();   // 0x140668430
     bool Update(float afTime, bool abProceduralBlinking);   // 0x1406689d0
     void ResetCurrentMorphs(float afTime);   // 0x140668780
     void SetDead(bool abDead, bool abImmediate);   // 0x140668840
-    void SetLidsToFollowEyes(float afValue);   // 0x1406689a0
+    void SetLidsToFollowEyes(float afEyeUpDown);   // 0x1406689a0
     void CopyDataForCharGen(BSFaceGenAnimationData* apOther);   // 0x140668da0
     void SetLipSynchAnimResource(LipResourceHandle& arhAnim);   // 0x140668e70
     static void InitSDM();   // 0x1406686f0

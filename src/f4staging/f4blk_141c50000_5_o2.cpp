@@ -779,51 +779,116 @@ void FUN_141c55650(Object* apArg1)
 
 // @f4 0x141c55660
 namespace f4m_141c55660 {
-void FUN_141c1f7e0();
-
-void FUN_141c55660(void)
+// src: PC_PDB_2019 0x141c1f7e0
+class NiSingleInterpController
 {
-    FUN_141c1f7e0();
-    return;
+public:
+    void CopyMembers(NiSingleInterpController* pkDest, NiCloningProcess& kCloning);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    void CopyMembers(NiBoolInterpController* pkDest, NiCloningProcess& kCloning);
+};
+
+// src: PC_PDB_2019 0x141c55660
+void NiBoolInterpController::CopyMembers(NiBoolInterpController* pkDest, NiCloningProcess& kCloning)
+{
+    NiSingleInterpController::CopyMembers(pkDest, kCloning);
 }
 }   // namespace f4m_141c55660
 
 // @f4 0x141c55670
 namespace f4m_141c55670 {
-void FUN_141c1f850();
-
-void FUN_141c55670(void)
+// src: PC_PDB_2019 0x141c1f850
+class NiSingleInterpController
 {
-    FUN_141c1f850();
-    return;
+public:
+    virtual void LoadBinary(NiStream& kStream);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual void LoadBinary(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c55670
+void NiBoolInterpController::LoadBinary(NiStream& kStream)
+{
+    NiSingleInterpController::LoadBinary(kStream);
 }
 }   // namespace f4m_141c55670
 
 // @f4 0x141c55680
 namespace f4m_141c55680 {
-void FUN_141c1f8b0();
-
-void FUN_141c55680(void)
+// src: PC_PDB_2019 0x141c1f8b0
+class NiSingleInterpController
 {
-    FUN_141c1f8b0();
-    return;
+public:
+    virtual void LinkObject(NiStream& kStream);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual void LinkObject(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c55680
+void NiBoolInterpController::LinkObject(NiStream& kStream)
+{
+    NiSingleInterpController::LinkObject(kStream);
 }
 }   // namespace f4m_141c55680
 
 // @f4 0x141c55690
 namespace f4m_141c55690 {
-void FUN_141c1f8c0();
-
-void FUN_141c55690(void)
+// src: PC_PDB_2019 0x141c1f8c0
+class NiSingleInterpController
 {
-    FUN_141c1f8c0();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c55690
+bool NiBoolInterpController::RegisterStreamables(NiStream& kStream)
+{
+    return NiSingleInterpController::RegisterStreamables(kStream);
 }
 }   // namespace f4m_141c55690
 
 // @f4 0x141c556a0
 namespace f4m_141c556a0 {
+// src: PC_PDB_2019 0x141c1f910
+class NiSingleInterpController
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);
+};
 
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual void SaveBinary(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c556a0
+void NiBoolInterpController::SaveBinary(NiStream& kStream)
+{
+    NiSingleInterpController::SaveBinary(kStream);
+}
+}   // namespace f4m_141c556a0
+
+// @f4 0x141c556b0
+namespace f4m_141c556b0 {
 // src: PC_PDB_2019 0x141c1f950
 class NiSingleInterpController
 {
@@ -837,24 +902,10 @@ public:
     virtual bool IsEqual(NiObject* pkObject) override;
 };
 
-// The symbol map labels the forwarding destination as SaveBinary.
-extern bool FUN_141c1f910(NiSingleInterpController* controller, NiObject* pkObject);
-
-// src: PC_PDB_2019 0x141c556a0
+// src: PC_PDB_2019 0x141c556b0
 bool NiBoolInterpController::IsEqual(NiObject* pkObject)
 {
-    return FUN_141c1f910(this, pkObject);
-}
-}   // namespace f4m_141c556a0
-
-// @f4 0x141c556b0
-namespace f4m_141c556b0 {
-void FUN_141c1f950();
-
-void FUN_141c556b0(void)
-{
-    FUN_141c1f950();
-    return;
+    return NiSingleInterpController::IsEqual(pkObject);
 }
 }   // namespace f4m_141c556b0
 

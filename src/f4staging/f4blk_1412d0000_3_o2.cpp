@@ -7,11 +7,6 @@
 
 // @f4 0x1412d3040
 namespace f4m_1412d3040 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -85,11 +80,6 @@ void FUN_1412d3040(ScatterTable* table)
 
 // @f4 0x1412d3150
 namespace f4m_1412d3150 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;
@@ -163,7 +153,6 @@ void FUN_1412d3150(ScatterTable* table)
 
 // @f4 0x1412d3280
 namespace f4m_1412d3280 {
-class MemoryManager;
 
 struct ReferencedResourceStorage1412d3280 {
     volatile long referenceCount;

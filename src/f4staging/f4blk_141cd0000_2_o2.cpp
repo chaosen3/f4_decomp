@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <stdint.h>
 
 // @f4 0x141cd2540
@@ -983,11 +984,6 @@ Obj* FUN_141cd2d80(Obj* self) { return (Obj*)((char*)self + 0x1c0); }
 
 // @f4 0x141cd2d90
 namespace f4m_141cd2d90 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

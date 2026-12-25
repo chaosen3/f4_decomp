@@ -1225,7 +1225,6 @@ struct SharedResource
     long references;
 };
 
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 
@@ -1470,11 +1469,6 @@ void* FUN_14275cd20(uint64_t baseSize, uint32_t index)
 
 // @f4 0x14275cd80
 namespace f4m_14275cd80 {
-class MemoryManager {
-public:
-    void FUN_141b0f2e0(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton

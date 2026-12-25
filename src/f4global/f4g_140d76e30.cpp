@@ -26,6 +26,7 @@ public:
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -935,7 +936,6 @@ public:
 #include "hkPlanarPrelude.h"
 
 class NiNode;
-class NiExtraData;
 class hknpBSWorld;
 class hclBSWorld;
 
@@ -996,10 +996,6 @@ public:
     NiPointer<NiAVObject>* m_pBase;   // 128
     unsigned short m_usMaxSize;   // 130
     unsigned short m_usSize;   // 132
-};
-
-class NiExtraData
-{
 };
 
 class BSClothExtraData : public NiExtraData

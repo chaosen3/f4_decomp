@@ -3,13 +3,13 @@
 #include "f4_common.h"
 #include <type_traits>
 #include <stdint.h>
+#include "NiAVObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
 // @f4 0x140e3c000
 namespace f4m_140e3c000 {
 // src: PC_PDB_2019 0x140e3c000
-class NiAVObject {};
 class TESForm;
 class TESObjectREFR;
 class ExtraDataList;

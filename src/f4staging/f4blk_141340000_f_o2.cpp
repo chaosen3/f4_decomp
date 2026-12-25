@@ -389,7 +389,6 @@ void FUN_14134fb90(char* arg0)
 
 // @f4 0x14134fc00
 namespace f4m_14134fc00 {
-struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state);
@@ -516,7 +515,6 @@ void FUN_14134fde0(char* arg0)
 
 // @f4 0x14134fe40
 namespace f4m_14134fe40 {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -569,10 +567,6 @@ struct ArrayHandle {
 };
 
 // Global memory manager and its one-time initialization state.
-struct MemoryManager {
-    char storage[0x440];
-};
-
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 

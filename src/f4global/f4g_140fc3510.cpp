@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
+#include "NiAVObject.h"
 #include "NiTransform.h"
 #include "Actor.h"
 #include "NiPointer.h"
@@ -167,19 +168,6 @@ public:
     float m_fZ;
 };
 class NiUpdateData;
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    VPAD(1) VPAD(2) VPAD(3) VPAD(4) VPAD(5) VPAD(6) VPAD(7) VPAD(8) VPAD(9)
-    VPAD10(1) VPAD10(2) VPAD10(3)
-    VPAD(40) VPAD(41) VPAD(42) VPAD(43) VPAD(44)
-    virtual void SetAppCulled(bool bAppCulled);
-    VPAD(46) VPAD(47) VPAD(48) VPAD(49) VPAD(50) VPAD(51)
-    virtual void UpdateWorldData(NiUpdateData* apData);
-    unsigned char pad_0008[0x28];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 class NiCollisionObject {
 public:
     virtual ~NiCollisionObject();

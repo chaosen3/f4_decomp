@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c90000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -476,7 +477,6 @@ void FUN_141c927d0(ScatterTable* table, const uint64_t* key, uint64_t value, uin
 
 // @f4 0x141c929c0
 namespace f4m_141c929c0 {
-struct MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
@@ -582,7 +582,6 @@ void* FUN_141c92ae0(HeapObject* object, unsigned int flags)
 
 // @f4 0x141c92b30
 namespace f4m_141c92b30 {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager DAT_1438cc980;
@@ -603,7 +602,6 @@ void* FUN_141c92b30(ArrayAllocator*, uint32_t count)
 
 // @f4 0x141c92ba0
 namespace f4m_141c92ba0 {
-class MemoryManager;
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -812,11 +810,6 @@ void* FUN_141c92e20(void* self)
 
 // @f4 0x141c92e30
 namespace f4m_141c92e30 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
 struct ScatterEntry
 {
 	void* key;

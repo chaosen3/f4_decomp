@@ -1,8 +1,5 @@
 #include "f4_common.h"
-
-struct MemoryManager {
-    void Deallocate(void* memory, bool aligned);
-};
+#include "MemoryManager.h"
 
 namespace std {
     template<class T> struct char_traits;

@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include <new.h>
 #include "hkPlanarPrelude.h"
+#include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
@@ -62,12 +63,6 @@ public:
 
 // src: PC_PDB_2019 (NiObject, size 0x10, vptr only for this use)
 // src: PC_PDB_2019 (NiExtraData, size 0x18)
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;   // 0x10
-};
-
 // src: PC_PDB_2019 (NiObjectNET, size 0x28)
 class NiObjectNET : public NiObject
 {
